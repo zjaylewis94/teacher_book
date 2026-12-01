@@ -944,7 +944,7 @@ UNIT 2: PEN + INK
   T3  Weighted Contour Line Still Life Drawing
   WC  Inktober Sketchbook · Halloween Masks
 
-UNIT 3: TEMPERA
+UNIT 3: PAINTING
   T1  Tempera Intro Worksheet · Color Theory Worksheet
   T2  Blending Tubes (Smooth + Segmented) · Sparkmatik Blobs · Impossible Shape Painting · 2D Mecca Chameleon
   T3  Burton Morris Product Painting
@@ -1175,7 +1175,7 @@ THE 3 N's ARC (within every unit):
 -----------------------------------------------------
 SEMESTER 1:
   Intro: Onboarding -- first 2 weeks (see the Intro chapter)
-  Draw + Paint 1: Unit 1 Pencil · Unit 2 Pen + Ink · Unit 3 Tempera · Unit 4 Water Color
+  Draw + Paint 1: Unit 1 Pencil · Unit 2 Pen + Ink · Unit 3 Painting · Unit 4 Water Color
   Draw + Paint 3: Unit 11 Advanced Pencil · Unit 12 Advanced Pen + Ink · Unit 13 Acrylic · Unit 14 Advanced Water Color
 
 SEMESTER 2:
@@ -1186,7 +1186,7 @@ SEMESTER 2:
 PAIRS (intro unit / advanced unit):
   Unit 1 Pencil / Unit 11 Advanced Pencil
   Unit 2 Pen + Ink / Unit 12 Advanced Pen + Ink
-  Unit 3 Tempera / Unit 13 Acrylic
+  Unit 3 Painting / Unit 13 Acrylic
   Unit 4 Water Color / Unit 14 Advanced Water Color
   Unit 5 Colored Pencil / Unit 15 Advanced Colored Pencil
   Unit 6 Charcoal / Unit 16 Advanced Charcoal
@@ -2092,9 +2092,9 @@ function migrateContent() {
 
 // v5 (Dec 1, 2026): Unit 3 and 13 descriptions rewritten from Zach's new handouts (Advanced Color Wheel,
 // Meccha Chameleon, Burton Morris, That's a Wrap). Only a description still in its old wording is replaced.
+// Unit 3 is renamed Tempera -> Painting (Zach, Dec 1), in the unit and in the syllabus pages.
 var V5_DESCS = {
   'Learn brushes, paint handling, cleanup, and the vocabulary for opacity, tint, and shade.': 'u3p1',
-  'Mix the primaries into a full color wheel, then add tints, shades, and complementary pairs.': 'u3p2',
   'Paint a chameleon built from flat, bold color shapes and pattern, keeping every edge clean and every color vibrant.': 'u3p6',
   'Paint an oversized everyday product with bold outlines and flat color in the Pop Art style of Burton Morris.': 'u3p7',
   'Mix tints, shades, tones, and a matched value scale for each color on the wheel.': 'u13p2',
@@ -2109,6 +2109,17 @@ function migrateToV5() {
         var id = V5_DESCS[p.desc];
         if (id && id === p.id && fresh[id]) p.desc = fresh[id];
       });
+      if (u.id === 'u3' && u.title === 'Tempera') u.title = 'Painting';
+    });
+  });
+  var box = S.boxes && S.boxes.teaching;
+  ((box && box.chapters) || []).forEach(function(c){
+    (c.pages || []).forEach(function(p){
+      if (typeof p.content !== 'string') return;
+      p.content = p.content
+        .replace('UNIT 3: TEMPERA\n', 'UNIT 3: PAINTING\n')
+        .replace('Unit 3 Tempera \u00b7 Unit 4', 'Unit 3 Painting \u00b7 Unit 4')
+        .replace('Unit 3 Tempera / Unit 13 Acrylic', 'Unit 3 Painting / Unit 13 Acrylic');
     });
   });
 }
@@ -2804,9 +2815,9 @@ var CURRICULUM = [
         {id:'u2p7',tier:'WILD CARD',name:'Inktober Sketchbook',pts:null,desc:'Complete a daily ink drawing prompt through October and collect the results in your sketchbook.',materials:[],steps:[],tip:'',rubric:[]},
         {id:'u2p8',tier:'WILD CARD',name:'Halloween Masks',pts:null,desc:'Design and build a Halloween mask decorated with ink pattern and line work.',materials:[],steps:[],tip:'',rubric:[]},
       ]},
-      { id:'u3',num:3,title:'Tempera',overview:'Tempera is your first real paint, and it teaches you how color behaves before you have to worry about subtle blending. You\'ll mix a color wheel, blend smooth and segmented gradients, and learn to paint clean, flat shapes with sharp edges. Then you\'ll use that control to make ordinary objects look bold and graphic. By the end, you should be able to mix the color you need and paint it cleanly where you want it.',deadlines:{t1:'TBD',t2:'TBD',t3:'TBD'},times:{t1:'1-2 days each',t2:'4-6 days',t3:'1-2 weeks'}, projects:[
+      { id:'u3',num:3,title:'Painting',overview:'Tempera is your first real paint, and it teaches you how color behaves before you have to worry about subtle blending. You\'ll mix a color wheel, blend smooth and segmented gradients, and learn to paint clean, flat shapes with sharp edges. Then you\'ll use that control to make ordinary objects look bold and graphic. By the end, you should be able to mix the color you need and paint it cleanly where you want it.',deadlines:{t1:'TBD',t2:'TBD',t3:'TBD'},times:{t1:'1-2 days each',t2:'4-6 days',t3:'1-2 weeks'}, projects:[
         {id:'u3p1',tier:'TIER 1',name:'Tempera Intro Worksheet',pts:2,desc:'Learn the tempera kit, how the paint behaves, and the color words, then paint five warm-ups: a value scale, a blend, and more.',materials:[],steps:[],tip:'',rubric:[]},
-        {id:'u3p2',tier:'TIER 1',name:'Color Theory Worksheet',pts:2,desc:'Mix the primaries into all 12 colors of the Advanced Color Wheel, tint to hue to shade in every slice, then pin on an overlay that finds color schemes.',materials:[],steps:[],tip:'',rubric:[]},
+        {id:'u3p2',tier:'TIER 1',name:'Color Theory Worksheet',pts:2,desc:'Mix the primaries into a full color wheel, then add tints, shades, and complementary pairs.',materials:[],steps:[],tip:'',rubric:[]},
         {id:'u3p3',tier:'TIER 2',name:'Blending Tubes (Smooth + Segmented)',pts:4,desc:'Paint two tubes that turn in space, one blended smoothly and one in stepped bands of color.',materials:[],steps:[],tip:'',rubric:[]},
         {id:'u3p4',tier:'TIER 2',name:'Sparkmatik Blobs',pts:4,desc:'Paint a set of glossy, candy-colored blob forms with crisp highlights and color-mixed shadows, in the style of Sparkmatik.',materials:[],steps:[],tip:'',rubric:[]},
         {id:'u3p5',tier:'TIER 2',name:'Impossible Shape Painting',pts:4,desc:'Paint an impossible figure, like a Penrose triangle, using flat value planes to sell an illusion that can\'t exist.',materials:[],steps:[],tip:'',rubric:[]},
@@ -3020,7 +3031,7 @@ var CLASSROOM_POSTS = {
   ],
   u3: [
     {"group": "TIER 1", "title": "[TIER 1] Tempera Intro Worksheet", "pts": "2 points", "attach": "TEMPERA INTRO worksheet PG1 and PG2 (print or color PDF)", "desc": "Tempera is thick, bright, flat poster paint, and what you mix is what you get. Learn the tools and find out what the paint does before you start mixing.", "steps": ["Read page 1: the kit, how tempera behaves, handling paint, and the color words.", "Page 2: complete all five warm-up boxes. Paint box 2A first so it's dry by the end.", "Turn it in or just show me in class."], "focus": "Focus on even jumps in your value scale and a blend with no steps showing."},
-    {"group": "TIER 1", "title": "[TIER 1] Color Theory Worksheet", "pts": "2 points", "attach": "THE ADVANCED COLOR WHEEL PG1 (the wheel) and PG2 (the overlay), plus a brass paper fastener", "desc": "Mix the three primaries into all 12 colors of the color wheel, with a tint and a shade in every slice. Then pin an overlay on top that finds complementary, analogous and monochromatic colors for you.", "steps": ["Page 1: paint all 12 slices. Each one goes from a tint near the center, to the pure hue, to a shade at the edge.", "Cut out the wheel, then cut out the overlay on page 2.", "Pin them together through both X's and split the tabs apart.", "Turn it in or just show me in class."], "focus": "Focus on clean mixes and an even tint-to-shade jump in every slice."},
+    {"group": "TIER 1", "title": "[TIER 1] Color Theory Worksheet", "pts": "2 points", "attach": "the color theory worksheet or a color wheel template", "desc": "", "steps": [], "focus": "", "todo": true},
     {"group": "TIER 2", "title": "[TIER 2] Blending Tubes (Smooth + Segmented)", "pts": "4 points", "attach": "a finished example", "desc": "", "steps": [], "focus": "", "todo": true},
     {"group": "TIER 2", "title": "[TIER 2] Impossible Shape Painting", "pts": "4 points", "attach": "examples of impossible shapes (Penrose triangle, impossible cube)", "desc": "", "steps": [], "focus": "", "todo": true},
     {"group": "TIER 2", "title": "[TIER 2] 2D Mecca Chameleon", "pts": "4 points", "attach": "Meccha Chameleon figures and backgrounds (Levels 1–3)", "desc": "Hide a chameleon in plain sight. Cut out a blank figure, then paint it to match its background so exactly that it disappears.", "steps": ["Pick a background (Level 1 flat color, Level 2 texture and shadow, Level 3 busy and many-colored) and a pose. Cut the figure out on the outside of the black line.", "Lay it on the background and decide where it hides.", "Mix your paint to match what's underneath, paint the figure so it disappears, then glue it down.", "Turn it in or just show me in class."], "focus": "Focus on color matching so close the chameleon vanishes."},
