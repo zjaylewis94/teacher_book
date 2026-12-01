@@ -903,7 +903,7 @@ var BOX_META = [
 
 // --- SEED --------------------------------------------------------
 var SEED = {
-  contentVersion: 4,   // raise it when seeded content changes, and add a migrateToVn() step
+  contentVersion: 5,   // raise it when seeded content changes, and add a migrateToVn() step
   boxes: {
     teaching: {
       notes: 'Still life displays:\n  Left side -- [Left and Right] lighting\n  Right side -- [Front, Middle, and Back] lighting\n\n--- GRADING SCALE ---\n0-4 Scale: 0=F(0%) / 1=D(33%) / 1.5=D+(37.5%) / 2=C(50%) / 2.5=B(62.5%) / 2.8=B+(70%) / 3=A-(75%) / 3.5=A(87.5%) / 4=A+(100%)\nGrade %: A=75-100 / B=62-74.9 / C=50-61.9 / D=33-49.9 / F=0-32.9\n\n--- ART RUBRIC ---\nCreativity: 4=Super unique / 3=Original ideas / 2=Borrowed ideas / 1=Copied everything\nRequired Content: 4=All that and some / 3=All of them / 2=Most of them / 1=Nope\nNeatness: 4=Perfect / 3=Mostly neat / 2=Almost neat / 1=Messy\nEffort: 4=Above and beyond / 3=Good effort / 2=More effort needed / 1=Minimal effort\n\nTeaching Framework: INSPIRE -> DESIGN -> CREATE -> PRESENT & REFLECT\n\n--- INTERVIEW TIPS ---\n• Use team talk (we not I)\n• Always tie it back to TEAM\n• Use real life examples\n• Talk about feedback from year one and how I will implement it\n• Summarize what was said in the interview\n• Say something unique about me\n\n--- LESSON ORGANIZATION TEMPLATE ---\n[UNIT] (Element or Principle)\n-> [LESSON] (bonus if ties into art style)\n-> [SKILL] (worksheet)\n-> [PROJECT] (application)\nFILE includes: Worksheets/packets / Examples / Lecture notes / Displays / Simplified version* / Master/teacher copies (primes)\n',
@@ -2085,8 +2085,32 @@ function migrateContent() {
   if (v < 2) migrateToV2();
   if (v < 3) migrateToV3();
   if (v < 4) migrateToV4();
+  if (v < 5) migrateToV5();
   S.contentVersion = SEED.contentVersion;
   _contentMigrated = true;
+}
+
+// v5 (Dec 1, 2026): Unit 3 and 13 descriptions rewritten from Zach's new handouts (Advanced Color Wheel,
+// Meccha Chameleon, Burton Morris, That's a Wrap). Only a description still in its old wording is replaced.
+var V5_DESCS = {
+  'Learn brushes, paint handling, cleanup, and the vocabulary for opacity, tint, and shade.': 'u3p1',
+  'Mix the primaries into a full color wheel, then add tints, shades, and complementary pairs.': 'u3p2',
+  'Paint a chameleon built from flat, bold color shapes and pattern, keeping every edge clean and every color vibrant.': 'u3p6',
+  'Paint an oversized everyday product with bold outlines and flat color in the Pop Art style of Burton Morris.': 'u3p7',
+  'Mix tints, shades, tones, and a matched value scale for each color on the wheel.': 'u13p2',
+  'Paint a wrapped object, capturing the folds, crinkles, and highlights of foil or plastic.': 'u13p3'
+};
+function migrateToV5() {
+  var fresh = {};
+  CURRICULUM.forEach(function(c){ (c.units || []).forEach(function(u){ (u.projects || []).forEach(function(p){ fresh[p.id] = p.desc; }); }); });
+  (Array.isArray(S.curriculum) ? S.curriculum : []).forEach(function(c){
+    (c.units || []).forEach(function(u){
+      (u.projects || []).forEach(function(p){
+        var id = V5_DESCS[p.desc];
+        if (id && id === p.id && fresh[id]) p.desc = fresh[id];
+      });
+    });
+  });
 }
 
 // v4 (Sep 28, 2026, Zach's call): delete Old Drafts and last year's courses; Ramhaus (the wheel) heads Art Curriculum.
@@ -2781,13 +2805,13 @@ var CURRICULUM = [
         {id:'u2p8',tier:'WILD CARD',name:'Halloween Masks',pts:null,desc:'Design and build a Halloween mask decorated with ink pattern and line work.',materials:[],steps:[],tip:'',rubric:[]},
       ]},
       { id:'u3',num:3,title:'Tempera',overview:'Tempera is your first real paint, and it teaches you how color behaves before you have to worry about subtle blending. You\'ll mix a color wheel, blend smooth and segmented gradients, and learn to paint clean, flat shapes with sharp edges. Then you\'ll use that control to make ordinary objects look bold and graphic. By the end, you should be able to mix the color you need and paint it cleanly where you want it.',deadlines:{t1:'TBD',t2:'TBD',t3:'TBD'},times:{t1:'1-2 days each',t2:'4-6 days',t3:'1-2 weeks'}, projects:[
-        {id:'u3p1',tier:'TIER 1',name:'Tempera Intro Worksheet',pts:2,desc:'Learn brushes, paint handling, cleanup, and the vocabulary for opacity, tint, and shade.',materials:[],steps:[],tip:'',rubric:[]},
-        {id:'u3p2',tier:'TIER 1',name:'Color Theory Worksheet',pts:2,desc:'Mix the primaries into a full color wheel, then add tints, shades, and complementary pairs.',materials:[],steps:[],tip:'',rubric:[]},
+        {id:'u3p1',tier:'TIER 1',name:'Tempera Intro Worksheet',pts:2,desc:'Learn the tempera kit, how the paint behaves, and the color words, then paint five warm-ups: a value scale, a blend, and more.',materials:[],steps:[],tip:'',rubric:[]},
+        {id:'u3p2',tier:'TIER 1',name:'Color Theory Worksheet',pts:2,desc:'Mix the primaries into all 12 colors of the Advanced Color Wheel, tint to hue to shade in every slice, then pin on an overlay that finds color schemes.',materials:[],steps:[],tip:'',rubric:[]},
         {id:'u3p3',tier:'TIER 2',name:'Blending Tubes (Smooth + Segmented)',pts:4,desc:'Paint two tubes that turn in space, one blended smoothly and one in stepped bands of color.',materials:[],steps:[],tip:'',rubric:[]},
         {id:'u3p4',tier:'TIER 2',name:'Sparkmatik Blobs',pts:4,desc:'Paint a set of glossy, candy-colored blob forms with crisp highlights and color-mixed shadows, in the style of Sparkmatik.',materials:[],steps:[],tip:'',rubric:[]},
         {id:'u3p5',tier:'TIER 2',name:'Impossible Shape Painting',pts:4,desc:'Paint an impossible figure, like a Penrose triangle, using flat value planes to sell an illusion that can\'t exist.',materials:[],steps:[],tip:'',rubric:[]},
-        {id:'u3p6',tier:'TIER 2',name:'2D Mecca Chameleon',pts:4,desc:'Paint a chameleon built from flat, bold color shapes and pattern, keeping every edge clean and every color vibrant.',materials:[],steps:[],tip:'',rubric:[]},
-        {id:'u3p7',tier:'TIER 3',name:'Burton Morris Product Painting',pts:8,desc:'Paint an oversized everyday product with bold outlines and flat color in the Pop Art style of Burton Morris.',materials:[],steps:[],tip:'',rubric:[]},
+        {id:'u3p6',tier:'TIER 2',name:'2D Mecca Chameleon',pts:4,desc:'Cut out a blank chameleon and paint it to match its background (Levels 1–3) so closely that it disappears.',materials:[],steps:[],tip:'',rubric:[]},
+        {id:'u3p7',tier:'TIER 3',name:'Burton Morris Product Painting',pts:8,desc:'Paint your own everyday object in Burton Morris’s Pop Art style on 9" x 12" paper: vivid color, thick black outlines, energy lines, and black triangles.',materials:[],steps:[],tip:'',rubric:[]},
         {id:'u3p8',tier:'WILD CARD',name:'Digital Painting (TBD)',pts:null,desc:'Take this unit\'s color mixing into a digital painting app; project details are still to be set.',materials:[],steps:[],tip:'',rubric:[]},
         {id:'u3p9',tier:'WILD CARD',name:'Disco Ball Painting',pts:null,desc:'Paint a disco ball, using a grid of tiles and bounced color to show reflection and light.',materials:[],steps:[],tip:'',rubric:[]},
       ]},
@@ -2886,8 +2910,8 @@ var CURRICULUM = [
       ]},
       { id:'u13',num:13,title:'Acrylic',overview:'Acrylic is fast, flexible, and unforgiving of muddy color, which makes it the right paint for this level. You\'ll mix precise value scales, paint crinkled and reflective surfaces, and learn to glaze, layer, and build texture. You\'ll finish with a large painting that pulls all of it together. By the end, you should be able to mix and layer acrylic to paint convincing light, reflection, and surface.',deadlines:{t1:'TBD',t2:'TBD',t3:'TBD'},times:{t1:'1-2 days each',t2:'4-6 days',t3:'1-2 weeks'}, projects:[
         {id:'u13p1',tier:'TIER 1',name:'Acrylic Intro Worksheet',pts:2,desc:'Learn acrylic handling, brushes, canvas prep, drying time, and palette care.',materials:[],steps:[],tip:'',rubric:[]},
-        {id:'u13p2',tier:'TIER 1',name:'Color Theory / Value Scales Worksheet+',pts:2,desc:'Mix tints, shades, tones, and a matched value scale for each color on the wheel.',materials:[],steps:[],tip:'',rubric:[]},
-        {id:'u13p3',tier:'TIER 2',name:'That\'s a Wrap!',pts:4,desc:'Paint a wrapped object, capturing the folds, crinkles, and highlights of foil or plastic.',materials:[],steps:[],tip:'',rubric:[]},
+        {id:'u13p2',tier:'TIER 1',name:'Color Theory / Value Scales Worksheet+',pts:2,desc:'The Advanced Color Wheel in acrylic: all 12 colors mixed from the primaries, with a smooth tint-to-shade value scale in every slice and the color-scheme overlay.',materials:[],steps:[],tip:'',rubric:[]},
+        {id:'u13p3',tier:'TIER 2',name:'That\'s a Wrap!',pts:4,desc:'Paint a wrapped gift box and bow from a reference photo in 2-point perspective, with soft edges for matte paper and crisp highlights for shiny ribbon.',materials:[],steps:[],tip:'',rubric:[]},
         {id:'u13p4',tier:'TIER 2',name:'Sparkmatik Blobs',pts:4,desc:'Paint glossy blob forms with smooth acrylic blends, crisp highlights, and reflected color, in the style of Sparkmatik.',materials:[],steps:[],tip:'',rubric:[]},
         {id:'u13p5',tier:'TIER 2',name:'3D Mecca Chameleon',pts:4,desc:'Paint a chameleon with full form, light, and texture instead of flat shapes.',materials:[],steps:[],tip:'',rubric:[]},
         {id:'u13p6',tier:'TIER 3',name:'Candy Box',pts:8,desc:'Paint a candy box composition that shows off color, reflection, and packaging detail.',materials:[],steps:[],tip:'',rubric:[]},

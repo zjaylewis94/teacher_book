@@ -29,7 +29,7 @@ Most Semester 2 units list only a T1 intro worksheet so far.
 - `index.html` is the book (uploaded as `teacher_book.html` on Sep 27, 2026). Saved data: localStorage `teacher_book_v2`
   (v1 until Sep 28; on first load a v1 book is copied forward once and v1 is left in place as a fallback).
 - **A saved book keeps its own copy of the curriculum**, so editing `SEED`/`CURRICULUM` alone never reaches Zach's
-  devices. To ship new seeded content: raise `SEED.contentVersion` (now 4) and add a `migrateToVn()` step that
+  devices. To ship new seeded content: raise `SEED.contentVersion` (now 5) and add a `migrateToVn()` step that
   `migrateContent()` calls; it runs first in `hydrateState()`. Zach asked (Sep 28) for old drafts and last year's
   courses to be deleted rather than archived; git history keeps them (e.g. `git show a44fbfd:index.html`).
 - Loading (`initState`): a fresh device starts from `SEED` with `_ts: 0` and stores nothing until the first edit. An upgraded
