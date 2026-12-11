@@ -1,0 +1,47 @@
+<!doctype html><html><body style="margin:0;background:#fff">
+<script>
+// Exam picture questions (Dec 2026). Each figure is a 600x300 SVG, screenshotted to PNG.
+let seed=3; const r=()=> (seed=(seed*9301+49297)%233280)/233280;
+const W=600,H=300, svg=(id,inner)=>`<svg id="${id}" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;background:#fff">${inner}</svg>`;
+// shaded sphere: light from top-left, shadow side = right crescent + cast shadow
+const clipSph=`<clipPath id="CL"><circle cx="300" cy="140" r="100"/></clipPath><mask id="SH"><rect width="600" height="300" fill="black"/><circle cx="300" cy="140" r="100" fill="white"/><circle cx="262" cy="104" r="104" fill="black"/></mask>`;
+function sphere(id,marks,castMarks){return svg(id,`<defs>${clipSph}<mask id="CS"><rect width="600" height="300" fill="black"/><ellipse cx="345" cy="244" rx="120" ry="22" fill="white"/><circle cx="300" cy="140" r="102" fill="black"/></mask></defs>
+<g mask="url(#SH)">${marks}</g><g mask="url(#CS)">${castMarks}</g>
+<line x1="60" y1="244" x2="540" y2="244" stroke="#999" stroke-width="1.5"/><circle cx="300" cy="140" r="100" fill="none" stroke="#111" stroke-width="3"/>`);}
+let hatch='';for(let x=150;x<470;x+=7)hatch+=`<line x1="${x}" y1="20" x2="${x-90}" y2="290" stroke="#111" stroke-width="2"/>`;
+let hatch2='';for(let x=60;x<640;x+=7)hatch2+=`<line x1="${x}" y1="20" x2="${x+90}" y2="290" stroke="#111" stroke-width="2"/>`;
+let dots='';for(let i=0;i<3200;i++){const x=180+r()*260,y=30+r()*230;dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" fill="#111"/>`;}
+let scrib='M200 60';for(let i=0;i<260;i++)scrib+=` Q${(190+r()*260).toFixed(0)} ${(40+r()*220).toFixed(0)} ${(190+r()*260).toFixed(0)} ${(40+r()*220).toFixed(0)}`;
+const out=[];
+out.push(sphere('shade_hatching',hatch,hatch));
+out.push(sphere('shade_crosshatching',hatch+hatch2,hatch+hatch2));
+out.push(sphere('shade_stippling',dots,dots.replace(/r="1.9"/g,'r="2.2"')));
+// one-point room
+const vp=[300,140];let room=`<rect x="180" y="80" width="240" height="120" fill="none" stroke="#111" stroke-width="3"/>`;
+for(const [x,y] of [[20,10],[580,10],[20,290],[580,290]]) room+=`<line x1="${x}" y1="${y}" x2="${x+(vp[0]-x)*((x<300?180:420)-x)/(vp[0]-x)}" y2="${y+(vp[1]-y)*((x<300?180:420)-x)/(vp[0]-x)}" stroke="#111" stroke-width="3"/>`;
+room+=`<rect x="255" y="140" width="45" height="60" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="${vp[0]}" cy="${vp[1]}" r="4" fill="#d22"/><line x1="0" y1="140" x2="600" y2="140" stroke="#d22" stroke-width="1.2" stroke-dasharray="6 5"/>`;
+for(const x of [40,560]){const t=x<300?0.55:0.55;}
+out.push(svg('persp_one',room));
+// two-point box
+const L=[30,110],R=[570,110];const fx=300,tp=175,bot=265,lx=200,rx=410;
+const pt=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const tl=pt([fx,tp],L,(fx-lx)/(fx-L[0])),bl=pt([fx,bot],L,(fx-lx)/(fx-L[0])),tr=pt([fx,tp],R,(rx-fx)/(R[0]-fx)),br=pt([fx,bot],R,(rx-fx)/(R[0]-fx));
+let box=`<line x1="0" y1="110" x2="600" y2="110" stroke="#d22" stroke-width="1.2" stroke-dasharray="6 5"/><circle cx="30" cy="110" r="4" fill="#d22"/><circle cx="570" cy="110" r="4" fill="#d22"/>`;
+for(const p of [[fx,tp],[fx,bot],tl,bl]) box+=`<line x1="${p[0]}" y1="${p[1]}" x2="${L[0]}" y2="${L[1]}" stroke="#aaa" stroke-width="1"/>`;
+for(const p of [[fx,tp],[fx,bot],tr,br]) box+=`<line x1="${p[0]}" y1="${p[1]}" x2="${R[0]}" y2="${R[1]}" stroke="#aaa" stroke-width="1"/>`;
+const X=(a,b,c,d)=>{const t=((c[0]-a[0])*(d[1]-c[1])-(c[1]-a[1])*(d[0]-c[0]))/((b[0]-a[0])*(d[1]-c[1])-(b[1]-a[1])*(d[0]-c[0]));return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];};
+const bk=X(tl,R,tr,L); box+=`<line x1="${tl[0]}" y1="${tl[1]}" x2="${R[0]}" y2="${R[1]}" stroke="#aaa" stroke-width="1"/><line x1="${tr[0]}" y1="${tr[1]}" x2="${L[0]}" y2="${L[1]}" stroke="#aaa" stroke-width="1"/><polygon points="${tl} ${bk} ${tr} ${fx},${tp}" fill="#fff" stroke="#111" stroke-width="3"/>`;
+box+=`<polygon points="${tl} ${fx},${tp} ${fx},${bot} ${bl}" fill="#ddd" stroke="#111" stroke-width="3"/><polygon points="${fx},${tp} ${tr} ${br} ${fx},${bot}" fill="#999" stroke="#111" stroke-width="3"/>`;
+out.push(svg('persp_two',box));
+// cross-contour form
+let cc='';for(let i=-4;i<=4;i++){const ry=Math.abs(i)*0+28,y=140+i*20,rx=Math.sqrt(Math.max(0,1-(i*20/100)**2))*100;cc+=`<ellipse cx="300" cy="${y}" rx="${rx.toFixed(1)}" ry="${(rx*0.28).toFixed(1)}" fill="none" stroke="#111" stroke-width="2" clip-path="url(#HB)"/>`;}
+for(let k=-3;k<=3;k++){cc+=`<ellipse cx="300" cy="140" rx="${Math.abs(k)*32}" ry="100" fill="none" stroke="#111" stroke-width="2" clip-path="url(#${k<0?'LH':'RH'})"/>`;}
+out.push(svg('cross_contour',`<defs><clipPath id="HB"><rect x="0" y="0" width="600" height="300"/></clipPath><clipPath id="LH"><rect x="0" y="0" width="300" height="300"/></clipPath><clipPath id="RH"><rect x="300" y="0" width="300" height="300"/></clipPath></defs>${cc}<circle cx="300" cy="140" r="100" fill="none" stroke="#111" stroke-width="3.5"/>`));
+// color swatches
+const row=(cols)=>cols.map((c,i)=>`<rect x="${30+i*(540/cols.length)}" y="70" width="${540/cols.length-10}" height="160" rx="10" fill="${c}" stroke="#111" stroke-width="2"/>`).join('');
+out.push(svg('color_tints',row(['#C41E3A','#D4505F','#E08390','#EBB3BA','#F7E3E6'])));
+out.push(svg('color_complementary',row(['#1F4FB4','#F28C1E'])));
+out.push(svg('color_monochromatic',row(['#0D2A5C','#1F4FB4','#4C7CD6','#8DAFEA','#CFDDF7'])));
+out.push(svg('color_analogous',row(['#F6D32D','#B5D334','#4CAF50','#1E9C8C'])));
+document.body.innerHTML=out.join('<br>');
+</script></body></html>
