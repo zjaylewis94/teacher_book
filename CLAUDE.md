@@ -2,7 +2,7 @@
 
 Mr. Lewis's high school art curriculum book: Drawing & Painting, two levels.
 **Top priority in the library** (order: Teacher → Coaching → Ramination and Codex, tied).
-Public repo, and the site is served at https://zjaylewis94.github.io/teacher_book/ once `index.html` exists.
+Public repo, served at https://zjaylewis94.github.io/teacher_book/.
 
 ## Privacy rule
 This repo is public. **Never add student names, grades, rosters or photos of student work** that
@@ -62,11 +62,12 @@ Most Semester 2 units list only a T1 intro worksheet so far.
   Keys must be unique per book, and big attachments in one book eat into the others' room.
 
 ## Worksheets
-`worksheets/` holds printable handouts. They're separate from the app, and each is a letter-size HTML page on the shared
+`worksheets/` holds printable handouts. **Zach designs the finished sheets in Photoshop** (see "who makes what" below), so don't build
+a styled one in code unless he asks. The notes here are for the existing code-built sheets and for plain materials. They're separate from the app, and each is a letter-size HTML page on the shared
 theme `worksheets/worksheet.css`. The look is set by `worksheets/DESIGN_MANUAL.md` (see the design manual section below).
 Each sheet has a black-and-white print version and, where useful, a `?color` copy for Classroom.
 `node worksheets/export.js <page>.html [--front img/x.webp] --out pdf/<name>` builds the PDF and fails on overflow.
-Read `worksheets/README.md` before making a new one, and extend the theme rather than starting a new look.
+Read `worksheets/README.md` before making or changing one. When a sheet is built in code, extend the theme.
 First sheet (Sep 30, 2026): Tunnel Book. The front is Zach's hand-drawn how-to, the back is "Building your scene"
 (FG/MG/BG, depth tricks, scene ideas, planning boxes).
 
@@ -149,11 +150,7 @@ page, Ink Wash Blockout / Pen Texture.
 - **Synced with the UNIT GUIDES doc on Sep 28, 2026** (content version 2):
   - Art Curriculum in the sidebar (`CURRICULUM` data) holds Draw + Paint 1–4, Units 1–20. Each project has its name, description,
     points and `suggested:true` where the doc says "(suggested)". Tier 2 is 4 pts, there's one Tier 3, and wild cards show as `WILD CARD`.
-  - Carried-over write-ups: U1 Value Practice, Shading with Forms and 1 Point Perspective Room (from the old Ramhaus Unit 1),
-    and U5 Koons Dog (from last year). Every other project says "Not written yet".
-  - Syllabus → Project Overview and Year at a Glance were rewritten from the doc. The Sub Guide and Official Syllabus now say Tier 2 = 4 pts.
-  - The old medium-by-medium unit chapters, old syllabus pages, old Ramhaus Unit 1 and last year's courses were deleted
-    on Sep 28 at Zach's request (content version 4).
+  - What was carried over, rewritten and deleted that day is in `docs/curriculum_history.md`.
   - **Open question for Zach:** the syllabus letter grades (A = 15–20) assume a 20-point unit. Doc units now total
     20–28 points (e.g. Unit 3 is 2×2 + 4×4 + 8 = 28). Don't change the scale without him.
   - When the doc changes, re-read it and regenerate `CURRICULUM` from it rather than hand-editing (the Sep 28 build
