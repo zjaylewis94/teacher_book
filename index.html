@@ -936,6 +936,32 @@ li::marker{font-weight:bold;color:#15425a}
 .park .strap strong{letter-spacing:1px}
 @media print{html,body{background:white;zoom:1!important}.bp{margin:0}}</script>
 <style>
+.pc{font-size:.84rem;line-height:1.5;color:var(--text);overflow-wrap:anywhere}
+.pc-tools{display:flex;gap:8px;flex-wrap:wrap}
+.pc-tools select,.pc-tools button,.pc-note{font:inherit;color:var(--text);background:var(--s2);padding:9px 10px;min-width:0;max-width:100%;border:1px solid var(--br);border-radius:6px}
+.pc-tools select{flex:1 1 200px}
+.pc-tools button{background:var(--gold);color:white;cursor:pointer;font-weight:700}
+.pc-score{font-weight:700;margin:16px 0 4px}
+.pc progress{display:block;width:100%;height:9px;accent-color:var(--gold)}
+.pc-info,.pc-pending,.pc-helper,.pc small{font-size:.76rem;color:var(--dim);margin:7px 0 12px}
+.pc-project{border:1px solid var(--br);border-radius:10px;margin:10px 0;padding:12px 15px;background:var(--s1)}
+.pc summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none;font-size:.94rem;font-weight:700}
+.pc summary::-webkit-details-marker{display:none}
+.pc summary:before{content:'+';color:var(--gold);font-size:1.15rem}
+.pc details[open] summary:before{content:'−'}
+.pc summary b{margin-left:auto;color:var(--gold);font-variant-numeric:tabular-nums}
+.pc small{display:block;margin:0}
+.pc summary small{font-size:.67rem;letter-spacing:.6px;text-transform:uppercase}
+.pc summary .pc-pending{margin:3px 0 0;letter-spacing:0;text-transform:none;font-size:.76rem;font-weight:400}
+.pc-project.complete summary b,.pc-project.complete .pc-pending{color:#21714c}
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:8px 16px;margin:12px 0}
+.pc-item{border-top:1px solid var(--br);padding-top:6px}
+.pc-item label{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;padding:4px 0}
+.pc-item input{accent-color:#21714c;width:17px;height:17px;cursor:pointer;flex:none;margin:0}
+.pc-item small{padding-left:25px}
+.pc-item a{color:var(--gold);text-decoration:underline}
+.pc-note{width:100%;font-size:.78rem;box-sizing:border-box}
+@media(max-width:560px){.pc-tools>*{width:100%}.pc-project{padding:10px}.pc-item label{min-height:32px}}
 .curr-view-tabs{flex-wrap:wrap}.binder-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.binder-tools label{display:grid;gap:4px;flex:1;min-width:145px;font-size:.78rem}.binder-tools select,.binder-tools button{padding:10px 8px;font:inherit;min-width:0;max-width:100%;color:var(--text);background:var(--s1);border:1px solid var(--br);border-radius:6px}.binder-tools select{width:100%}.binder-tools button{background:var(--army);color:white;font-size:.85rem;font-weight:600;cursor:pointer}.binder-tools button:disabled{opacity:.48}.binder-info{margin:10px 0;font-size:.8rem;line-height:1.45;color:var(--mid)}.binder-panel iframe{display:block;width:100%;height:72vh;border:1px solid var(--br);border-radius:4px}.curr-view-tab{white-space:normal}
 </style>
 </head>
@@ -4527,6 +4553,273 @@ function renderClassroomPosts(main, posts) {
   });
 }
 
+// Project Checklist. The public snapshot contains curriculum references only.
+// Personal decisions live in S.projectChecks, never in the seed or the file inventory.
+const CHECK_ITEMS = {
+  guide:['Unit guide','Include the project in the unit guide.'],
+  post:['Classroom post','Prepare assignment text and steps for Classroom.'],
+  sheet:['Worksheet / handout','Find the student page or practice sheet.'],
+  demo:['Instruction page','Find an illustrated, step-by-step demonstration.'],
+  cover:['Cover page','Find the illustrated project cover.'],
+  slides:['Slides','Find the lesson deck.'],
+  example:['Teacher example','Confirm a finished example you made.'],
+  color:['Color version','Find the digital color handout for Classroom.'],
+  printed:['Printed copies','Confirm a class set is printed and in the drawer.'],
+  video:['Raminations video','Confirm the finished Rammy Short for this unit.']
+};
+const CHECK_TIERS = {
+  'TIER 1':['guide','post','sheet','cover','color','printed'],
+  'TIER 2':['guide','post','sheet','demo','cover','example','color','printed'],
+  'TIER 3':Object.keys(CHECK_ITEMS),
+  'WILD CARD':['guide','post','sheet','cover','example','color','printed']
+};
+// Nine rows from the November checklist sit outside the current plan.
+function checkExtras(unit){
+  if(unit.id==='u1')return [{id:'extra1box',tier:'TIER 1',name:'Box Practice'}];
+  if(!['u2','u12'].includes(unit.id))return [];
+  return ['Tunnel Book','Food Truck','Life & Death (The Truck Problem)','Festival of Arts Submission']
+    .map((name,i)=>({id:'extra'+unit.id+'-'+i,tier:'WILD CARD',name}));
+}
+const checkTunnel={sheet:'Tunnel Book • handout',cover:'Tunnel Book • cover PNG',pdf:{sheet:'tunnel_book'}};
+const checkTruck={sheet:'Food Truck • pages 1–2',cover:'Food Truck • cover PNG'};
+const checkLife={sheet:'Life & Death • print',cover:'Life & Death • cover PNG',color:'Life & Death • color',pdf:{sheet:'life_and_death',color:'life_and_death_color'}};
+const checkFestival={cover:'Festival of Arts • cover PNG',hint:'Earlier checklist lists a submission form. Verify a OneDrive copy.'};
+const checkUrban={demo:'Urban Sketching • print demo, pp. 1–2',color:'05 Urban sketching reference • color',pdf:{demo:'insight_urban_sketching_bw',color:'u04_urban_sketching'}};
+const checkInk={sheet:'Pen + Ink Intro • print',cover:'Pen + Ink Intro • cover PNG',pdf:{sheet:'u02_pen_ink_intro'}};
+const checkShade={sheet:'Pen Shading • print',cover:'Pen Shading Techniques • cover PNG',pdf:{sheet:'u02_pen_shading'}};
+const checkLine={sheet:'Line Quality • print',cover:'Line Quality + Weights • cover PNG',color:'Line Quality + Weights • color PNGs 1–4',pdf:{sheet:'u02_line_quality'}};
+const checkOctober={sheet:'Inktober 2026 • prompt list',cover:'Inktober • cover PNG'};
+const checkMask={cover:'Halloween Mask • cover PNG'};
+const CHECK_FILES={
+  u1p1:{sheet:'Pencil Worksheet • pages 1–2'},
+  u1p2:{sheet:'New Value Studies • pages 1–2'},
+  u1p3:{sheet:'Shading with Forms • pages 1–2',cover:'Shading with Forms • cover PNG'},
+  extra1box:{sheet:'Box Practice • pages 1–2',hint:'Guide and post listed in November. Check current versions.'},
+  u1p4:{sheet:'Mad Scientist • shading page',demo:'Light Logic Cheat Sheet • pages 1–2'},
+  u1p5:{sheet:'Extruding 101 • pages 1–6',demo:'Extruding 101 • illustrated steps'},
+  u1p6:{demo:'1 Point Perspective Room • illustrated steps'},
+  u1p7:checkTunnel,u1p8:checkTruck,
+  u2p1:checkInk,u2p2:checkShade,u2p3:checkLine,
+  u2p4:{hint:'Earlier checklist lists a Contour Hand draft. Verify the handout in OneDrive.'},
+  u2p5:{cover:'Zentangle • cover PNG',hint:'Verify the pattern practice sheet.'},
+  u2p6:{hint:'Earlier checklist lists a still life worksheet, demo and slides. Confirm the current files.'},
+  u2p7:checkOctober,u2p8:checkMask,
+  u3p1:{sheet:'Tempera Intro • print',color:'Tempera Intro • color',pdf:{sheet:'u03_tempera_intro',color:'u03_tempera_intro_color'}},
+  u3p2:{cover:'Color Theory Worksheet • cover PNG'},
+  u3p4:{hint:'The Classroom draft says Wild Card. This plan uses Tier 2.'},
+  u3p6:{sheet:'Meccha Chameleon • templates',pdf:{sheet:'u03_chameleon'}},
+  u3p7:{slides:'Burton Morris • 22 slides'},
+  u4p1:{hint:'January 4–15 prep and practice • p. 3. Older Watercolor Practice Page also available.'},
+  u4p3:{hint:'Single Object Study is a separate observation exercise. Verify technique before reusing.'},
+  u4p4:{demo:'Watercolor Contour Portraits • illustrated rules and steps',hint:'Older portrait sheet includes a small painted sample. Confirm authorship before counting a teacher example.'},
+  u4p5:checkUrban,
+  u11p1:{sheet:'Advanced Pencil • pages 1–2'},
+  u11p2:{sheet:'Advanced Gradient Exercises • templates 1–4',cover:'Advanced Gradient Exercises • cover PNG'},
+  u11p4:{sheet:'Editing Primes • form practice',demo:'How to Make / Edit • five forms'},
+  u11p6:{hint:'An older landscape design file exists. Verify the printable how-to.'},
+  u11p7:{...checkTunnel,hint:'Shared handout. Adapt for five layers and atmospheric depth.'},
+  u11p8:{cover:checkTruck.cover,hint:'The older truck sheet is for one-point perspective. Confirm a two-point version.'},
+  u12p1:{...checkInk,hint:'Shared beginner handout. Review the advanced extension.'},
+  u12p2:checkShade,u12p3:checkLine,
+  u12p4:{cover:'Contour Objects Illusion • cover PNG',hint:'Listed as Contour Objects Illusion in November. Check the worksheet against the current task.'},
+  u12p5:{sheet:'Ink Wash Painting • pages 1–2',hint:'The example shows page 1. Verify a finished pen texture study.'},
+  u12p6:{sheet:'Sumi-e • prelim print',demo:'Sumi-e • brush guide',color:'Sumi-e • color prelim',cover:'Sumi-e • cover PNG',pdf:{sheet:'u12_sumi_e_prelim',demo:'u12_sumi_e',color:'u12_sumi_e_prelim_color'}},
+  u12p7:checkOctober,u12p8:checkMask,
+  u13p2:{sheet:'Advanced Color Wheel • templates',hint:'Check the sample wheel against the value scale requirement.'},
+  u13p3:{cover:'That’s a Wrap! • gift box poster',hint:'A 19-slide deck is available. Review the gift box reference against the acrylic assignment.'},
+  u14p1:{hint:'January 4–15 prep and practice • p. 4. Use the advanced worksheet.'},
+  u14p3:{hint:'Choose a dessert reference with clear shadows before the lesson.'},
+  u14p5:checkUrban
+};
+for(const id of ['u2','u12']){
+  [checkTunnel,checkTruck,checkLife,checkFestival].forEach((file,i)=>CHECK_FILES['extra'+id+'-'+i]=file);
+}
+
+// Resolve the audited pages by original ID, independent of the teacher’s project order.
+const CHECK_GUIDE_GAPS=['u3p3','u3p5','u3p8','u13p1','u13p4','u13p7'];
+function checkEvidence(u,p){
+  const original=CURRICULUM.flatMap(c=>c.units).find(v=>v.id===u.id)?.projects.find(v=>v.id===p.id);
+  const extra=checkExtras(u).find(v=>v.id===p.id);
+  if(!(original||extra))return {};
+  if((original||extra).name!==p.name)return {hint:'Title changed. Confirm resources for the new title.'};
+  const found={...CHECK_FILES[p.id]};
+  if((original&&!CHECK_GUIDE_GAPS.includes(p.id))||(extra&&extra.name!=='Box Practice'&&!extra.name.startsWith('Life & Death')))found.guide='Unit Guides • Unit '+u.num;
+  const title=p.name==='Inktober Sketchbook'?'Inktober':p.name;
+  const post=(CLASSROOM_POSTS[u.id]||[]).find(a=>a.title.replace(/^\[[^\]]+\]\s*/,'')===title);
+  if(post?.desc&&post.steps?.length&&post.group===p.tier)found.post='Teacher Book • Classroom draft';
+  if(original&&springPosts[p.id]){
+    const n=Number(p.id.split('p')[1]), first=['u4','u14'].includes(u.id)?6:4;
+    found.guide='02 Student masters • p. 1';
+    found.post='01 Teacher binder • draft p. '+(first+2*(n-1));
+    found.sheet='02 Student masters • p. '+(n+1);
+    found.cover='04 Cover sheets • p. '+(n+1)+' + PNG '+String(n).padStart(2,'0');
+    found.rubric='03 Scoring sheets • p. '+n;
+  }
+  return found;
+}
+function projectCheck(u,p){
+  const files=checkEvidence(u,p), saved=S.projectChecks?.[p.id]||{};
+  const keys=CHECK_TIERS[p.tier]||[];
+  const items=keys.map(k=>({key:k,label:CHECK_ITEMS[k][0],source:files[k],link:files.pdf?.[k],
+    checked:typeof saved[k]==='boolean'?saved[k]:!!files[k]}));
+  return {p,files,items,have:items.filter(a=>a.checked).length,need:items.length};
+}
+function checkTotal(rows){
+  return rows.reduce((t,r)=>({have:t.have+r.have,need:t.need+r.need}),{have:0,need:0});
+}
+function checkRows(u,mode){
+  const route=SPRING_UNITS[u.id]?.route||[];
+  let projects=u.projects;
+  if(mode==='extra')projects=checkExtras(u);
+  if(mode==='core'||mode==='january')projects=route.slice(0,mode==='january'?2:route.length).map(([id])=>u.projects.find(p=>p.id===id)).filter(Boolean);
+  return projects.map(p=>projectCheck(u,p)).filter(r=>r.need);
+}
+
+// Optional direct links from a prep list, e.g. #checklist/4/january.
+let checkScope={};
+function openCheckLink(){
+  const link=location.hash.match(/^#checklist\/(\d+)(?:\/(january|core|extra))?$/);
+  if(!link)return;
+  const id='u'+link[1], c=(S.curriculum||CURRICULUM).find(c=>c.units.some(u=>u.id===id));
+  if(!c)return;
+  checkScope[id]=link[2]||'all';
+  currUnitView='checklist';
+  openUnit(c.id,id);
+  document.querySelector('.curr-view-tabs')?.scrollIntoView({block:'start'});
+}
+function renderProjectChecks(main,course,u){
+  const panel=el('section','pc');
+  main.appendChild(panel);
+  panel.innerHTML='<div class="pc-tools"><select aria-label="Jump to unit checklist"></select><select aria-label="Checklist scope"></select><button type="button">Print / Save PDF</button></div>'+
+    '<div class="pc-score" aria-live="polite"></div><progress aria-label="Checklist progress"></progress>'+
+    '<p class="pc-info"></p><div class="pc-list"></div>';
+  const [jump,scope]=panel.querySelectorAll('select'),list=panel.querySelector('.pc-list');
+  const info=panel.querySelector('.pc-info'),bar=panel.querySelector('progress'),score=panel.querySelector('.pc-score');
+  const units=(S.curriculum||CURRICULUM).flatMap(c=>c.units.map(v=>[c,v]));
+  for(const [,v] of units){
+    const t=checkTotal(checkRows(v,'all'));
+    jump.add(new Option('Unit '+v.num+' · '+v.title+'  ('+t.have+'/'+t.need+')',v.id));
+  }
+  jump.value=u.id;
+  jump.onchange=()=>{const [c,v]=units[jump.selectedIndex];openUnit(c.id,v.id);};
+  scope.add(new Option('All planned projects','all'));
+  if(['u4','u14'].includes(u.id))scope.add(new Option('First two weeks · Jan 4–15','january'));
+  if(SPRING_UNITS[u.id])scope.add(new Option('Proposed core sequence','core'));
+  if(checkExtras(u).length)scope.add(new Option('November extras · separate','extra'));
+  if([...scope.options].some(o=>o.value===checkScope[u.id]))scope.value=checkScope[u.id];
+  const label=()=>scope.selectedOptions[0].textContent;
+  const current=()=>checkRows(u,scope.value);
+  function refresh(){
+    const rows=current(), t=checkTotal(rows);
+    score.textContent=t.have+' of '+t.need+' items checked  ·  '+(t.need-t.have)+' open  ·  '+rows.length+' projects';
+    bar.max=t.need||1;bar.value=t.have;
+    const all=checkTotal(checkRows(u,'all'));
+    jump.selectedOptions[0].textContent='Unit '+u.num+' · '+u.title+'  ('+all.have+'/'+all.need+')';
+  }
+  function render(){
+    list.replaceChildren();
+    refresh();
+    info.textContent='OneDrive and Teacher Book review · Dec 29, 2026. Open boxes need confirmation. A draft counts as post text only. Check printed copies after you make the class set. Changes save with your book.';
+    if(SPRING_UNITS[u.id])info.textContent+=' Find numbered PDFs in Spring 2027 under this unit. Use Sub binder & print for copies.';
+    if(u.id==='u13')info.textContent+=' Original plan shown. Fall 2026 skipped Tier 2 and used That’s a Wrap! for Tier 3 (8 points).';
+    if(scope.value==='extra')info.textContent+=' These older checklist entries are excluded from the unit total.';
+    if(u.projects.some(p=>!CHECK_TIERS[p.tier]))info.textContent+=' Quizzes and unassigned tiers are outside the checklist.';
+    current().forEach((row,index)=>{
+      const {p,files,items}=row;
+      const box=el('details','pc-project'),head=el('summary'),title=el('span'),count=el('b'),tag=el('small');
+      box.open=index===0||scope.value==='january';
+      const day=SPRING_UNITS[u.id]?.route.find(r=>r[0]===p.id);
+      tag.textContent=[p.tier,p.pts!=null?p.pts+' pts':'',p.suggested?'Suggested':'',day?'Proposed days '+day[1]:''].filter(Boolean).join('  ·  ');
+      title.append(tag,document.createTextNode(p.name));
+      head.append(title,count);box.appendChild(head);
+      const grid=el('div','pc-grid');box.appendChild(grid);
+      const pending=el('small','pc-pending');
+      title.appendChild(pending);
+      function recount(){
+        const r=projectCheck(u,p);
+        count.textContent=r.have+'/'+r.need;
+        pending.textContent=r.items.filter(a=>!a.checked).map(a=>a.label).join(' · ')||'All items checked';
+        box.classList.toggle('complete',r.have===r.need);
+      }
+      recount();
+      function change(k,value){
+        S.projectChecks=S.projectChecks||{};
+        const entry=S.projectChecks[p.id]=S.projectChecks[p.id]||{};
+        entry[k]=value;
+        save();
+      }
+      for(const a of items){
+        const cell=el('div','pc-item'),line=el('label'),tick=el('input'),sub=el('small');
+        tick.type='checkbox';tick.checked=a.checked;tick.dataset.key=a.key;
+        line.append(tick,document.createTextNode(a.label));
+        function describe(){
+          sub.replaceChildren();
+          const manual=tick.checked!==!!a.source;
+          if(manual)sub.append(tick.checked?'Confirmed by you':'Recheck · ');
+          if(a.link){
+            const link=el('a');link.href='worksheets/pdf/'+a.link+'.pdf';link.target='_blank';link.rel='noopener';link.textContent=a.source;
+            sub.append(link);
+          }else if(a.source||!manual)sub.append(a.source||CHECK_ITEMS[a.key][1]);
+        }
+        describe();
+        tick.onchange=()=>{change(a.key,tick.checked);describe();recount();refresh();};
+        cell.append(line,sub);grid.appendChild(cell);
+      }
+      if(files.rubric||files.hint){
+        const note=el('p','pc-helper');
+        note.textContent=[files.rubric,files.hint].filter(Boolean).join('   •   ');
+        box.appendChild(note);
+      }
+      const memo=el('input','pc-note');memo.type='text';memo.placeholder='Add a file location or prep note';
+      memo.setAttribute('aria-label','Prep note for '+p.name);
+      memo.value=S.projectChecks?.[p.id]?.note||'';
+      memo.oninput=()=>change('note',memo.value);
+      box.appendChild(memo);list.appendChild(box);
+    });
+    if(!list.childElementCount)list.textContent='No projects in this selection.';
+    panel.querySelector('button').disabled=!list.childElementCount;
+  }
+  scope.onchange=()=>{checkScope[u.id]=scope.value;render();};
+  panel.querySelector('button').onclick=()=>{
+    const frame=el('iframe');frame.title='Printable project checklist';
+    frame.style.cssText='position:fixed;left:-200vw;top:0;width:8.5in;height:11in;border:none';
+    frame.onload=()=>{
+      if(!frame.contentDocument?.querySelector('section'))return;
+      const win=frame.contentWindow;
+      win.onafterprint=()=>setTimeout(()=>frame.remove(),500);
+      win.focus();win.print();
+    };
+    frame.srcdoc=checkPaper(course,u,current(),label());
+    panel.appendChild(frame);
+  };
+  render();
+}
+
+// Keep the paper checklist independent of the app's chrome and current accordion state.
+function checkPaper(course,u,rows,scope){
+  const e=escHtml,t=checkTotal(rows);
+  let html='<!doctype html><html lang="en"><meta charset="utf-8"><title>Unit '+e(u.num)+' • Project checklist</title><style>'+
+    '@page{size:letter portrait;margin:.48in}body{margin:0;color:#191919;font:10pt/1.35 Arial,sans-serif}header{border-top:5px solid;padding-top:7px;font-weight:bold;text-transform:uppercase;letter-spacing:1px}h1{font-size:20pt;margin:5px 0}p{margin:4px 0}section{break-inside:avoid;border-top:1pt solid;margin-top:'+(rows.length>=8?'5px':'9px')+';padding-top:'+(rows.length>=8?'4px':'6px')+';overflow-wrap:anywhere}b{float:right}h2{font-size:11pt;margin:0 0 3pt}small{font-size:9pt}div{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:9pt}i{display:inline-block;width:9pt;height:9pt;border:1px solid;vertical-align:-1pt;font: bold 9pt/9pt Arial;text-align:center;margin-right:4px}footer{margin-top:12pt;border-top:2pt solid;padding-top:6pt;font-size:9pt}</style>'+
+    '<header>RAMHAUS &nbsp; / &nbsp; '+e(course.label)+' <b>Project checklist</b></header><h1>Unit '+e(u.num)+' · '+e(u.title)+'</h1>'+
+    '<p>'+e(scope)+' &nbsp; / &nbsp; '+t.have+' of '+t.need+' items checked &nbsp; / &nbsp; '+(t.need-t.have)+' open</p>';
+  rows.forEach(({p,items,have,need,files})=>{
+    const note=S.projectChecks?.[p.id]?.note;
+    const days=SPRING_UNITS[u.id]?.route.find(r=>r[0]===p.id);
+    html+='<section><b>'+have+'/'+need+'</b><h2>'+e(p.name)+' <small> · '+e(p.tier)+(p.suggested?' · suggested':'')+(days?' · proposed days '+e(days[1]):'')+'</small></h2>'+
+      '<div>'+items.map(a=>'<span><i>'+(a.checked?'X':'')+'</i>'+e(({sheet:'Handout',post:'Post draft',demo:'Demo page',example:'Example',video:'Rammy Short',printed:'Class set'})[a.key]||a.label)+'</span>').join('')+'</div>';
+    if(files.rubric)html+='<small>'+e([files.sheet,files.post,files.cover,files.rubric].join('  /  '))+'</small>';
+    else {
+      const sources=items.filter(a=>a.checked&&a.source&&!['guide','post'].includes(a.key)).map(a=>a.source);
+      if(sources.length)html+='<small>'+e(sources.join(' / '))+'</small>';
+    }
+    if(files.hint)html+='<p><small>'+e(files.hint)+'</small></p>';
+    if(note)html+='<p>'+e(note)+'</p>';
+    html+='</section>';
+  });
+  return html+'<footer>OneDrive and Teacher Book review · Dec 29, 2026. Open boxes need confirmation. Confirm publication in Classroom. Check class sets after printing.'+(SPRING_UNITS[u.id]?' Find numbered files in the Spring 2027 unit folder. The unit guide is on page 1 of Student masters.':'')+(u.id==='u13'?' Fall 2026 skipped Tier 2 and used That’s a Wrap! for Tier 3 (8 points).':'')+'</footer></html>';
+}
+
+
 function renderCurriculum(cv) {
   cv.style.cssText='padding:0;overflow:hidden;display:flex;flex-direction:column;flex:1';
 
@@ -4711,7 +5004,7 @@ function renderCurriculum(cv) {
   if (!hasBinder && currUnitView==='binder') currUnitView='projects';
   var crPosts = hasBinder ? unit.projects.map(binderPost) : CLASSROOM_POSTS[unit.id] || [];
   var viewTabs = el('div','curr-view-tabs');
-  [['projects','Projects'],['classroom','Google Classroom'+(crPosts.length ? ' ('+crPosts.length+')' : '')]].concat(hasBinder ? [['binder','Sub binder & print']] : []).forEach(function(v){
+  [['projects','Projects'],['classroom','Google Classroom'+(crPosts.length ? ' ('+crPosts.length+')' : '')],['checklist','Project checklist']].concat(hasBinder ? [['binder','Sub binder & print']] : []).forEach(function(v){
     var b = el('button','curr-view-tab'+(currUnitView===v[0]?' on':''));
     b.type='button'; b.textContent=v[1];
     b.onclick=function(){ currKeepScroll(function(){ currUnitView=v[0]; renderCanvas(); }); };
@@ -4719,6 +5012,7 @@ function renderCurriculum(cv) {
   });
   main.appendChild(viewTabs);
   if (currUnitView === 'classroom') { renderClassroomPosts(main, crPosts); return; }
+  if (currUnitView === 'checklist') { renderProjectChecks(main,course,unit); return; }
   if (currUnitView === 'binder') { renderBinder(main,course,unit); return; }
 
   var tiers = CURR_TIERS;
@@ -4772,6 +5066,8 @@ function renderCurriculum(cv) {
         var pName = el('div','curr-proj-name'); pName.textContent=proj.name;
         if (proj.suggested) { var sg = el('span','curr-sug'); sg.textContent='suggested'; pName.appendChild(sg); }
         var metaParts = [currPtsText(proj)];
+        const readiness=projectCheck(unit,proj);
+        if(readiness.need)metaParts.push(readiness.have+'/'+readiness.need+' checked');
         if ((proj.steps||[]).length) metaParts.push(proj.steps.length+' steps');
         var pMeta = el('div','curr-proj-meta'); pMeta.textContent=metaParts.join(' · ');
         card.appendChild(pName); card.appendChild(pMeta);
@@ -5841,6 +6137,8 @@ initState();
 document.getElementById('tb-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).toUpperCase();
 renderApp();
 initSidebarControls();
+window.addEventListener('hashchange',openCheckLink);
+openCheckLink();
 </script>
 
 <!-- GitHub Sync: merges with teacher_book_data.json piece by piece (same _fbLoad/_fbSave hooks as before) -->
