@@ -866,6 +866,78 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
 .rh-link-sub{font-size:.7rem;color:var(--dim);margin-top:2px}
 .rh-note{font-size:.8rem;color:var(--dim);font-style:italic;margin:2px 0 10px}
 </style>
+<script type="text/plain" id="binderCSS">@page{size:letter portrait;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#dedbd4;color:#191d20}
+.bp{position:relative;margin:12px auto;background:white;width:8.5in;height:11in;break-after:page;padding:.48in .53in .66in .64in;font:12pt/1.29 Arial,sans-serif;display:flex;flex-direction:column;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.bp:last-child{break-after:auto}
+.bp>*{flex-shrink:0}
+header,footer,.bk,.gline span,.dates,h3{font:bold 10pt/1.28 Arial,sans-serif;letter-spacing:1.25px;text-transform:uppercase}
+header,footer,.names,.dates,.crit{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:2px solid #172d3d;padding-bottom:9px;margin-bottom:19px;color:#172d3d}
+header b{font:bold 19pt/.92 Georgia,serif;letter-spacing:-.9px}
+footer{position:absolute;bottom:.33in;left:.64in;right:.53in;border-top:1px solid #75818a;padding-top:8px;font-size:8.5pt;letter-spacing:.5px;gap:8px}
+footer span{white-space:nowrap}
+.bk,h3{color:#1a5266}
+h1{font:bold 28pt/1.05 Georgia,serif;letter-spacing:-.9px;margin:5px 0 14px;color:#152938}
+h3{font-size:11.5pt;margin:14px 0 4px}
+p,ol{margin:0 0 6px}
+ol{padding-left:26px}
+li{padding-left:4px;margin-bottom:5px}
+li::marker{font-weight:bold;color:#15425a}
+.event,.gline{display:grid;grid-template-columns:72px 1fr;gap:4px 12px;border-top:1px solid #cad0d2;padding:9px 0}
+.gline{grid-template-columns:98px 1fr 88px;align-items:baseline;gap:2px 8px;padding:7px 0}
+.gline span:last-of-type{text-align:right}
+.gline p{grid-column:1/-1;margin:0}
+.gline span{font-size:9pt;letter-spacing:.5px}
+.guide h3{margin:6px 0}
+.quiet,.names,.dates{font:11pt/1.3 Arial;color:#30383d}
+.dates,.names{padding:8px 0;margin:4px 0 10px;border-block:1px solid #99a2a6}
+.dates{margin-top:auto;letter-spacing:0}
+.postBody{border-bottom:2px solid #152938;padding:0 0 12px;margin:0 0 6px}
+.crit{border-top:1px solid #8c9ba4;padding:12px 0;gap:14px}
+.crit p{margin:3px 0 0}
+.crit span{white-space:nowrap}
+.total{text-align:right;border-block:2px solid #152938;padding:12px 0;font-weight:bold}
+.ruled{margin-top:12px;min-height:50px;border-bottom:1px solid #929fa5}
+.write{padding:12px 0 0;margin-top:auto;border-top:1px solid #869298}
+.sheet .write{margin-top:12px}
+.sheet h3{margin:8px 0 4px}
+.sheet h1{margin-bottom:8px}
+.sheet li{margin-bottom:4px}
+.boxes{display:grid;flex:1;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:9px;margin-top:6px}
+.boxes.strips{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}.boxes.six{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+.boxes>div{border:1px solid #788488;padding:8px;color:#414e56;font-size:11pt}
+.bp.cover{padding:.32in}
+.poster{position:relative;overflow:hidden;flex:1;background:#142936;color:white}
+.poster img{height:100%;width:100%;object-fit:cover;display:block}
+.mast,.issue,.strap{position:absolute}
+.mast,.strap{left:0;width:100%;padding:18px 23px;background:#10191f;color:#fff}
+.mast{top:0;font:bold 17pt/1.1 Arial;letter-spacing:4px}
+.strap{bottom:0;display:grid;gap:9px;padding:20px 24px}
+.strap strong{font:44pt/1 Impact,'Arial Black',sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.strap span,.strap small,.issue{font:bold 13pt/1.2 Arial;letter-spacing:2px;text-transform:uppercase}
+.issue{top:92px;right:22px;padding:13px 17px;background:#ffd457;color:#12202c}
+.mag .mast{font:bold 99pt/.95 'Times New Roman';letter-spacing:-6px;color:#bd231e;background:#fffaf0;padding:0 0 10px;text-align:center}
+.mag .issue{top:158px;background:#ba2c20;color:white}
+.mag .strap{background:#151516;border-bottom:10px solid #f7cd3e}
+.mag .strap strong{font:bold 39pt/.98 Georgia}
+.game .mast{border-bottom:6px solid #5265c1;font-style:italic}
+.game .strap{transform:skewY(-3deg);bottom:17px;border-top:5px solid #98cbf8}
+.game .strap strong{font-style:italic;color:#ffe485}
+.film .mast{text-align:center;font:13pt Georgia;letter-spacing:5px}
+.film .strap{text-align:center;background:linear-gradient(transparent,#141318 42%);padding-top:135px}
+.film .strap strong{font-size:48pt;letter-spacing:1px}
+.film .issue{background:#411527;color:#fff3cf}
+.park{border:14px solid #f7eacc}
+.park .mast,.park .strap,.park .issue{background:#173d3c;color:#fff0cf}
+.park .issue{border-radius:50%;padding:28px 11px}
+.park .strap{border-top:8px solid #f7eacc}
+.park .strap strong{letter-spacing:1px}
+@media print{html,body{background:white;zoom:1!important}.bp{margin:0}}</script>
+<style>
+.curr-view-tabs{flex-wrap:wrap}.binder-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.binder-tools label{display:grid;gap:4px;flex:1;min-width:145px;font-size:.78rem}.binder-tools select,.binder-tools button{padding:10px 8px;font:inherit;min-width:0;max-width:100%;color:var(--text);background:var(--s1);border:1px solid var(--br);border-radius:6px}.binder-tools select{width:100%}.binder-tools button{background:var(--army);color:white;font-size:.85rem;font-weight:600;cursor:pointer}.binder-tools button:disabled{opacity:.48}.binder-info{margin:10px 0;font-size:.8rem;line-height:1.45;color:var(--mid)}.binder-panel iframe{display:block;width:100%;height:72vh;border:1px solid var(--br);border-radius:4px}.curr-view-tab{white-space:normal}
+</style>
 </head>
 <body>
 
@@ -903,7 +975,7 @@ var BOX_META = [
 
 // --- SEED --------------------------------------------------------
 var SEED = {
-  contentVersion: 4,   // raise it when seeded content changes, and add a migrateToVn() step
+  contentVersion: 5,   // raise it when seeded content changes, and add a migrateToVn() step
   boxes: {
     teaching: {
       notes: 'Still life displays:\n  Left side -- [Left and Right] lighting\n  Right side -- [Front, Middle, and Back] lighting\n\n--- GRADING SCALE ---\n0-4 Scale: 0=F(0%) / 1=D(33%) / 1.5=D+(37.5%) / 2=C(50%) / 2.5=B(62.5%) / 2.8=B+(70%) / 3=A-(75%) / 3.5=A(87.5%) / 4=A+(100%)\nGrade %: A=75-100 / B=62-74.9 / C=50-61.9 / D=33-49.9 / F=0-32.9\n\n--- ART RUBRIC ---\nCreativity: 4=Super unique / 3=Original ideas / 2=Borrowed ideas / 1=Copied everything\nRequired Content: 4=All that and some / 3=All of them / 2=Most of them / 1=Nope\nNeatness: 4=Perfect / 3=Mostly neat / 2=Almost neat / 1=Messy\nEffort: 4=Above and beyond / 3=Good effort / 2=More effort needed / 1=Minimal effort\n\nTeaching Framework: INSPIRE -> DESIGN -> CREATE -> PRESENT & REFLECT\n\n--- INTERVIEW TIPS ---\n• Use team talk (we not I)\n• Always tie it back to TEAM\n• Use real life examples\n• Talk about feedback from year one and how I will implement it\n• Summarize what was said in the interview\n• Say something unique about me\n\n--- LESSON ORGANIZATION TEMPLATE ---\n[UNIT] (Element or Principle)\n-> [LESSON] (bonus if ties into art style)\n-> [SKILL] (worksheet)\n-> [PROJECT] (application)\nFILE includes: Worksheets/packets / Examples / Lecture notes / Displays / Simplified version* / Master/teacher copies (primes)\n',
@@ -2085,6 +2157,7 @@ function migrateContent() {
   if (v < 2) migrateToV2();
   if (v < 3) migrateToV3();
   if (v < 4) migrateToV4();
+  if (v < 5) fillSpring(S.curriculum);
   S.contentVersion = SEED.contentVersion;
   _contentMigrated = true;
 }
@@ -2718,6 +2791,7 @@ function openSection(sec) {
 function openUnit(courseId, unitId, projId) {
   curSec = 'curriculum'; curChapter = null; curPage = null;
   currCourseId = courseId; currUnitId = unitId; currProjId = projId || null;
+  if(projId) currUnitView='projects';
   if (!window._sbExpanded) window._sbExpanded = {};
   window._sbExpanded.curriculum = true;
   window._sbExpanded['course:' + courseId] = true;
@@ -3215,6 +3289,1164 @@ function currKeepScroll(fn) {
 }
 
 // A unit's Google Classroom tab: each post with Copy title / Copy description, laid out like Zach's saved draft
+// Unit resources are keyed by stable IDs, independent of project order.
+var SPRING_UNITS = {
+  "u4": {
+    "title": "Water Color",
+    "kit": "Watercolor paper, paints, palette, round brush, pencil, two water cups and paper towel",
+    "demo": "Set out a wet and a dry sample. Show how the water on the paper changes the edge. Save paper white before adding a single wash.",
+    "cleanup": "Rinse brushes, return them tip up and lay named work flat on the drying rack.",
+    "route": [
+      [
+        "u4p1",
+        "1–5"
+      ],
+      [
+        "u4p3",
+        "6–10"
+      ],
+      [
+        "u4p5",
+        "11–19"
+      ]
+    ],
+    "final": "Plan sky, walls and ground as three values. Frame a doorway or class view if a location sketch is impractical."
+  },
+  "u5": {
+    "title": "Colored Pencil",
+    "kit": "Colored pencils, sharpener, drawing paper, graphite pencil and eraser",
+    "demo": "Build four light layers before pressing hard. Leave white highlights bare. Have portrait references and extra scrap for color tests ready.",
+    "cleanup": "Return pencils by set, empty sharpeners over the bin and store work flat in folders.",
+    "route": [
+      [
+        "u5p1",
+        "1–2"
+      ],
+      [
+        "u5p2",
+        "3–4"
+      ],
+      [
+        "u5p3",
+        "5–9"
+      ],
+      [
+        "u5p5",
+        "10–18"
+      ]
+    ],
+    "final": "Check eye and mouth alignment before students color. Keep the reference and artwork together."
+  },
+  "u6": {
+    "title": "Charcoal",
+    "kit": "Vine and compressed charcoal, drawing paper, kneaded eraser, scrap hand guard",
+    "demo": "Compare soft vine marks with dark compressed marks. Use the eraser to draw light. Set up a single light and clothed figure references.",
+    "cleanup": "Place a clean sheet over drawings. Wipe tables with a damp towel. Leave spray fixative out.",
+    "route": [
+      [
+        "u6p1",
+        "1–2"
+      ],
+      [
+        "u6p2",
+        "3–4"
+      ],
+      [
+        "u6p3",
+        "5–9"
+      ],
+      [
+        "u6p6",
+        "10–18"
+      ]
+    ],
+    "final": "Ask students to find the supporting foot and trace the action with a finger before adding shadows."
+  },
+  "u7": {
+    "title": "Pastel",
+    "kit": "Textured paper, drawing pencil and scrap paper",
+    "demo": "Offer this unit only if time allows. Compare soft and oil pastel on scrap. Set up a simple still life with bold color pairs.",
+    "cleanup": "Separate soft and oil sets. Keep dust on the work mat, wipe tables and cover work with clean paper.",
+    "route": [
+      [
+        "u7p1",
+        "1–2"
+      ],
+      [
+        "u7p4",
+        "3–5"
+      ],
+      [
+        "u7p7",
+        "6–12"
+      ]
+    ],
+    "final": "Simplify the still life to three objects. Protect time to finish the background and clean up."
+  },
+  "u14": {
+    "title": "Advanced Water Color",
+    "kit": "Watercolor paper, paints, palette, round brushes, pencil, two water cups and towel",
+    "demo": "Show glazing over a fully dry wash beside a wet blend. Prepare a dry sample and a dessert reference with clear lighting.",
+    "cleanup": "Rinse brushes and dry paintings flat. Put colored pencils away separately from wet tools.",
+    "route": [
+      [
+        "u14p1",
+        "1–5"
+      ],
+      [
+        "u14p3",
+        "6–10"
+      ],
+      [
+        "u14p5",
+        "11–19"
+      ]
+    ],
+    "final": "Use a familiar view. Ask which edges can disappear and which one detail tells the viewer where they are."
+  },
+  "u15": {
+    "title": "Advanced Colored Pencil",
+    "kit": "Colored pencils, sharpener, drawing paper, graphite pencil and eraser",
+    "demo": "Place a bright wrapper beside a matte object. Map the lightest and darkest shapes. Model dry blending with a colorless pencil.",
+    "cleanup": "Return pencils by set and file reference photos with work. Use dry media throughout.",
+    "route": [
+      [
+        "u15p1",
+        "1–2"
+      ],
+      [
+        "u15p2",
+        "3–4"
+      ],
+      [
+        "u15p3",
+        "5–9"
+      ],
+      [
+        "u15p5",
+        "10–18"
+      ]
+    ],
+    "final": "Check proportions before adding layers. Compare the value pattern with the photo from several feet away."
+  },
+  "u16": {
+    "title": "Advanced Charcoal",
+    "kit": "Vine and compressed charcoal, paper, kneaded eraser and scrap hand guard",
+    "demo": "Use one side light. Compare hard edges, soft transitions and an edge that disappears. Set out clothed figure poses.",
+    "cleanup": "Interleave work with clean paper and wipe surfaces with a damp towel. No spray finish is needed.",
+    "route": [
+      [
+        "u16p1",
+        "1–2"
+      ],
+      [
+        "u16p2",
+        "3–4"
+      ],
+      [
+        "u16p4",
+        "5–9"
+      ],
+      [
+        "u16p6",
+        "10–18"
+      ]
+    ],
+    "final": "Use a single held pose or one reference across several days. Check weight, then grouped shadows, then accents."
+  },
+  "u17": {
+    "title": "Advanced Pastel",
+    "kit": "Soft pastels, colored paper, drawing pencil and scrap strips",
+    "demo": "Offer this unit if time allows. Demonstrate two colors placed side by side. Compare their appearance at arm’s length and from the door.",
+    "cleanup": "Keep dust on work mats, return sticks by color and place clean paper between drawings. Use dry layers only.",
+    "route": [
+      [
+        "u17p1",
+        "1–2"
+      ],
+      [
+        "u17p2",
+        "3"
+      ],
+      [
+        "u17p3",
+        "4–6"
+      ],
+      [
+        "u17p5",
+        "7–13"
+      ]
+    ],
+    "final": "Students should be able to name an intended mood and point to one color decision that supports it."
+  }
+};
+var SPRING_DAYS = [
+  [
+    "Mon Jan 4 — How much water is enough?",
+    " Rehearse setup and cleanup. Demonstrate a puddle, a damp brush and a dry brush. Beginners paint a flat wash and a graded wash. Advanced students repeat the wash with three different water loads. Circle the most even sample and name the change that helped."
+  ],
+  [
+    "Tue Jan 5 — Edges.",
+    " Paint the same shape on dry and damp paper. Beginners label the crisp and soft edges. Advanced students vary the wait time to make a hard, soft and lost edge. Save one strip for glazing tomorrow."
+  ],
+  [
+    "Wed Jan 6 — Save a highlight.",
+    " Model lifting with a clean damp brush. Beginners compare untouched white paper with a lifted highlight and try a texture swatch. Advanced students glaze over yesterday’s dry strip, then compare it with a wet blend. Label the result on each sample."
+  ],
+  [
+    "Thu Jan 7 — Value and color.",
+    " Beginners make five distinct values of one color. Advanced students use three pigments to mix a light, middle and dark version of a color for a small scene. Keep the swatches for the next painting."
+  ],
+  [
+    "Fri Jan 8 — Skill check.",
+    " Beginners paint a small sphere with a reserved highlight and a cast shadow. Advanced students use their limited palette in a small scene with three depths. Collect the practice sheet. Check for a clean light, a controlled edge and a visible value change."
+  ],
+  [
+    "Mon Jan 11 — Plan.",
+    " Beginners choose a simple object for Object Study Painting. Advanced students choose a dessert for Sweet Treats Painting. Make two thumbnails, choose the stronger crop and map the paper whites. Check the light direction before painting."
+  ],
+  [
+    "Tue Jan 12 — First wash.",
+    " Model a pale base layer. Beginners block in the object and background. Advanced students separate the main shapes by temperature. Stop while highlights are still paper white. Leave work flat to dry."
+  ],
+  [
+    "Wed Jan 13 — Turn the form.",
+    " Beginners add a middle value, a form shadow and a cast shadow. Advanced students glaze the broad shadow shapes, then vary edges to distinguish the dessert from the plate. Check the painting from across the table."
+  ],
+  [
+    "Thu Jan 14 — Select details.",
+    " Beginners strengthen one edge and soften another. Advanced students add colored pencil to completely dry paint to show texture or shine. Ask a partner to point out the focal area and one distracting mark."
+  ],
+  [
+    "Fri Jan 15 — Finish and hand off.",
+    " Collect studies with the practice sheet. Students label one wash that worked and one change for the next painting. Record whether to start Urban Sketching, allow another study day or repeat the wash demo."
+  ]
+];
+var SPRING_PROJECTS = {
+ "u4p1": [
+  "Tissue, a pinch of salt",
+  "Tilt the paper to move one bead of paint. Compare that edge with a brush dragged over a drying wash.",
+  [
+   "Flat and graded washes are distinct",
+   "Soft edges, sharp edges, lifting and salt are labeled"
+  ],
+  [
+   "Flat wash",
+   "Graded wash",
+   "Wet on wet",
+   "Wet on dry",
+   "Lifted shape",
+   "Salt texture"
+  ]
+ ],
+ "u4p2": [
+  "Ruler, one dark pigment",
+  "Start a second strip as the first dries. A damp first layer will lift and leave pale streaks.",
+  [
+   "Six layers increase in order",
+   "White margin and distinct steps remain"
+  ],
+  [
+   "One layer",
+   "Two",
+   "Three",
+   "Four",
+   "Five",
+   "Six"
+  ]
+ ],
+ "u4p3": [
+  "Simple object, side light",
+  "Turn a mug so the shadow is obvious. Point out the white highlight before anyone mixes paint.",
+  [
+   "Object shape is observed",
+   "White highlights remain",
+   "Three values describe form",
+   "Shadow sits on the surface"
+  ],
+  [
+   "Outline and light arrow",
+   "Reserved whites",
+   "Shadow map"
+  ]
+ ],
+ "u4p4": [
+  "Waterproof pen, portrait reference",
+  "Follow the outside edge of a face without looking down. Let the line return through a feature.",
+  [
+   "Contour is continuous",
+   "Three colors are used",
+   "Wet edges blend intentionally",
+   "Shadows turn the face"
+  ],
+  [
+   "Continuous contour",
+   "Three-color plan"
+  ]
+ ],
+ "u4p5": [
+  "Waterproof pen, viewfinder, real view or personal photo",
+  "Frame a window view with two L-shaped scraps. Reduce the scene to three shapes before drawing windows.",
+  [
+   "Large shapes describe a place",
+   "Ink lines vary with depth",
+   "Light washes preserve whites",
+   "Layered shadows anchor the scene"
+  ],
+  [
+   "Near, middle and far",
+   "Three-value plan",
+   "Focal detail"
+  ]
+ ],
+ "u5p1": [
+  "Scrap drawing paper, light pencil",
+  "Make two swatches. Press hard on the first and build the other slowly. Compare which accepts more layers.",
+  [
+   "Five distinct pressures are visible",
+   "Layering, blending and burnishing differ"
+  ],
+  [
+   "Pressure scale in five steps",
+   "Two colors layered",
+   "Soft blend",
+   "Burnished patch"
+  ]
+ ],
+ "u5p2": [
+  "Ruler, color wheel",
+  "Start at opposite ends and reduce pressure toward the center. Cross the seam lightly with both colors.",
+  [
+   "Three prescribed blends are complete",
+   "Four light layers soften the transitions"
+  ],
+  [
+   "Two colors, dark to light",
+   "Three neighboring colors",
+   "Complementary pair"
+  ]
+ ],
+ "u5p3": [
+  "Balloon sculpture reference",
+  "Point to a reflection wrapping around a bend. Save the brightest highlight as bare paper.",
+  [
+   "Highlights stay bright",
+   "Values include a deep dark",
+   "Segments show volume",
+   "Polish follows the form"
+  ],
+  [
+   "Balloon segments",
+   "White reflections",
+   "Darkest shapes"
+  ]
+ ],
+ "u5p4": [
+  "Fruit or reference photo",
+  "Compare the colors at the light and dark edges. Save speckles until the larger form reads.",
+  [
+   "Silhouette matches the fruit",
+   "Temperature shifts with light",
+   "Layers build form",
+   "Texture and cast shadow are distinct"
+  ],
+  [
+   "Light direction",
+   "Base and shadow colors",
+   "Texture sample"
+  ]
+ ],
+ "u5p5": [
+  "Printed portrait, glue stick, straightedge",
+  "Draw faint horizontal guides through eyes, nose and lips. Check alignment before adding any color.",
+  [
+   "Features line up across the seam",
+   "Layered mixtures match skin colors",
+   "Values continue across the seam",
+   "Edges and hair are resolved"
+  ],
+  [
+   "Feature guides",
+   "Light, middle and dark mixtures",
+   "Seam test"
+  ]
+ ],
+ "u5p6": [
+  "Earlier landscape, matching paper",
+  "Ask students to name three improvements before they start. Compare the two views at the end.",
+  [
+   "View and size match",
+   "Layering creates distance",
+   "Three improvements are evident",
+   "Reflection identifies changes"
+  ],
+  [
+   "Earlier composition",
+   "Improved composition",
+   "Three changes"
+  ]
+ ],
+ "u5p7": [
+  "Sneaker reference",
+  "Compare a rubber sole and mesh upper. Let students test marks before committing to a design.",
+  [
+   "Three options are explored",
+   "View shows believable form",
+   "Two materials look different",
+   "Highlights and shadow ground the shoe"
+  ],
+  [
+   "Idea A",
+   "Idea B",
+   "Idea C"
+  ]
+ ],
+ "u6p1": [
+  "Tissue, blending stump",
+  "Rub two different charcoal sticks on scrap. Use the kneaded eraser like a drawing tool to lift light.",
+  [
+   "Vine and compressed scales differ",
+   "Three blends and a lifted shape are labeled"
+  ],
+  [
+   "Vine value scale",
+   "Compressed value scale",
+   "Stump",
+   "Tissue",
+   "Fingertip",
+   "Lifted shape"
+  ]
+ ],
+ "u6p2": [
+  "Toned paper, white pencil",
+  "Leave a strip of the gray paper untouched. Place black on one side and white on the other.",
+  [
+   "Three forms share a light source",
+   "Untouched paper supplies the middle value"
+  ],
+  [
+   "Sphere",
+   "Cube",
+   "Cylinder"
+  ]
+ ],
+ "u6p3": [
+  "Droplet photo, blending stump",
+  "Mark the light direction once. Compare a tiny sharp highlight with the wider glow near the opposite edge.",
+  [
+   "Three droplet sizes vary",
+   "Highlights follow one light",
+   "Glow contrasts with a sharp highlight",
+   "Cast shadows sit on the background"
+  ],
+  [
+   "Light direction",
+   "Highlight and glow",
+   "Three sizes"
+  ]
+ ],
+ "u6p4": [
+  "Three to five objects, side light",
+  "Squint at the arrangement. Join the dark shapes before drawing details on individual objects.",
+  [
+   "Objects overlap convincingly",
+   "Relative sizes match",
+   "Shadow masses share a light",
+   "Highlights are lifted selectively"
+  ],
+  [
+   "Object placement",
+   "Connected shadows",
+   "Light accents"
+  ]
+ ],
+ "u6p5": [
+  "Timer, clothed pose references, newsprint",
+  "Call each time change. Ask for one sweeping line before any outlines and a clear weight-bearing foot.",
+  [
+   "Ten short poses capture action",
+   "Five studies show simple forms",
+   "Three longer poses carry weight",
+   "Three strongest poses are circled"
+  ],
+  [
+   "30 seconds × 10",
+   "1 minute × 5",
+   "2 minutes × 3"
+  ]
+ ],
+ "u6p6": [
+  "Clothed pose reference, large drawing paper",
+  "Start with weight and balance. Use head lengths as a check against the actual pose rather than a fixed rule.",
+  [
+   "Gesture captures the pose",
+   "Proportions follow the reference",
+   "Light groups the forms",
+   "Value range shows volume"
+  ],
+  [
+   "Action line",
+   "Proportion check",
+   "Shadow group"
+  ]
+ ],
+ "u6p7": [
+  "Mirror or self-portrait photo, side light",
+  "Have students choose one mood word. Test two different light angles before drawing.",
+  [
+   "Mood is intentional",
+   "Features follow observation",
+   "Contrast supports the mood",
+   "Loose marks direct attention"
+  ],
+  [
+   "Mood and crop",
+   "Light shape",
+   "Expressive marks"
+  ]
+ ],
+ "u6p8": [
+  "Night reference, tissue",
+  "Start with a dark ground. Lift the large pool of dim light before lifting the tiny bright source.",
+  [
+   "Scene has a single source",
+   "Light fades with distance",
+   "Eraser creates varied values",
+   "Details stay in lit areas"
+  ],
+  [
+   "Black ground",
+   "Soft pool of light",
+   "Sharp light source"
+  ]
+ ],
+ "u7p1": [
+  "Soft and oil pastels, textured paper",
+  "Test both media on the same paper. Ask which leaves dust and which resists the next layer.",
+  [
+   "Both media show varied pressure",
+   "Layering and blending are compared"
+  ],
+  [
+   "Soft, light and heavy",
+   "Oil, light and heavy",
+   "Soft layers",
+   "Oil layers",
+   "Soft blend",
+   "Oil blend"
+  ]
+ ],
+ "u7p2": [
+  "Soft pastels, stump, paper towel",
+  "Show one pass with a clean tool. A dirty stump can dull a light color immediately.",
+  [
+   "Three tools are identified",
+   "Transitions are smooth and intentional"
+  ],
+  [
+   "Two colors, fingertip",
+   "Three colors, stump",
+   "Light to dark, paper towel"
+  ]
+ ],
+ "u7p3": [
+  "Oil pastels, wooden stylus, watercolor, brush and water",
+  "Demonstrate the resist on scrap first. Use a blunt wooden tool to uncover the bottom layer.",
+  [
+   "Six labeled techniques are visible",
+   "Resist and scratched lines show contrast"
+  ],
+  [
+   "Heavy layers",
+   "Sgraffito",
+   "Wax resist",
+   "Blending",
+   "Stippling",
+   "Hatching"
+  ]
+ ],
+ "u7p4": [
+  "Soft pastels, sunset photo",
+  "Save a clean stick for the light near the sun. Add the silhouette only after the sky is complete.",
+  [
+   "Color bands follow reference",
+   "Light is preserved",
+   "Transitions are controlled",
+   "Silhouette creates contrast"
+  ],
+  [
+   "Color sequence",
+   "Horizon options",
+   "Dark silhouette"
+  ]
+ ],
+ "u7p5": [
+  "Oil pastels, blunt wooden stylus",
+  "Test coverage on a corner. If the base is too thin, lines will reveal paper instead of color.",
+  [
+   "Bright base is continuous",
+   "Dark layer covers the base",
+   "Pattern repeats intentionally",
+   "Line weights vary"
+  ],
+  [
+   "Color map",
+   "Repeat unit",
+   "Line and dot test"
+  ]
+ ],
+ "u7p6": [
+  "Pastels, strongly colored object, color wheel",
+  "Find the color across the wheel and mix just a small amount into the shadow before adding more.",
+  [
+   "Complement is identified",
+   "Shadow contains the complement",
+   "Highlight follows the light",
+   "Cast shadow grounds the object"
+  ],
+  [
+   "Local color",
+   "Complement mixture",
+   "Light and cast shadow"
+  ]
+ ],
+ "u7p7": [
+  "Pastels, three to five objects, side light",
+  "Move a viewfinder until an object crosses an edge. Compare a dark complementary mix with a flat black.",
+  [
+   "Objects fill the page",
+   "Overlaps create depth",
+   "Complementary shadows show form",
+   "Color covers the ground"
+  ],
+  [
+   "Close crop",
+   "Color pairs",
+   "Shadow masses"
+  ]
+ ],
+ "u7p8": [
+  "Oil pastels, dessert images, artist examples",
+  "Use one counter line to set up repetition. Shift each shadow in the same direction.",
+  [
+   "Three to five desserts repeat",
+   "Thick marks describe form",
+   "Shadows carry color",
+   "Bright edge accents unify the row"
+  ],
+  [
+   "Row and spacing",
+   "Colored shadow",
+   "Edge accents"
+  ]
+ ],
+ "u14p1": [
+  "Granulating paint, masking tape, tissue",
+  "Prepare a dry swatch in advance. Compare a transparent glaze on that swatch with wet colors merging on paper.",
+  [
+   "Wash and glaze samples are distinct",
+   "Reserves, texture and lifting are labeled"
+  ],
+  [
+   "Flat and graded",
+   "Wet on wet",
+   "Dry glaze",
+   "Reserved shape",
+   "Granulation",
+   "Lifting"
+  ]
+ ],
+ "u14p2": [
+  "Three pigments, 5 × 7 paper",
+  "Mix one warm and one cool neutral using the same three pigments. Label mixtures before painting.",
+  [
+   "Chart documents the three pigments",
+   "Study uses only those mixtures"
+  ],
+  [
+   "Primary mixes",
+   "Neutral mixtures",
+   "Small scene plan"
+  ]
+ ],
+ "u14p3": [
+  "Dessert reference, colored pencils",
+  "Set a dry sample beside a wet one. Model pencil crumbs on dry paint and keep the broad shadows transparent.",
+  [
+   "Dessert proportions match",
+   "Glazes describe form",
+   "Highlights remain luminous",
+   "Pencil details vary the texture"
+  ],
+  [
+   "Big shapes",
+   "Reserved whites",
+   "Dry pencil texture"
+  ]
+ ],
+ "u14p4": [
+  "Three to five objects, one light",
+  "Paint one connected shadow across two forms. Break the edge only where the light changes.",
+  [
+   "Overlap establishes depth",
+   "White shapes are planned",
+   "Washes build form",
+   "Final accents stay selective"
+  ],
+  [
+   "Arrangement",
+   "Reserved lights",
+   "Connected shadow"
+  ]
+ ],
+ "u14p5": [
+  "Waterproof pen, sketchbook, viewfinder",
+  "Compare a foreground doorway and a distant one. Vary the amount of detail to show distance.",
+  [
+   "Perspective organizes space",
+   "Ink varies with distance",
+   "Glazes unify the atmosphere",
+   "A specific detail conveys life"
+  ],
+  [
+   "Horizon and angles",
+   "Shadow family",
+   "Story detail"
+  ]
+ ],
+ "u15p1": [
+  "Blunt stylus, colorless pencil, toned paper, white pencil",
+  "Press fine lines before coloring. Test dry blending on half the swatch and compare the tooth.",
+  [
+   "Burnishing and dry blends differ",
+   "Impressed marks and a lit sphere are shown"
+  ],
+  [
+   "Three-color burnish",
+   "Dry blend",
+   "Colorless blender",
+   "Impressed lines",
+   "Toned sphere",
+   "White accents"
+  ]
+ ],
+ "u15p2": [
+  "Three approved portrait references, scrap strips",
+  "Compare mixtures beside the photo, first for value and then for temperature. Record the layers in order.",
+  [
+   "Six recipes record the pencil layers",
+   "Three references have light, mid and dark matches"
+  ],
+  [
+   "Recipe 1",
+   "Recipe 2",
+   "Recipe 3",
+   "Recipe 4",
+   "Recipe 5",
+   "Recipe 6"
+  ]
+ ],
+ "u15p3": [
+  "Wrapped candy or reference",
+  "Locate the largest light and dark facets. Show how one crisp white sliver can describe a wrapper fold.",
+  [
+   "Crop fills the page",
+   "Highlights are reserved",
+   "Facets show folded material",
+   "Selective polish suggests shine"
+  ],
+  [
+   "Crop",
+   "Crinkle shapes",
+   "Reflection colors"
+  ]
+ ],
+ "u15p4": [
+  "Jar or spoon, colored backing, one light",
+  "Describe reflections as abstract shapes. Trace the shape of a reflected color in the air first.",
+  [
+   "Reflection shapes match",
+   "Background color is reflected",
+   "Sharp value shifts show material",
+   "Accents describe edges"
+  ],
+  [
+   "Object outline",
+   "Reflection map",
+   "Sharpest dark and light"
+  ]
+ ],
+ "u15p5": [
+  "Clear portrait reference, ruler",
+  "Measure negative spaces around the face. Compare the light pattern across both cheeks before working on eyes.",
+  [
+   "Measured features align",
+   "Mixtures follow skin temperature",
+   "Facial planes read in value",
+   "Hair and eyes vary in detail"
+  ],
+  [
+   "Feature map",
+   "Value groups",
+   "Color recipes"
+  ]
+ ],
+ "u15p6": [
+  "Square paper, lettering samples",
+  "Read each design at thumbnail size. Lettering and image should stay clear when viewed from a distance.",
+  [
+   "Three concepts are explored",
+   "Composition uses the square",
+   "Object shows believable form",
+   "Lettering supports the mood"
+  ],
+  [
+   "Concept A",
+   "Concept B",
+   "Concept C"
+  ]
+ ],
+ "u16p1": [
+  "Toned paper, white charcoal",
+  "Leave the middle of the scale as bare paper. Pull light from a dark field before adding white.",
+  [
+   "Three media produce a value range",
+   "Lifted form and toned sphere read clearly"
+  ],
+  [
+   "Vine",
+   "Compressed",
+   "White scale",
+   "Lifted form",
+   "Toned sphere",
+   "Paper middle value"
+  ]
+ ],
+ "u16p2": [
+  "Ruler, three clothed pose references",
+  "Use eight divisions as a starting grid. Rotate the rib cage and pelvis for seated or moving poses.",
+  [
+   "Eight landmarks are labeled",
+   "Proportions transfer to two more poses"
+  ],
+  [
+   "Standing grid",
+   "Seated figure",
+   "Moving figure"
+  ]
+ ],
+ "u16p3": [
+  "Timer, newsprint, clothed pose references",
+  "Use the broad side for the torso. Stop each drawing when the timer ends, even mid-mark.",
+  [
+   "Ten quick gestures capture action",
+   "Ten longer poses show mass and three are selected"
+  ],
+  [
+   "30 seconds × 10",
+   "1 minute × 10"
+  ]
+ ],
+ "u16p4": [
+  "Three to five objects, strong side light",
+  "Ask where a contour disappears into shadow. Demonstrate losing an edge without outlining it again.",
+  [
+   "Placement and scale match",
+   "Shadows share one light",
+   "Hard, soft and lost edges differ",
+   "Lifted highlights create emphasis"
+  ],
+  [
+   "Placement",
+   "Light and shadow",
+   "Edge map"
+  ]
+ ],
+ "u16p5": [
+  "Toned paper, portrait reference, white charcoal, style examples",
+  "Vary one proportion at a time in three sketches. Keep the same light source even on distorted features.",
+  [
+   "Three exaggerations are tested",
+   "Chosen distortion is coherent",
+   "Light models the face",
+   "White accents stay selective"
+  ],
+  [
+   "Proportion A",
+   "Proportion B",
+   "Proportion C"
+  ]
+ ],
+ "u16p6": [
+  "Clothed pose reference, white charcoal, large toned paper",
+  "Compare shoulder and hip tilts. Drop an imaginary vertical from the torso to the supporting foot.",
+  [
+   "Weight and action read clearly",
+   "Measured forms connect",
+   "One light organizes shadows",
+   "Highlights and deep values describe form"
+  ],
+  [
+   "Support and action",
+   "Rib cage and pelvis",
+   "Shadow family"
+  ]
+ ],
+ "u16p7": [
+  "Teacher-approved film still, viewfinder",
+  "Block the frame in two values before adding any middle tones. Compare the mood at arm’s length.",
+  [
+   "Crop preserves frame ratio",
+   "Masses match the still",
+   "Edges convey the mood",
+   "Scene and film are identified"
+  ],
+  [
+   "Wide crop",
+   "Two-value block-in",
+   "Edge treatment"
+  ]
+ ],
+ "u17p1": [
+  "Soft pastels, two colored grounds, scrap strips",
+  "Use the same two sticks on both grounds. Step away to see separate marks merge at a distance.",
+  [
+   "Two grounds are compared",
+   "Dry layers and optical mixes are labeled"
+  ],
+  [
+   "Ground A",
+   "Ground B",
+   "First layer",
+   "Second layer",
+   "Close strokes",
+   "Optical mixture"
+  ]
+ ],
+ "u17p2": [
+  "Pastels, simple object",
+  "Keep a consistent shadow shape while changing color temperature. Compare mood without changing the drawing.",
+  [
+   "Two studies hold the form constant",
+   "Reflection connects palette to mood"
+  ],
+  [
+   "Warm palette",
+   "Cool palette"
+  ]
+ ],
+ "u17p3": [
+  "Soft pastels, colored paper, small subject",
+  "Hatch around the form. Leave openings for the earlier marks and look from several feet away.",
+  [
+   "Ground remains active",
+   "Strokes follow the form",
+   "Colors combine optically",
+   "Layers stay visible"
+  ],
+  [
+   "Stroke direction",
+   "Two-color mixture",
+   "Distant effect"
+  ]
+ ],
+ "u17p4": [
+  "Pastels, portrait photo, Fauvist examples",
+  "Map light and dark before replacing local colors. Check that the face still reads when squinting.",
+  [
+   "Portrait structure reads",
+   "Unusual colors keep values",
+   "Bold strokes follow planes",
+   "Background creates contrast"
+  ],
+  [
+   "Value map",
+   "Unexpected palette",
+   "Background test"
+  ]
+ ],
+ "u17p5": [
+  "Pastels, colored paper, sketchbook",
+  "Write one emotion, then compare three small compositions. Ask a partner where their eye lands first.",
+  [
+   "Three ideas support an intention",
+   "Color scheme conveys emotion",
+   "Layered strokes interact with ground",
+   "Contrast directs the eye"
+  ],
+  [
+   "Thumbnail A",
+   "Thumbnail B",
+   "Thumbnail C"
+  ]
+ ],
+ "u17p6": [
+  "Soft pastels, black paper, light-source reference",
+  "Keep the center clean. Use a separate stick or tool to soften the halo without dulling the core.",
+  [
+   "Bright core stays clean",
+   "Glow fades outward",
+   "Black paper holds the darks",
+   "Composition guides the eye"
+  ],
+  [
+   "Light source",
+   "Soft halo",
+   "Negative space"
+  ]
+ ],
+ "u4p6": [
+  "Paper squares, pencil, scissors",
+  "Model folds on a large square. Check for uncut bridges before opening the paper.",
+  [
+   "Six points repeat around the center",
+   "The paper opens in one connected piece"
+  ],
+  [
+   "Fold plan",
+   "Cut pattern",
+   "Open shape"
+  ]
+ ],
+ "u14p6": [
+  "Paper squares, pencil, scissors",
+  "Model folds on a large square. Check for uncut bridges before opening the paper.",
+  [
+   "Six points repeat around the center",
+   "The paper opens in one connected piece"
+  ],
+  [
+   "Fold plan",
+   "Cut pattern",
+   "Open shape"
+  ]
+ ]
+};
+
+// Keep the original post objects available. Match by ID before teachers reorder or retitle projects.
+var springPosts = {};
+function prepareSpring(){
+  Object.keys(SPRING_UNITS).forEach(function(id){
+    var posts=CLASSROOM_POSTS[id];
+    if(id==='u4'||id==='u14') posts.push({group:'WILD CARD',title:'[WILD CARD] Paper Snowflakes',pts:'2 points',attach:'square paper and the folding practice sheet',desc:'Fold and cut a paper snowflake with six repeating points. Each finished snowflake earns one point, up to two.',steps:['Fold a paper square diagonally and fold that triangle in half.','Fold the triangle into thirds, like a fan. Trim the loose tips straight across.','Cut small shapes along both folds. Keep some of each folded edge connected.','Open the paper gently. Make a second design with different cuts for the second point.'],focus:'Focus on six equal points and connected edges.'});
+    posts.forEach(function(post,i){ springPosts[id+'p'+(i+1)] = dc(post); });
+  });
+  var c=springPosts.u15p1;
+  c.desc='Compare two dry blends, make impressed lines and draw a lit sphere on toned paper.';
+  c.steps[2]='Compare a colorless blender pencil with light layers of a pale pencil. Label both results.';
+  c=springPosts.u17p1;
+  c.desc='Compare colored grounds, dry layering and optical mixing with soft pastels.';
+  c.steps[2]='Layer short marks lightly, leave gaps, then cross them with a second dry color.';
+  springPosts.u14p1.steps[3]='Press a small shape of low-tack masking tape on scrap, paint across it, let it dry and gently peel. If tape lifts paper, reserve a white shape with your brush instead.';
+  springPosts.u14p1.desc='Compare washes, glazing, reserved whites, granulation and lifting.';
+  fillSpring(CURRICULUM);
+}
+function fillSpring(courses){
+  (courses||[]).forEach(function(course){ (course.units||[]).forEach(function(u){
+    var cfg=SPRING_UNITS[u.id]; if(!cfg)return;
+    (u.projects||[]).forEach(function(p){
+      var a=SPRING_PROJECTS[p.id], c=springPosts[p.id]; if(!a||!c)return;
+      var snow=/^u(4|14)p6$/.test(p.id);
+      if(snow&&p.name==='Holiday Project (TBD)'){
+        p.name='Paper Snowflakes'; if(p.pts==null)p.pts=2;
+        if(!p.desc||p.desc.indexOf('A seasonal project')===0)p.desc=c.desc;
+      }
+      if(p.name!==c.title.replace(/^\[[^\]]+\]\s*/,''))return;
+      if(['u14p1','u15p1','u17p1'].includes(p.id)&&p.desc===CLASSROOM_POSTS[u.id][0].desc)p.desc=c.desc;
+      if(!p.materials||!p.materials.length)p.materials=snow?[a[0]]:[cfg.kit,a[0]];
+      if(!p.steps||!p.steps.length)p.steps=c.steps.slice();
+      if(!p.tip)p.tip=a[1];
+      if(!p.rubric||!p.rubric.length)p.rubric=a[2].map(function(s,i){
+        return {name:'Check '+(i+1),desc:s,d:{4:'Clearly shown',3:'Mostly shown',2:'Partly shown',1:'Started',0:'No evidence'}};
+      });
+    });
+  }); });
+}
+function binderPost(p){
+  var base=springPosts[p.id]||{};
+  return {group:p.tier,title:'['+p.tier+'] '+p.name,pts:p.pts==null?(base.pts||'flexible'):p.pts+' points',attach:base.attach||'project handout',desc:base.desc||p.desc||'',steps:p.id==='u5p3'?base.steps:(p.steps?.length?p.steps:base.steps||[]),focus:base.focus||p.tip||'',sug:!!p.suggested};
+}
+function binderPages(course,u,pick='all',section='all'){
+  const cfg=SPRING_UNITS[u.id], e=escHtml, pages=[];
+  if(!cfg)return pages;
+  const route=new Map(cfg.route), id=u.id.slice(1), num=String(u.num).padStart(2,'0'), water=id==='4'||id==='14';
+  const label='Unit '+num+'   /   '+e(course.label), name=e(u.title);
+  const projects=u.projects.filter(p=>pick==='all'||(pick==='core'?route.has(p.id):pick===p.id));
+  const add=(type,body,ref='')=>pages.push({type,ref,html:'<section class="bp '+type+'">'+body+'</section>'});
+  const heading=(kind,title,extra='')=>'<header><b>RAMHAUS</b><span>'+label+'</span></header><div class="bk">'+kind+'</div><h1>'+title+'</h1>'+extra;
+  const end=txt=>'<footer>'+txt+'<span>'+label+'</span></footer>';
+  const pair=(key,txt)=>'<h3>'+key+'</h3><p>'+e(txt)+'</p>';
+  const steps=s=>'<ol>'+s.map(t=>'<li>'+e(t)+'</li>').join('')+'</ol>';
+  const title=p=>e(p.name),optional=p=>!route.has(p.id)?(p.tier==='WILD CARD'?'Wild card':'Alternative'):'Core';
+  const points=p=>e(binderPost(p).pts);
+  const studio=id==='4'?'mag':id==='14'?'film':+id<10?'game':'park';
+  const art='<img alt="" src="covers/'+u.id+'.png">';
+  const brand={mag:'RAMHAUS',film:'RAMHAUS STUDIOS PRESENTS',game:'RAMHAUS   /   DRAW + PAINT 2',park:'RAMHAUS   /   DRAW + PAINT 4'};
+  const role=p=>optional(p)+(p.suggested?' • suggested':'');
+  const cover=p=>{
+    const line=p?e(p.tier)+'   /   '+points(p):'UNIT '+num+'   /   SUBSTITUTE BINDER';
+    add('cover','<div class="poster '+studio+'">'+art+'<div class="mast">'+brand[studio]+'</div><div class="issue">UNIT '+num+'</div><div class="strap"><small>'+line+'</small><strong>'+(p?title(p):name)+'</strong><span>'+(p?name:e(course.label)+' &nbsp; / &nbsp; Teacher edition')+'</span></div></div>',p?p.id:'');
+  };
+  const overview=pick==='all'||pick==='core';
+  if(overview){
+    cover();
+    add('guide',heading('Student unit guide',name)+'<p>'+e(u.overview||'')+'</p><h3>Project choices</h3>'+projects.map(p=>'<div class="gline"><span>'+e(p.tier)+'</span><b>'+title(p)+(p.suggested?' *':'')+'</b><span>'+points(p)+'</span><p>'+e(p.desc||'')+'</p></div>').join('')+'<p class="quiet">* Suggested option. Complete the projects assigned by your teacher.</p><div class="dates">'+['t1','t2','t3'].map((k,i)=>'<span>Tier '+(i+1)+' due &nbsp; '+e(u.deadlines?.[k]==='TBD'||!u.deadlines?.[k]?'____________':u.deadlines[k])+'</span>').join('')+'</div>'+end('Student copy  /  Keep in folder'));
+    add('plan',heading('Substitute • proposed sequence',name)+pair('Set out',cfg.kit+'. See each project for extras.')+pair('First demonstration',cfg.demo)+'<h3>Suggested class meetings</h3>'+cfg.route.map(([k,when])=>{
+      const p=projects.find(p=>p.id===k);return p?'<div class="event"><b>'+when+'</b><div><strong>'+title(p)+'</strong> &nbsp; '+points(p)+'<br>'+e(p.tip||p.desc)+'</div></div>':'';
+    }).join('')+pair('For the final piece',cfg.final)+pair('Daily routine','Take attendance and show a sample. Model the first step for five minutes. Check progress midway. Reserve the last seven minutes for cleanup.')+pair('Before the bell',cfg.cleanup)+'<div class="write">Period ____ &nbsp; Completed ___________________ &nbsp; Next ____________________</div>'+end('Teacher copy  /  Record progress after class'));
+    if(water) [0,5].forEach((start,i)=>add('days',heading('January 2027 • proposed daily lessons','Week '+(i+1)+(i?'  /  Layered study':'  /  Water control'))+'<p>Use the '+(id==='4'?'beginner':'advanced')+' task below. Follow the order by class meeting if the schedule changes.</p>'+SPRING_DAYS.slice(start,start+5).map(([day,txt])=>'<h3>'+e(day)+'</h3><p>'+e(txt.trim().replace(id==='4'?/Advanced students [^.]+\. /g:/Beginners [^.]+\. /g,''))+'</p>').join('')+pair('If work is wet','Practice the next layer on scrap. Do not stack wet paintings. Label the back with name and period before starting.')+end('Teacher copy  /  Water Color')));
+  }
+  for(const p of projects){
+    const a=SPRING_PROJECTS[p.id], post=binderPost(p), band=e(p.tier)+' &nbsp; / &nbsp; '+points(p), mats=(p.materials||[]).join(' • '), nameLine='<div class="names">Name __________________________________ &nbsp; Period ______ &nbsp; Due ______________</div>';
+    if(!overview||section==='covers')cover(p);
+    add('post',heading('Google Classroom • '+e(role(p)),e(post.title))+'<div class="postBody">'+pair('Description',post.desc)+'<h3>Instructions</h3>'+steps(post.steps)+'<p>'+e(post.focus)+'</p><p>This project is worth up to <b>['+points(p)+']</b>.</p></div>'+pair('Teacher only  /  Attach',post.attach)+pair('Prepare',mats)+pair('Demonstration',p.tip||'Model the first step.')+end('Teacher copy  /  Post only the text above the rule'),p.id);
+    const checks=p.rubric||[],snow=/^u(4|14)p6$/.test(p.id);
+    add('rubric',heading('Assessment • draft scoring guide',title(p))+'<div class="bk">'+band+'</div>'+nameLine+pair('Evidence to collect',p.desc||post.desc)+pair('Scoring',snow?'Give one point per finished six-point snowflake, up to two. Use the two checks below to review each snowflake.':'Check each row against the work. Score 4 for clear evidence, 3 for mostly shown, 2 for partial evidence, 1 for a start and 0 for missing work. Average the row scores and multiply by the project maximum divided by four.')+checks.map((r,i)=>'<div class="crit"><div><b>'+e(r.name)+'</b><p>'+e(r.desc||r.d?.[4]||'')+'</p></div><span>'+(snow?'✓ ____':'____ / 4')+'</span></div>').join('')+'<div class="total">Project score &nbsp; ______ / '+points(p)+'</div><h3>Evidence and feedback</h3><div class="ruled">A strength I noticed</div><div class="ruled">Next step</div>'+end('Assessment copy  /  Use the approved class grading policy'),p.id);
+    const prompts=a?a[3]:['First idea','Second idea','Final plan'];
+    const materialInstruction=p.id==='u15p2'?'Use the six boxes for recipes. On separate paper, test light, middle and shadow for each of three photos.':p.id==='u5p2'||p.id==='u7p2'?'Use the three strips below. Write your color choices on the back.':snow?'Use a separate square sheet for each finished snowflake.':p.tier==='TIER 1'?'Work in the spaces below or on matching art paper. Label any samples you attach.':'Plan below. Make the finished piece on separate art paper and turn it in with this sheet.';
+    add('sheet',heading('Student worksheet &nbsp; / &nbsp; '+band,title(p))+nameLine+'<p><b>Goal &nbsp; </b>'+e(p.desc||post.desc)+'</p><p><b>Materials &nbsp; </b>'+e(mats)+'</p><h3>What to do</h3>'+steps(p.steps||post.steps)+'<h3>Practice and planning</h3><p>'+materialInstruction+'</p><div class="boxes '+(prompts.length>4?'six':['u5p2','u7p2'].includes(p.id)?'strips':'')+'">'+prompts.map(s=>'<div>'+e(s)+'</div>').join('')+'</div><div class="write">'+e(post.focus)+'</div>'+end('Student copy  /  '+title(p)),p.id);
+  }
+  return pages.filter(p=>section==='all'||(section==='student'?['guide','sheet'].includes(p.type):section==='teacher'?['plan','days','post','rubric'].includes(p.type):section==='covers'?p.type==='cover':section===p.type));
+}
+function binderDocument(pages){
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Teacher Book</title><style>'+document.getElementById('binderCSS').textContent+'</style></head><body>'+pages.map(p=>p.html).join('')+'</body></html>';
+}
+function renderBinder(main,course,u){
+  const panel=el('div','binder-panel');
+  main.appendChild(panel);
+  panel.innerHTML='<div class="binder-tools"><label>Projects<select aria-label="Projects"></select></label><label>Print set<select aria-label="Print set"></select></label><button type="button" disabled>Print / Save PDF</button></div><p class="binder-info"></p><iframe title="US Letter print preview"></iframe>';
+  const [which,part]=panel.querySelectorAll('select'), frame=panel.querySelector('iframe'), btn=panel.querySelector('button'), status=panel.querySelector('p');
+  which.add(new Option('Core sequence','core'));which.add(new Option('All projects and options','all'));
+  u.projects.forEach(p=>which.add(new Option(p.name,p.id)));
+  for(const [v,label] of Object.entries({all:'Complete packet',student:'Student copies',teacher:'Teacher notes and rubrics',post:'Classroom posts',sheet:'Worksheets',rubric:'Rubrics',covers:'Cover art'}))part.add(new Option(label,v));
+  function fit(){
+    if(frame.contentDocument?.body)frame.contentDocument.body.style.zoom=Math.min(1,Math.max(.2,(frame.clientWidth-18)/816));
+  }
+  const resize=new ResizeObserver(fit);resize.observe(frame);
+  let count=0;
+  function show(){
+    const version=++count;
+    const pages=binderPages(course,u,which.value,part.value);
+    status.textContent=pages.length+' pages • US Letter • '+(which.value==='core'?'Proposed sequence. ':'')+'Choose Cover art for individual project covers. Check examples and references before copying.';
+    btn.disabled=true;
+    frame.onload=()=>{
+      if(version!==count)return;
+      fit();
+      const doc=frame.contentDocument;
+      if(!doc||doc.querySelectorAll('.bp').length!==pages.length)return;
+      const missing=[...doc.images].some(img=>!img.naturalWidth);
+      const overflow=[...doc.querySelectorAll('.bp')].some(p=>p.scrollHeight>p.clientHeight+2||p.scrollWidth>p.clientWidth+2);
+      if(missing||overflow)status.textContent=missing?'Cover art is unavailable. Check the covers folder or choose a text-only set.':'A page is too long. Review the edited content before printing.';
+      btn.disabled=missing||overflow||!pages.length;
+    };
+    frame.srcdoc=binderDocument(pages);
+  }
+  which.onchange=part.onchange=show;
+  btn.onclick=()=>{frame.contentWindow.focus();frame.contentWindow.print()};
+  show();
+}
+prepareSpring();
+
 function classroomPostLines(p) {
   return [['<b>Description:</b>','Description:'], [escHtml(p.desc), p.desc], ['',''], ['',''],
     ['<b>INSTRUCTIONS:</b>','INSTRUCTIONS:']]
@@ -3475,9 +4707,11 @@ function renderCurriculum(cv) {
   main.appendChild(unitHdr);
 
   // Projects | Google Classroom tabs
-  var crPosts = CLASSROOM_POSTS[unit.id] || [];
+  var hasBinder = !!SPRING_UNITS[unit.id];
+  if (!hasBinder && currUnitView==='binder') currUnitView='projects';
+  var crPosts = hasBinder ? unit.projects.map(binderPost) : CLASSROOM_POSTS[unit.id] || [];
   var viewTabs = el('div','curr-view-tabs');
-  [['projects','Projects'],['classroom','Google Classroom'+(crPosts.length ? ' ('+crPosts.length+')' : '')]].forEach(function(v){
+  [['projects','Projects'],['classroom','Google Classroom'+(crPosts.length ? ' ('+crPosts.length+')' : '')]].concat(hasBinder ? [['binder','Sub binder & print']] : []).forEach(function(v){
     var b = el('button','curr-view-tab'+(currUnitView===v[0]?' on':''));
     b.type='button'; b.textContent=v[1];
     b.onclick=function(){ currKeepScroll(function(){ currUnitView=v[0]; renderCanvas(); }); };
@@ -3485,6 +4719,7 @@ function renderCurriculum(cv) {
   });
   main.appendChild(viewTabs);
   if (currUnitView === 'classroom') { renderClassroomPosts(main, crPosts); return; }
+  if (currUnitView === 'binder') { renderBinder(main,course,unit); return; }
 
   var tiers = CURR_TIERS;
   tiers.forEach(function(tier) {
