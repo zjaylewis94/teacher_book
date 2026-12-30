@@ -936,6 +936,18 @@ li::marker{font-weight:bold;color:#15425a}
 .park .strap strong{letter-spacing:1px}
 @media print{html,body{background:white;zoom:1!important}.bp{margin:0}}</script>
 <style>
+.lesson-rubric{font-size:.78rem;line-height:1.5;overflow-wrap:anywhere}
+.lesson-rubric strong{display:inline-block;margin-right:8px}
+.lesson-goal{padding:7px 10px;border-left:3px solid;background:var(--s1);margin:5px 0}
+.lesson-rubric p{margin:12px 0 5px;color:var(--dim)}
+.lesson-table-scroll{overflow-x:auto;max-width:100%}
+.fall-lesson{font-size:.84rem;line-height:1.55;border-top:2px solid var(--br);margin-top:18px;padding-top:12px}
+.fall-lesson h3{font-size:1rem;color:var(--gold)}
+.fall-lesson p,.fall-lesson ul{margin:9px 0}
+.fall-lesson strong{margin-right:6px}
+.fall-lesson ul{padding-left:20px}
+.lesson-note{font-size:.8rem;line-height:1.5;background:var(--s1);padding:10px 12px;border-left:3px solid var(--gold);margin:0 0 12px}
+.lesson-note small{display:block;color:var(--dim);font-size:.75rem;margin-top:5px}
 .pc{font-size:.84rem;line-height:1.5;color:var(--text);overflow-wrap:anywhere}
 .pc-tools{display:flex;gap:8px;flex-wrap:wrap}
 .pc-tools select,.pc-tools button,.pc-note{font:inherit;color:var(--text);background:var(--s2);padding:9px 10px;min-width:0;max-width:100%;border:1px solid var(--br);border-radius:6px}
@@ -1001,7 +1013,7 @@ var BOX_META = [
 
 // --- SEED --------------------------------------------------------
 var SEED = {
-  contentVersion: 5,   // raise it when seeded content changes, and add a migrateToVn() step
+  contentVersion: 6,   // raise it when seeded content changes, and add a migrateToVn() step
   boxes: {
     teaching: {
       notes: 'Still life displays:\n  Left side -- [Left and Right] lighting\n  Right side -- [Front, Middle, and Back] lighting\n\n--- GRADING SCALE ---\n0-4 Scale: 0=F(0%) / 1=D(33%) / 1.5=D+(37.5%) / 2=C(50%) / 2.5=B(62.5%) / 2.8=B+(70%) / 3=A-(75%) / 3.5=A(87.5%) / 4=A+(100%)\nGrade %: A=75-100 / B=62-74.9 / C=50-61.9 / D=33-49.9 / F=0-32.9\n\n--- ART RUBRIC ---\nCreativity: 4=Super unique / 3=Original ideas / 2=Borrowed ideas / 1=Copied everything\nRequired Content: 4=All that and some / 3=All of them / 2=Most of them / 1=Nope\nNeatness: 4=Perfect / 3=Mostly neat / 2=Almost neat / 1=Messy\nEffort: 4=Above and beyond / 3=Good effort / 2=More effort needed / 1=Minimal effort\n\nTeaching Framework: INSPIRE -> DESIGN -> CREATE -> PRESENT & REFLECT\n\n--- INTERVIEW TIPS ---\n• Use team talk (we not I)\n• Always tie it back to TEAM\n• Use real life examples\n• Talk about feedback from year one and how I will implement it\n• Summarize what was said in the interview\n• Say something unique about me\n\n--- LESSON ORGANIZATION TEMPLATE ---\n[UNIT] (Element or Principle)\n-> [LESSON] (bonus if ties into art style)\n-> [SKILL] (worksheet)\n-> [PROJECT] (application)\nFILE includes: Worksheets/packets / Examples / Lecture notes / Displays / Simplified version* / Master/teacher copies (primes)\n',
@@ -2184,6 +2196,7 @@ function migrateContent() {
   if (v < 3) migrateToV3();
   if (v < 4) migrateToV4();
   if (v < 5) fillSpring(S.curriculum);
+  if (v < 6) fillLessonDetails(S.curriculum);
   S.contentVersion = SEED.contentVersion;
   _contentMigrated = true;
 }
@@ -4553,6 +4566,181 @@ function renderClassroomPosts(main, posts) {
   });
 }
 
+// Project details for the first three units in each track and the Unit 10 capstone.
+// Each record holds supplies, a teaching prompt and four observable outcomes.
+const LESSON_KITS={
+  u1p1:[["Pencil intro packet","2H through 6B pencils","eraser"],"Have students try one pencil with both grips before switching grades. Ask which change came from the grip.",[["Grades","Samples go from hard to soft"],["Grips","Both grips produce distinct marks"],["Control","Pressure changes create lighter and darker strokes"],["Vocabulary","Terms match the samples"]]],
+  u1p4:[["Mad Scientist scene","light logic guide","graphite","eraser","straightedge"],"Cover the other bulbs with small paper scraps. Ask students to point from the chosen bulb through an object to its shadow.",[["Source","One bulb directs the lighting"],["Planes","Lit faces point toward the bulb"],["Shadows","Cast shadows travel away from the bulb"],["Scene","Walls and props follow the same light"]]],
+  u1p5:[["Extruding 101 packet","pencil","ruler","eraser"],"Check a single letter before the class builds the entire word. Align the ruler from each corner back to one point.",[["Projection","Depth lines meet at one point"],["Depth","Back edges follow front edges"],["Edits","Added and removed sections keep the form solid"],["Packet","Four levels and final labels are complete"]]],
+  u1p7:[["Tunnel Book planning sheets","12 × 18 paper","pencil","scissors","glue stick"],"Stack loose layers before gluing. Look through the front window and mark anything that blocks the subject.",[["Plan","Three distinct planes are mapped"],["Scale","Foreground shapes appear larger and darker"],["Overlap","Openings reveal the subject and distance"],["Assembly","Folds hold the layers upright"]]],
+  u1p8:[["Food Truck pages 1–2","cardstock","pencil","colored pencils","scissors","glue"],"Fold a blank copy first so students can mark which panels face up and where the serving window goes.",[["Brand","Name and logo suit the product"],["Design","Signage reads across the truck panels"],["Color","Lettering contrasts with the background"],["Build","Joined tabs hold a three-dimensional truck"]]],
+  u2p1:[["Intro pages 1–2","fineliner","marker","brush pen","ballpoint pen","scrap paper"],"Pass one scrap strip through all three pens. Have students label the tool before the ink dries.",[["Tool tests","Samples distinguish each pen"],["Vocabulary","Labels identify the ink techniques"],["Control","Strokes start and stop cleanly"],["Coverage","Both pages show practice"]]],
+  u2p2:[["Pen shading worksheet","black pens","scrap paper"],"Compare the middle box of each scale from across the table. Change spacing before adding a second pass.",[["Scales","Four methods each show five values"],["Range","Steps progress from white to dark"],["Volume","Marks turn around all three forms"],["Light","Highlights face the upper left"]]],
+  u2p3:[["Line quality packet","thin and thick black pens","marker"],"Show the same box twice. Thicken just the near edges on one copy and ask which corner comes forward.",[["Quality","Copied and invented lines look distinct"],["Weight","Widths change intentionally"],["Depth","Heavy edges clarify overlap"],["Control","Lines end at the intended corners"]]],
+  u2p4:[["Drawing paper","fineliner","pencil","mirror or hand model"],"For the blind sketch, hide the paper with a folder. Look for continuous observation before commenting on proportions.",[["Looking","Blind drawing records small changes in direction"],["Continuity","One line describes the hand"],["Volume","Cross contours wrap around fingers"],["Study","All three drawings show a different approach"]]],
+  u2p5:[["Pattern practice page","drawing paper","pencil","eraser","ink pens"],"Ask a partner to point to the first area they notice. If two areas compete, simplify one pattern.",[["Library","Ten named patterns are distinct"],["Structure","Sections organize the design"],["Emphasis","Contrast directs attention to one area"],["Ink","Patterns meet clean boundaries"]]],
+  u2p6:[["Still life objects","9 × 12 paper","pencil","eraser","three pen widths","watercolor and brush"],"Test the pen with a wet brush on scrap before adding color. Rehearse one overlap with three line weights.",[["Observation","Objects have believable proportions"],["Depth","Overlaps establish front and back"],["Weight","Three widths describe shadow and distance"],["Finish","Color preserves visible contours"]]],
+  u2p7:[["Inktober prompt sheet","sketchbook","pencil","black ink pen"],"Have students date each drawing as they finish it. Count submitted pairs separately from the quality feedback.",[["Prompt","Each drawing develops an idea"],["Ink","Black ink completes each image"],["Variety","Compositions change across the series"],["Sequence","Finished drawings are organized in pairs"]]],
+  u2p8:[["Sketchbook","cardboard mask form","paper strips","classroom paste","paint","brush","marker"],"Label the inside of each base before layering. Leave the projecting features off until the shell holds its shape.",[["Planning","Three sketches explore different silhouettes"],["Structure","Three dry layers support raised features"],["Pattern","Two colors and a pattern unify the mask"],["Finish","Details and edges are intentional"]]],
+  u3p1:[["Tempera intro pages","tempera kit","brushes","palette","water","towels"],"Paint box 2A first. Return to it when dry so the class can compare wet and dry paint.",[["Kit","Tools and vocabulary are identified"],["Handling","Paint covers without puddling"],["Mixing","Samples show controlled changes in value"],["Practice","All five warm-ups are finished"]]],
+  u3p2:[["Color wheel sheet","primary tempera paints","white and black","brushes","palette","two water cups"],"Mix light colors first. Add the darker pigment a brush tip at a time and keep the original hue for comparison.",[["Placement","Primary colors anchor the wheel"],["Mixing","Secondary hues sit between their parent colors"],["Value","Tints and shades differ from the pure color"],["Labels","Complementary pairs sit opposite each other"]]],
+  u3p3:[["Painting paper","pencil","tempera","white and black","palette","flat and round brushes","water"],"Mix five values before painting. Use those same piles for both tubes so students can compare edges.",[["Form","Both tubes bend through space"],["Blend","One tube changes value smoothly"],["Bands","At least five value bands have crisp edges"],["Light","Both tubes turn toward the same source"]]],
+  u3p4:[["Blob reference","tempera","painting paper","palette","round brush","water"],"Reserve a clean brush for the smallest gleam. Check the large light and dark shapes before adding it.",[["Silhouette","Blob shapes vary and overlap"],["Volume","Blends describe rounded surfaces"],["Gloss","Small highlights have sharp edges"],["Light","Reflections follow one light source"]]],
+  u3p5:[["Impossible figure reference","pencil","ruler","painting paper","tempera","flat brush","palette","water"],"Trace one plane with a finger through the impossible turn. Mark the value on each face before mixing paint.",[["Construction","Edges connect through the impossible turn"],["Planes","Three values separate adjacent faces"],["Illusion","The eye follows a continuous paradox"],["Edges","Paint stays within the ruled boundaries"]]],
+  u3p6:[["Chameleon drawing or template","painting paper","tempera","palette","fine brush","water"],"Try the color pair on a small tail section before committing to the rest of the pattern.",[["Shape","Pose and curled tail read clearly"],["Palette","Six colors include a complementary pair"],["Pattern","Motifs follow the body sections"],["Finish","Opaque areas meet cleanly"]]],
+  u3p7:[["Pop Art examples","planning sheet","pencil","9 × 12 paper","tempera","palette","brushes","black marker"],"Read the design from the doorway before outlining. If the product disappears, increase contrast in the background.",[["Planning","Warm-ups lead to an original product sketch"],["Scale","A large object dominates smaller repeats"],["Color","Opaque color separates object and background"],["Energy","Bold outlines and radiating marks frame the object"]]],
+  u3p8:[["Drawing app with layers","device","stylus or mouse","color wheel reference"],"Suggested option. Demonstrate saving an editable copy before exporting a flattened image.",[["Palette","Mixed hues form a limited palette"],["Layers","Background and subject remain editable"],["Value","Shadows and highlights describe volume"],["Delivery","Export matches the working canvas"]]],
+  u3p9:[["Disco ball reference","paper","compass or lid","pencil","tempera","flat brush","palette","water"],"Draw the middle row of tiles first. Compress the next rows toward the poles to keep the sphere round.",[["Grid","Rows bend around the sphere"],["Value","One side is clearly darker"],["Reflection","Tiles carry bounced colors"],["Facets","Tile edges remain distinct"]]],
+  u10p1:[["Reflection worksheet","three earlier pieces","pencil","sketchbook"],"Ask for a specific mark or passage in each piece that supports the student's choice of medium.",[["Review","Ratings cover the year's media"],["Evidence","Three works support the reflection"],["Choice","The preferred medium has a clear reason"],["Growth","One challenge informs the final project"]]],
+  u10p2:[["Proposal page","calendar","pencil","reference images"],"Ask what can be finished with the time and supplies available. Reduce scale before cutting the main idea.",[["Intent","A short statement names the idea"],["Scope","Size and medium suit the available time"],["Research","At least three references support the idea"],["Timeline","Milestones lead to approval"]]],
+  u10p3:[["Sketchbook","pencil or marker","2 × 3 inch viewfinder","proposal"],"Keep the subject fixed and change cropping, angle and distance. Ask a partner to pick a layout before hearing the artist's choice.",[["Options","Three thumbnails test distinct layouts"],["Focus","Large shapes direct the eye"],["Feedback","A peer response is recorded"],["Decision","The chosen design has a reason"]]],
+  u10p4:[["Three or four offcuts of the final surface","chosen medium","tools","labels"],"Number the panels. Have students circle the test they will use and write the exact tool or mixture beside it.",[["Surface","Tests match the intended support"],["Range","Panels compare palette and technique"],["Detail","One difficult passage is rehearsed"],["Transfer","Notes identify what to repeat"]]],
+  u10p5:[["Full-size study paper","chosen thumbnail","graphite or charcoal","eraser"],"Stand the study upright. Squint from across the room to check the main value shapes before adding detail.",[["Scale","Layout transfers to full size"],["Grouping","Three to five values organize the image"],["Focus","Contrast anchors the focal point"],["Revision","Spacing changes address the critique"]]],
+  u10p6:[["Approved proposal","value study","test panels","final surface","chosen tools and medium"],"Schedule one check at block-in and another before final details. At each check, name one change to make next.",[["Intent","Final decisions support the proposal"],["Technique","Three learned techniques serve the idea"],["Revision","Two check-ins lead to visible changes"],["Presentation","The piece is resolved and ready to show"]]],
+  u10p7:[["Exhibit layout","labels","pencil","ruler","mounting supplies","completed artwork"],"Lay the group out on a table first. Pair a label reader with an installer to catch mismatches.",[["Arrangement","Spacing supports a clear viewing order"],["Installation","Work hangs straight at viewing height"],["Labels","Titles and media match displayed pieces"],["Statement","The placard explains an artistic decision"]]],
+  u11p1:[["Advanced pencil sheet","gem value study","graded graphite pencils","eraser"],"Isolate one facet through a paper window so nearby darks do not distort the value match.",[["Tools","Grip changes produce controlled marks"],["Range","Values span white to deep graphite"],["Matching","Gem facets match the reference"],["Edges","Adjacent planes stay distinct"]]],
+  u11p2:[["Advanced Gradient Exercises packet","wooden graphite pencils","eraser"],"Rotate the paper as pressure builds at an edge. Use several light passes to bridge a visible band.",[["Sequence","Seven studies are complete"],["Blends","Values change without abrupt bands"],["Edges","Geometry retains crisp borders"],["Lighting","Spherical forms follow the given light"]]],
+  u11p3:[["Two or three different fruits","lamp","graphite set","drawing paper","kneaded eraser"],"Compare a smooth and a textured fruit side by side. Stop before texture and check whether each silhouette already feels solid.",[["Proportion","Relative sizes match the arrangement"],["Form","Light falls consistently across the fruit"],["Surface","Marks distinguish textures"],["Contact","Cast shadows anchor the fruit"]]],
+  u11p4:[["Construction and editing guides","form sheets","pencil","straightedge","eraser"],"Use dashed construction lines for hidden edges. Leave one lightly drawn original beside each edit.",[["Structure","Primitive forms follow two vanishing points"],["Axis","Cross sections turn around each form"],["Changes","Bends and cuts preserve depth"],["Evidence","Practice pages show construction and edits"]]],
+  u11p5:[["Single lamp","simple object","block","curved support","paper","graphite","eraser"],"Keep the object and lamp fixed. Change only the surface so students can isolate where the shadow shifts direction.",[["Studies","Three receiving surfaces are compared"],["Direction","Shadows extend away from the light"],["Contour","Shadow bends track each surface"],["Edges","Softness increases with distance"]]],
+  u11p6:[["18 × 12 paper","ruler","light blue pencil","graphite range","eraser","landscape examples"],"Check one grid cell against both vanishing points before drawing the remaining lines. Shade an unusual form as if it were a familiar solid.",[["Grid","Two sets of guidelines converge correctly"],["Invention","Impossible forms create a distinct landscape"],["Illumination","One source explains shadows across forms"],["Space","Overlaps and value changes suggest depth"]]],
+  u11p7:[["Sketch paper","at least five cardstock layers","accordion side strips","graphite","scissors","glue"],"View the stack through the smallest opening. Mark five sight lines with tabs before gluing either side.",[["Planning","Five or more layers build a scene"],["Atmosphere","Distant layers are lighter and softer"],["Depth","Overlaps lead to the main subject"],["Assembly","Accordion folds hold even spacing"]]],
+  u11p8:[["Truck references","paper","ruler","pencil","eraser","shading tools"],"Set the menu board in perspective before lettering. Check its top and bottom against the same vanishing point.",[["Construction","Truck planes converge in two directions"],["Brand","Identity carries from logo to body"],["Menu","Eight priced items follow the panel angle"],["Light","Wheels and body cast consistent shadows"]]],
+  u12p1:[["Pen and ink intro sheets","fineliner","brush pen","dip pen","ink","water","brush","scrap paper"],"Make two adjacent strokes with the same tool before switching. Ask which differences came from pressure and which from dilution.",[["Tool range","Three pen swatches are labeled"],["Dilution","Four ink values remain distinct"],["Pressure","One stroke shifts smoothly in width"],["Choice","Notes explain when each tool helps"]]],
+  u12p4:[["White paper","pencil","ruler","eraser","three or four colored markers","shading pencil"],"Draw a single stripe across two objects first. Check that it returns to the same baseline on the far side.",[["Layout","Half-inch guides cross four objects"],["Contour","Curves turn over each surface"],["Pattern","Three or four colors keep the stripe order"],["Value","Shading follows a single source"]]],
+  u12p5:[["Ink wash pages","ink","water","four mixing wells","brush","fine permanent marker","7.5 × 7.5 watercolor paper","still life photo","glue"],"Mix the wells in order and label each. Wait until the paper loses its sheen before testing a fine pen mark at the margin.",[["Dilution","Four strengths form a clear value sequence"],["Blockout","Large shapes establish the still life"],["Texture","Pen marks describe surfaces over dry washes"],["Assembly","The square study is mounted on the worksheet"]]],
+  u12p6:[["Sumi-e prelim and brush sheets","examples","black ink","brush","water","scrap and final paper","red seal or red ink"],"Count the strokes aloud during one rehearsal. Remove one stroke that repeats information and compare both versions.",[["Preparation","Drills and three thumbnails inform stroke order"],["Rehearsal","Three trials record changes"],["Economy","At most 25 brushstrokes describe the subject"],["Space","A third stays open with signature and red seal placed intentionally"]]],
+  u13p1:[["Acrylic worksheet","acrylic paints","flat and round and filbert brushes","palette","water","cloth"],"Set up the first painted square before the tool swatches so the base dries in time for glazing.",[["Brushwork","Three labeled swatches show different edges"],["Coverage","Flat color has even coverage"],["Transparency","A thin glaze leaves the base visible"],["Care","Brushes are cleaned before paint dries"]]],
+  u13p2:[["Color wheel and scale sheets","primary acrylics","white and black paint","palette","brushes","water"],"Compare colors by value through a grayscale camera preview. Remix the middle step before adjusting the ends.",[["Wheel","Twelve hues follow the correct order"],["Mixtures","Tints and shades and tones are distinct"],["Scales","Three hues show five value steps each"],["Comparison","Equivalent steps match across colors"]]],
+  u13p3:[["Foil or clear wrapping","small object","reference photo","painting surface","acrylics","brushes","palette","water"],"Squint at the wrapper and paint only three value shapes first. Add a few sharp reflections after the dark shapes dry.",[["Structure","Folds describe the wrapped object"],["Value","Darks and midtones support the shape"],["Shine","Sharp accents describe the wrapper"],["Reflection","Nearby colors appear in the surface"]]],
+  u13p4:[["Glossy form references","painting surface","acrylics","palette","water","round and detail brushes"],"Mix a short value string before blending. Reserve the smallest light shape for the last pass.",[["Design","Overlapping blobs create a clear arrangement"],["Modeling","Smooth transitions describe volume"],["Reflection","Highlights follow curved surfaces"],["Contrast","Dark accents separate adjoining forms"]]],
+  u13p5:[["Chameleon and branch references","pencil","painting surface","acrylics","palette","water","brushes"],"Build the body as a cylinder and the head as a wedge. Add scales only after the untextured shapes look solid.",[["Structure","Body and branch meet convincingly"],["Light","Gradients follow a single source"],["Texture","Scale marks curve around the body"],["Separation","Background contrast clarifies the silhouette"]]],
+  u13p6:[["Candy box and wrapper reference","sketch paper","pencil","painting surface","acrylics","palette","water","brushes"],"Separate the box planes before adding lettering. Use hard edges selectively so the wrapper reads differently from cardboard.",[["Design","Thumbnail guides the final crop"],["Planes","Box edges and value changes agree"],["Reflection","Wrappers show reflected color and highlights"],["Detail","Packaging marks follow the plane"]]],
+  u13p7:[["Layer-based drawing app","device","stylus or mouse","shiny object reference"],"Suggested option. Compare the image at thumbnail size before refining the reflected shapes.",[["Structure","Large shapes capture the object"],["Value","Light and shadow groups stay distinct"],["Surface","Edge changes suggest gloss"],["Delivery","A saved working file and export agree"]]],
+  u13p8:[["Vector art examples","reference","pencil","painting surface","acrylics","palette","brushes","optional tape"],"Reduce the reference to its darkest and lightest shapes first. Add intermediate shapes without blending.",[["Simplification","Large color shapes describe the subject"],["Values","Four or five steps show each color family"],["Edges","Adjacent hard edges meet cleanly"],["Light","Flat shapes preserve readable form"]]],
+  fallWheel:[["Advanced Color Wheel sheets A and B","primary acrylics","white and black","brushes","palette","water","scissors","brass fastener"],"Model one center-to-edge blend before mixing the next hue. Check that the paint is dry before attaching the overlay.",[["Hue","Twelve colors are mixed from primaries"],["Value","Every slice moves from tint through hue to shade"],["Transition","Changes blend smoothly without stripes"],["Overlay","Aligned center marks let the scheme selector turn"]]],
+  fallWrap:[["Gift box and bow photos","studio guide","painting paper","pale yellow tempera","paint for the box and bow","palette","brushes","water"],"Use a grayscale photo to map three values in the bow. Soften paper edges with a clean brush and save sharp accents for the ribbon.",[["Perspective","Box planes converge toward two points"],["Process","Pale yellow contour leads to back-to-front painting"],["Materials","Soft paper contrasts with sharp ribbon highlights"],["Bow","Grouped values describe folds and loops"]]],
+  fallHand:[["Drawing paper","ruler","pencil","black marker","three or more colored pencils"],"Test a bridge across one finger. Both ends must meet the same horizontal guide.",[["Guides","Lines are spaced one inch or closer"],["Form","Curves bridge the fingers at matching heights"],["Depth","Ink weight and pencil shading turn the edges"],["Stripes","At least three colors alternate consistently"]]],
+  fallCamo:[["Chameleon template","level 1–3 background","scissors","tempera","palette","brushes","water","glue"],"Mark the chosen position on the back. Test a dry swatch against the surrounding color before gluing.",[["Selection","The cutout fits a chosen hiding place"],["Mixing","Dry colors match the surrounding area"],["Continuity","Background edges carry across the figure"],["Assembly","The glued silhouette blends into its setting"]]],
+  fallGem:[["Blank value scale and gem","reference gem","graphite pencils","eraser"],"Place a scrap with a small window over the reference to isolate one facet at a time.",[["Range","The scale covers the reference range"],["Sequence","Steps are in value order"],["Matching","Facets match the model"],["Edge","Facet boundaries remain crisp"]]]
+};
+for(const n of [2,3,7,8])LESSON_KITS['u12p'+n]=LESSON_KITS['u2p'+n];
+const LESSON_STEPS={
+  u1p1:["Test each pencil grade (2H to 6B) and both grips on the worksheet.","Label a light and dark sample for each grade. Try hatching, a gradient and a contour line.","Complete every section of the worksheet.","Turn it in or just show me in class."],
+  u1p4:["Pick one bulb as your light source.","Draw a few very light rays from it to guide your shadows.","Keep the near side of each form light. Place its cast shadow on the opposite side, following the rays.","Shade the whole scene, not just the objects.","Turn it in or just show me in class."],
+  u1p5:["Pick a vanishing point. Use a ruler to project each outside corner toward it, then close the back face with parallel edges.","Work through all four levels in the packet, in order.","Finish the last page: label the parts, then add to and subtract from a form.","Turn it in or just show me in class."],
+  u1p7:["Pick a scene and plan all three layers on page 1.","Draw the foreground (biggest, darkest), midground (your subject), and background (smallest, lightest).","Fold, cut, and glue your 12\" x 18\" paper using page 2.","Turn it in or just show me in class."],
+  u1p8:["Plan your brand on page 1: product, name, logo, slogan, colors, and lettering.","Design the truck on the template to match your brand.","Color it, cut it out, fold, and glue it together.","Turn it in or just show me in class."],
+  u2p1:["Complete every section of the worksheet in ink. No pencil on this one.","Test each pen you have (fine liner, marker, brush pen, ballpoint) and label each swatch with its name.","Vary speed, pressure and spacing. Compare the marks and finish the remaining sections.","Turn it in or just show me in class."],
+  u2p2:["Fill each 5-step scale: hatching, crosshatching, stippling, and scumbling.","Shade all 3 forms. Light comes from the top left.","Pen only.","Turn it in or just show me in class."],
+  u2p3:["Page 1: copy each line quality, then invent two of your own.","Page 2: study the line weight rules.","Pages 3–4: use line weight to solve each challenge drawing.","Turn it in or just show me in class."],
+  u2p5:["Create and name 10 patterns on the Patterns Practice sheet.","Draw a large design in pencil, divide it into sections, and fill each one with a pattern in ink.","Make one area the focal point with contrast, then erase all pencil.","Turn it in or just show me in class."],
+  u2p6:["Sketch the still life large in pencil on 9\" x 12\" paper, front objects first.","Ink it with three line weights: thin for far edges and details, heavy for overlaps and shadow sides.","Erase the pencil and check your depth and neatness.","Add color, keeping your contour lines visible (watercolor recommended)."],
+  u2p7:["Use the prompt list to inspire each drawing. OR come up with your own prompt!","You may start with a pencil sketch, but it has to be finished in black ink.","Turn them in stapled together or just show me in class."],
+  u3p1:["Read page 1: the kit, how tempera behaves, handling paint, and the color words.","Page 2: complete all five warm-up boxes. Paint box 2A first so it's dry by the end.","Show a stepped value scale and a smooth blend. Return to the dry box for the layering exercise, then rinse and reshape the brushes.","Turn it in or just show me in class."],
+  u3p7:["Fill out the handout: two warm-up squares (a candy and a cup), pick a category, brainstorm, and sketch a rough draft with color notes.","Enlarge your idea lightly in pencil on 9\" x 12\" paper: one main object with smaller repeated shapes around it.","Paint the background first in a bold color that contrasts with your object, then paint the object with creamy, opaque tempera.","When it's 100% dry, add thick black outlines, energy lines, and black triangles along the edges."],
+  u11p1:["Review the pencil grades and grips.","Match the values onto the blank value scale and gem.","Check neighboring facets for contrast. Lift excess graphite to restore the brightest planes.","Turn it in or just show me in class."],
+  u11p2:["Complete all 7 exercises in the packet with a wooden pencil.","Build values gradually with smooth, even pressure.","Keep geometric edges sharp. On spheres, follow the light source.","Turn it in or just show me in class."],
+  u11p4:["Follow the How to Make pages to build each prim in two-point perspective.","Fill the practice pages.","Follow the How to Edit pages to bend, stretch, add to, and cut into each prim.","Turn it in or just show me in class."],
+  u11p6:["On 18\" x 12\" paper, draw a horizon line with a vanishing point near each edge.","Tick the top and bottom edges every 2\" and the sides every 1\", then connect them to the vanishing points in light blue.","Add verticals from the bottom ticks.","Build impossible forms on the grid and shade them from one light source."],
+  u12p2:["Fill each 5-step scale: hatching, crosshatching, stippling, and scumbling.","Shade all 3 forms. Light comes from the top left.","Pen only.","Turn it in or just show me in class."],
+  u12p3:["Page 1: copy each line quality, then invent two of your own.","Page 2: study the line weight rules.","Pages 3–4: use line weight to solve each challenge drawing.","Turn it in or just show me in class."],
+  u12p4:["Rule ½\" lines, then lightly draw 4 objects (no hands) and erase the lines inside them.","Connect each line across the objects, bending with the surface.","Stripe it with 3–4 colored markers and shade from one light source.","Turn it in or just show me in class."],
+  u12p5:["Mix ink at 25%, 50%, 75%, and 100%, and complete the value exercises on the worksheet.","Sketch a still life reference on 7.5\" x 7.5\" watercolor paper.","Block in the largest light and dark shapes with the four washes. Let the paper dry, use a fine permanent marker to add texture, then attach the study to the worksheet.","Turn it in or just show me in class."],
+  u12p6:["Study real sumi-e of your subject, then finish the prelim worksheet: stroke drills, 3 thumbnails, and a stroke order.","Rehearse: paint your design 3 times on scrap paper and log each try.","Paint the final with brush and ink only (no pencil), in 25 strokes or fewer, leaving at least 1/3 of the paper empty.","Sign it, add a red seal, and turn it in with your prelim worksheet."],
+  u12p7:["Use the prompt list to inspire each drawing. OR come up with your own prompt!","You may start with a pencil sketch, but it has to be finished in black ink.","Turn them in stapled together or just show me in class."],
+  u3p8:["Open a new canvas. Save a working copy and make separate background and subject layers.","Choose two parent colors. Mix three in-between hues on a swatch layer, then choose a simple object to paint.","Block in the background and object with a broad opaque brush.","Use the mixed hues to turn the form. Add a cast shadow and check the silhouette.","Save the layered version and export a PNG for review."],
+  u13p7:["Open a new canvas. Save a working copy and make separate background and subject layers.","Choose a shiny object and group the reference into light, middle and dark shapes.","Block in the background and object with a broad opaque brush.","Soften the reflected shapes and finish with small hard-edged highlights.","Save the layered version and export a PNG for review."]
+};
+// Keep materially different classroom versions separate from the planned library.
+const FALL_VERSIONS={
+  u1:[{"id":"fallGem","name":"Gem Value Practice","tier":"TIER 1","pts":2,"desc":"Match each gem facet to the reference scale.","steps":["Match the values onto the blank value scale.","Match them onto the blank gem, one facet at a time.","Turn it in or just show me in class."]}],
+  u2:[{"id":"fallHand","name":"Contour Hand Illusion","tier":"TIER 2","pts":4,"desc":"Bend straight stripes over a traced hand to create a raised form.","steps":["Trace your hand lightly in pencil with your fingers spread. (Bonus: add 2 objects.)","Rule straight lines across the page, no more than 1\" apart, stopping at your hand. Then bridge each gap with a curve across your hand.","Sharpie one side for line weight, shade the inner edges in pencil, then fill every row with colored pencil (at least 3 colors, alternating).","Turn it in or just show me in class."]}],
+  u3:[{"id":"fallCamo","name":"2D Mecca Chameleon","tier":"TIER 2","pts":4,"desc":"Camouflage a cutout against a chosen background.","steps":["Pick a background (Level 1 flat color, Level 2 texture and shadow, Level 3 busy and many-colored) and a pose. Cut the figure out on the outside of the black line.","Lay it on the background and decide where it hides.","Mix your paint to match what's underneath, paint the figure so it disappears, then glue it down.","Turn it in or just show me in class."]}],
+  u13:[{"id":"fallWheel","name":"The Advanced Color Wheel","tier":"TIER 1","pts":2,"desc":"Mix twelve acrylic hues and build a rotating color-scheme overlay.","steps":["Page 1: paint all 12 slices in acrylic. Each one goes from a tint near the center, to the pure hue, to a shade at the edge.","Cut out the wheel, then cut out the overlay on page 2.","Pin them together through both X's and split the tabs apart.","Turn it in or just show me in class."]},{"id":"fallWrap","name":"That’s a Wrap!","tier":"TIER 3","pts":8,"desc":"Paint a gift box and bow from a photograph in two-point perspective.","steps":["Pick a gift box photo, open or closed form, and a finish style (expressionistic, impressionistic or hyper-realistic).","Sketch the contour in pale yellow tempera (no pencil) and check your 2-point perspective. Block in the background and ground, then the box planes.","Paint the bow as a puzzle of dark, mid and light shapes, refine the paper folds, then paint the ribbon over the dry box and finish with crisp highlights.","Turn it in or just show me in class."]}]
+};
+const GUIDE_DATES={
+  u1:{t3:'9/29/26'},u2:{t1:'10/9/26',t2:'10/16/26',t3:'10/30/26'},
+  u3:{t1:'11/12/26',t2:'11/20/26',t3:'12/9/26'},u10:{},u11:{},u12:{},
+  u13:{t1:'11/20/26',t2:'Skipped',t3:'12/10/26'}
+};
+const LESSON_NOTES={
+  u1:'Fall guide • The room was due September 29. The gem exercise is under Fall versions.',
+  u2:'Fall guide • See Fall versions for the striped hand illusion. The original observation project remains in Projects.',
+  u3:'Fall guide • Tier 2 used camouflage. Tier 3 was the Burton Morris product painting. Sparkmatik appears as a Wild Card in the guide and Tier 2 in the plan.',
+  u10:'Planning only • No calendar dates recorded. Set deadlines after choosing the exhibition date.',
+  u11:'Fall guide • No confirmed due dates. The advanced book and truck below use the five-layer and two-point versions.',
+  u12:'Fall guide • No confirmed due dates. The contour illusion uses four objects, followed by ink wash and Sumi-e.',
+  u13:'Fall 2026 • The Advanced Color Wheel was Tier 1. Tier 2 was skipped. That’s a Wrap! was Tier 3 for 8 points. Open Fall versions for both lessons. Projects and the checklist retain the original plan.'
+};
+function lessonRubric(kit){
+  return kit[2].map(([name,desc])=>({name,desc,d:{
+    4:'Consistent, precise and independent',3:'Meets the stated goal',2:'Partially demonstrated',
+    1:'Needs guided practice',0:'No evidence yet'
+  }}));
+}
+function lessonPost(u,p){
+  const title=p.name==='Inktober Sketchbook'?'Inktober':p.name;
+  return (CLASSROOM_POSTS[u.id]||[]).find(a=>a.title.replace(/^\[[^\]]+\]\s*/,'')===title);
+}
+function fillLessonDetails(courses){
+  (courses||[]).forEach(c=>(c.units||[]).forEach(u=>{
+    if(!GUIDE_DATES[u.id])return;
+    const dates=u.deadlines=u.deadlines||{};
+    for(const [key,value] of Object.entries(GUIDE_DATES[u.id])){
+      if(!dates[key]||/^TBD$/i.test(String(dates[key]).trim()))dates[key]=value;
+    }
+    const base=CURRICULUM.flatMap(v=>v.units).find(v=>v.id===u.id);
+    (u.projects||[]).forEach(p=>{
+      const kit=LESSON_KITS[p.id];
+      if(!kit||!base?.projects.some(q=>q.id===p.id&&q.name===p.name))return;
+      const steps=LESSON_STEPS[p.id]||lessonPost(u,p)?.steps;
+      if(!p.materials?.some(v=>String(v).trim()))p.materials=kit[0].slice();
+      if(steps&&!p.steps?.some(v=>String(v).trim()))p.steps=steps.slice();
+      if(!String(p.tip||'').trim())p.tip=kit[1];
+      if(!p.rubric?.length)p.rubric=lessonRubric(kit);
+    });
+  }));
+}
+fillLessonDetails(CURRICULUM);
+
+function showFallLessons(main,u){
+  const intro=el('p','curr-cr-intro');
+  intro.textContent='Fall 2026 assignment versions from the course materials. Tips and rubric criteria are suggested. Use the copy buttons for Classroom.';
+  main.appendChild(intro);
+  for(const p of FALL_VERSIONS[u.id]){
+    const kit=LESSON_KITS[p.id], due=u.deadlines?.['t'+p.tier.slice(-1)];
+    const panel=el('section','fall-lesson'),title=el('h3');
+    title.textContent=p.name+' · '+p.tier+' · '+p.pts+' pts'+(due&&due!=='TBD'?' · '+due:'');
+    panel.appendChild(title);
+    const line=(key,body)=>{
+      const para=el('p'),prefix=el('strong');prefix.textContent=key+'  ';
+      para.append(prefix,document.createTextNode(body));panel.appendChild(para);
+    };
+    line('Materials',kit[0].join(', '));
+    line('Teaching tip',kit[1]);
+    line('Rubric','Rate each criterion from 4 (consistently demonstrated) to 0 (no evidence). Keep the assignment point cap above.');
+    const criteria=el('ul');
+    for(const [label,goal] of kit[2]){
+      const li=el('li');li.textContent=label+' · '+goal;criteria.appendChild(li);
+    }
+    panel.appendChild(criteria);
+    if(p.id==='fallWrap')line('Medium','The fall Classroom directions specify pale yellow tempera for the contour in this acrylic unit. Confirm the remaining paint setup before reusing.');
+    const post={group:p.tier,title:'['+p.tier+'] '+p.name,pts:p.pts+' points',attach:({fallGem:'Value scale and gem study',fallHand:'Hand illusion example',fallCamo:'Chameleon template and backgrounds',fallWheel:'Advanced Color Wheel pages 1 and 2',fallWrap:'Studio guide, inspiration sheet and gift box photos'})[p.id],
+      desc:p.desc,steps:p.steps,focus:({fallGem:'Focus on matching one facet at a time.',fallHand:'Focus on curves that rise over each finger.',fallCamo:'Focus on continuing the background across the cutout.',fallWheel:'Focus on smooth blends from tint to shade.',fallWrap:'Focus on soft paper edges and crisp ribbon highlights.'})[p.id]};
+    renderClassroomPosts(panel,[post]);main.appendChild(panel);
+  }
+}
+function lessonClassroom(u){
+  const posts=CLASSROOM_POSTS[u.id]||[];
+  if(!GUIDE_DATES[u.id])return posts;
+  return posts.map(a=>{
+    const p=u.projects.find(q=>lessonPost(u,q)===a);
+    if(!p||!LESSON_STEPS[p.id])return a;
+    return {...a,steps:LESSON_STEPS[p.id].slice()};
+  });
+}
+
 // Project Checklist. The public snapshot contains curriculum references only.
 // Personal decisions live in S.projectChecks, never in the seed or the file inventory.
 const CHECK_ITEMS = {
@@ -4973,6 +5161,12 @@ function renderCurriculum(cv) {
     ov.textContent=unit.overview; unitHdr.appendChild(ov);
   }
 
+  if(LESSON_NOTES[unit.id]){
+    const info=el('div','lesson-note'),note=el('small');
+    info.textContent=LESSON_NOTES[unit.id];
+    note.textContent='Dates below follow the unit guide where available. Timing on project tiers is suggested. Tips and rubrics are editable teaching aids.';
+    info.appendChild(note);unitHdr.appendChild(info);
+  }
   if (unit.deadlines) {
     var dlRow = el('div',''); dlRow.style.cssText='display:flex;gap:8px;margin-bottom:16px';
     [['t1','TIER 1','#2980B9'],['t2','TIER 2','#27AE60'],['t3','TIER 3','#8E44AD']].forEach(function(d){
@@ -4986,7 +5180,8 @@ function renderCurriculum(cv) {
         dlCard.appendChild(dlInp);
       } else {
         var dlVal = el('div',''); dlVal.style.cssText='font-size:.9rem;font-weight:700;color:var(--text);margin-top:3px;font-family:Rajdhani,sans-serif';
-        dlVal.textContent=unit.deadlines[d[0]]||'TBD';
+        const due=unit.deadlines[d[0]];
+        dlVal.textContent=GUIDE_DATES[unit.id]&&(!due||due==='TBD')?'Undated':due||'TBD';
         dlCard.appendChild(dlVal);
       }
       dlRow.appendChild(dlCard);
@@ -5002,15 +5197,17 @@ function renderCurriculum(cv) {
   // Projects | Google Classroom tabs
   var hasBinder = !!SPRING_UNITS[unit.id];
   if (!hasBinder && currUnitView==='binder') currUnitView='projects';
-  var crPosts = hasBinder ? unit.projects.map(binderPost) : CLASSROOM_POSTS[unit.id] || [];
+  var crPosts = hasBinder ? unit.projects.map(binderPost) : lessonClassroom(unit);
+  if(currUnitView==='fall'&&!FALL_VERSIONS[unit.id])currUnitView='projects';
   var viewTabs = el('div','curr-view-tabs');
-  [['projects','Projects'],['classroom','Google Classroom'+(crPosts.length ? ' ('+crPosts.length+')' : '')],['checklist','Project checklist']].concat(hasBinder ? [['binder','Sub binder & print']] : []).forEach(function(v){
+  [['projects','Projects'],['classroom','Google Classroom'+(crPosts.length ? ' ('+crPosts.length+')' : '')],['checklist','Project checklist']].concat(hasBinder ? [['binder','Sub binder & print']] : FALL_VERSIONS[unit.id] ? [['fall','Fall versions']] : []).forEach(function(v){
     var b = el('button','curr-view-tab'+(currUnitView===v[0]?' on':''));
     b.type='button'; b.textContent=v[1];
     b.onclick=function(){ currKeepScroll(function(){ currUnitView=v[0]; renderCanvas(); }); };
     viewTabs.appendChild(b);
   });
   main.appendChild(viewTabs);
+  if (currUnitView === 'fall') { showFallLessons(main,unit); return; }
   if (currUnitView === 'classroom') { renderClassroomPosts(main, crPosts); return; }
   if (currUnitView === 'checklist') { renderProjectChecks(main,course,unit); return; }
   if (currUnitView === 'binder') { renderBinder(main,course,unit); return; }
@@ -5149,6 +5346,18 @@ function renderCurriculum(cv) {
   detail.appendChild(dhdr);
 
   var dbody = el('div','curr-detail-body');
+  if(GUIDE_DATES[unit.id]){
+    const note=el('div','lesson-note'),k=CURR_TIME_KEY[selProj.tier],due=unit.deadlines?.[k];
+    const when=unit.id==='u13'?'Original plan · fall dates apply to Fall versions':!k?'Optional project':(!due||due==='TBD')?'No confirmed deadline':'Tier deadline · '+due;
+    note.textContent=when+(unit.times?.[k]?' · Suggested '+unit.times[k]:'');
+    if(['u3p8','u13p7'].includes(selProj.id))note.textContent+=' · Draft digital exercise for review';
+    if(FALL_VERSIONS[unit.id]&&['u1p2','u2p4','u3p6','u13p2','u13p3'].includes(selProj.id)){
+      const btn=el('button','curr-cr-copy');btn.type='button';btn.textContent='See fall version';btn.style.display='block';btn.style.marginTop='8px';
+      btn.onclick=()=>{currUnitView='fall';renderCanvas();document.querySelector('.curr-view-tabs')?.scrollIntoView({block:'start'});};
+      note.appendChild(btn);
+    }
+    dbody.appendChild(note);
+  }
 
   // Materials
   var ml = el('div','curr-sec-label'); ml.textContent='Materials'; dbody.appendChild(ml);
@@ -5232,6 +5441,25 @@ function renderCurriculum(cv) {
       selProj.rubric.push({name:'New Category',desc:'',d:{4:'',3:'',2:'',1:'',0:''}});
       saveCurr(); renderCanvas();
     }); dbody.appendChild(addRub);
+  } else if (LESSON_KITS[selProj.id] && selProj.rubric?.length &&
+             selProj.rubric.every(row=>[4,3,2,1,0].every(score=>row.d?.[score]===selProj.rubric[0].d?.[score]))) {
+    // Shared level descriptions appear once. Keep individually edited levels in the full table.
+    const rubric=el('div','lesson-rubric');
+    selProj.rubric.forEach(row=>{
+      const criterion=el('div','lesson-goal'),name=el('strong');
+      name.textContent=row.name;
+      criterion.style.borderLeftColor=tc2;
+      criterion.append(name,document.createTextNode(row.desc||''));rubric.appendChild(criterion);
+    });
+    const label=el('p');label.textContent='Rate each criterion separately. Keep the project’s assigned point value.';rubric.appendChild(label);
+    [4,3,2,1,0].forEach(score=>{
+      const level=el('div'),key=el('strong');
+      key.textContent=score+' · '+CURR_SCORE_LABELS[score];
+      level.append(key,document.createTextNode(selProj.rubric[0].d?.[score]||''));
+      rubric.appendChild(level);
+    });
+    dbody.appendChild(rubric);
+
   } else if (selProj.rubric && selProj.rubric.length) {
     var scores = [4,3,2,1,0];
     var tbl = el('table','curr-rubric-tbl');
@@ -5261,7 +5489,7 @@ function renderCurriculum(cv) {
       tbody.appendChild(tr);
     });
     tbl.appendChild(tbody);
-    dbody.appendChild(tbl);
+    const scroll=el('div','lesson-table-scroll');scroll.appendChild(tbl);dbody.appendChild(scroll);
   } else if (selProj.tier==='QUIZ') {
     var qi = el('div',''); qi.style.cssText='font-size:.8rem;color:var(--dim);font-style:italic;padding:8px 0';
     qi.textContent='Quiz -- graded by score on handout.'; dbody.appendChild(qi);
