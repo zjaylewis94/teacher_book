@@ -948,6 +948,11 @@ li::marker{font-weight:bold;color:#15425a}
 .fall-lesson ul{padding-left:20px}
 .lesson-note{font-size:.8rem;line-height:1.5;background:var(--s1);padding:10px 12px;border-left:3px solid var(--gold);margin:0 0 12px}
 .lesson-note small{display:block;color:var(--dim);font-size:.75rem;margin-top:5px}
+@media(max-width:525px){.jan-files + .binder-panel .binder-tools label{flex-basis:100%}}
+.jan-files{padding:12px 14px;border-left:3px solid var(--gold);background:var(--s1);margin:0 0 16px;font-size:.84rem;line-height:1.5}
+.jan-files a{display:block;font-weight:700;color:var(--gold);margin-top:7px;text-decoration:underline;text-underline-offset:2px}
+.jan-files small,.jan-files p{display:block;color:var(--mid);font-size:.78rem}
+.jan-files p{margin:8px 0 0}
 .pc{font-size:.84rem;line-height:1.5;color:var(--text);overflow-wrap:anywhere}
 .pc-tools{display:flex;gap:8px;flex-wrap:wrap}
 .pc-tools select,.pc-tools button,.pc-note{font:inherit;color:var(--text);background:var(--s2);padding:9px 10px;min-width:0;max-width:100%;border:1px solid var(--br);border-radius:6px}
@@ -4401,16 +4406,50 @@ function fillSpring(courses){
     });
   }); });
 }
+// January student attachments are separate from the teacher-only OneDrive binder.
+const JANUARY_PDFS={
+  u4p1:['u04_washes','Water Color Worksheet','Wash examples, labeled samples and sphere practice'],
+  u4p3:['u04_object','Object Study Painting','Apple demonstration and planning sheet'],
+  u14p1:['u14_washes','Water Color Worksheet+','Wash examples, labeled samples and landscape practice'],
+  u14p3:['u14_treats','Sweet Treats Painting','Cupcake demonstration, planning sheet and reference photo']
+};
+function januaryFile(p){
+  const file=JANUARY_PDFS[p.id];
+  return file&&file[1]===p.name?file:null;
+}
+function januaryDownloads(main,u){
+  if(!['u4','u14'].includes(u.id))return;
+  const panel=el('section','jan-files'),title=el('strong');
+  title.textContent='January 4–15, 2027  /  Student PDFs';
+  panel.appendChild(title);
+  for(const [i,[id]] of SPRING_UNITS[u.id].route.slice(0,2).entries()){
+    const project=u.projects.find(p=>p.id===id),file=project&&januaryFile(project);
+    if(!file)continue;
+    const a=el('a'),description=el('small');
+    a.href='worksheets/pdf/'+file[0]+'.pdf';a.target='_blank';a.rel='noopener';
+    a.textContent='Week '+(i+1)+'  ·  '+file[1]+' ↗';
+    description.textContent=file[2];
+    panel.append(a,description);
+  }
+  if(!panel.querySelector('a'))return;
+  const hint=el('p');
+  hint.textContent='Attach the matching color PDF to each Classroom draft. Return the week 1 practice page for week 2 sketches. The illustrated demos are generated aids. The full substitute binder and copy sets are in the January sub kit in OneDrive.';
+  panel.appendChild(hint);
+  main.appendChild(panel);
+}
+
 function binderPost(p){
   var base=springPosts[p.id]||{};
-  return {group:p.tier,title:'['+p.tier+'] '+p.name,pts:p.pts==null?(base.pts||'flexible'):p.pts+' points',attach:base.attach||'project handout',desc:base.desc||p.desc||'',steps:p.id==='u5p3'?base.steps:(p.steps?.length?p.steps:base.steps||[]),focus:base.focus||p.tip||'',sug:!!p.suggested};
+  return {group:p.tier,title:'['+p.tier+'] '+p.name,pts:p.pts==null?(base.pts||'flexible'):p.pts+' points',attach:januaryFile(p)?januaryFile(p)[0]+'.pdf':base.attach||'project handout',desc:base.desc||p.desc||'',steps:p.id==='u5p3'?base.steps:(p.steps?.length?p.steps:base.steps||[]),focus:base.focus||p.tip||'',sug:!!p.suggested};
 }
 function binderPages(course,u,pick='all',section='all'){
   const cfg=SPRING_UNITS[u.id], e=escHtml, pages=[];
   if(!cfg)return pages;
   const route=new Map(cfg.route), id=u.id.slice(1), num=String(u.num).padStart(2,'0'), water=id==='4'||id==='14';
   const label='Unit '+num+'   /   '+e(course.label), name=e(u.title);
-  const projects=u.projects.filter(p=>pick==='all'||(pick==='core'?route.has(p.id):pick===p.id));
+  const january=water&&pick==='january';
+  const projects=january?cfg.route.slice(0,2).map(([k])=>u.projects.find(p=>p.id===k)).filter(Boolean):
+    u.projects.filter(p=>pick==='all'||(pick==='core'?route.has(p.id):pick===p.id));
   const add=(type,body,ref='')=>pages.push({type,ref,html:'<section class="bp '+type+'">'+body+'</section>'});
   const heading=(kind,title,extra='')=>'<header><b>RAMHAUS</b><span>'+label+'</span></header><div class="bk">'+kind+'</div><h1>'+title+'</h1>'+extra;
   const end=txt=>'<footer>'+txt+'<span>'+label+'</span></footer>';
@@ -4426,13 +4465,13 @@ function binderPages(course,u,pick='all',section='all'){
     const line=p?e(p.tier)+'   /   '+points(p):'UNIT '+num+'   /   SUBSTITUTE BINDER';
     add('cover','<div class="poster '+studio+'">'+art+'<div class="mast">'+brand[studio]+'</div><div class="issue">UNIT '+num+'</div><div class="strap"><small>'+line+'</small><strong>'+(p?title(p):name)+'</strong><span>'+(p?name:e(course.label)+' &nbsp; / &nbsp; Teacher edition')+'</span></div></div>',p?p.id:'');
   };
-  const overview=pick==='all'||pick==='core';
+  const overview=january||pick==='all'||pick==='core';
   if(overview){
     cover();
     add('guide',heading('Student unit guide',name)+'<p>'+e(u.overview||'')+'</p><h3>Project choices</h3>'+projects.map(p=>'<div class="gline"><span>'+e(p.tier)+'</span><b>'+title(p)+(p.suggested?' *':'')+'</b><span>'+points(p)+'</span><p>'+e(p.desc||'')+'</p></div>').join('')+'<p class="quiet">* Suggested option. Complete the projects assigned by your teacher.</p><div class="dates">'+['t1','t2','t3'].map((k,i)=>'<span>Tier '+(i+1)+' due &nbsp; '+e(u.deadlines?.[k]==='TBD'||!u.deadlines?.[k]?'____________':u.deadlines[k])+'</span>').join('')+'</div>'+end('Student copy  /  Keep in folder'));
     add('plan',heading('Substitute • proposed sequence',name)+pair('Set out',cfg.kit+'. See each project for extras.')+pair('First demonstration',cfg.demo)+'<h3>Suggested class meetings</h3>'+cfg.route.map(([k,when])=>{
       const p=projects.find(p=>p.id===k);return p?'<div class="event"><b>'+when+'</b><div><strong>'+title(p)+'</strong> &nbsp; '+points(p)+'<br>'+e(p.tip||p.desc)+'</div></div>':'';
-    }).join('')+pair('For the final piece',cfg.final)+pair('Daily routine','Take attendance and show a sample. Model the first step for five minutes. Check progress midway. Reserve the last seven minutes for cleanup.')+pair('Before the bell',cfg.cleanup)+'<div class="write">Period ____ &nbsp; Completed ___________________ &nbsp; Next ____________________</div>'+end('Teacher copy  /  Record progress after class'));
+    }).join('')+(january?pair('Two-week handoff','Return the checked practice sheet for week 2 sketches. Record work shown in class. Keep wet studies flat with names and periods.'):pair('For the final piece',cfg.final))+pair('Daily routine','Take attendance and show a sample. Model the first step for five minutes. Check progress midway. Reserve the last seven minutes for cleanup.')+pair('Before the bell',cfg.cleanup)+'<div class="write">Period ____ &nbsp; Completed ___________________ &nbsp; Next ____________________</div>'+end('Teacher copy  /  Record progress after class'));
     if(water) [0,5].forEach((start,i)=>add('days',heading('January 2027 • proposed daily lessons','Week '+(i+1)+(i?'  /  Layered study':'  /  Water control'))+'<p>Use the '+(id==='4'?'beginner':'advanced')+' task below. Follow the order by class meeting if the schedule changes.</p>'+SPRING_DAYS.slice(start,start+5).map(([day,txt])=>'<h3>'+e(day)+'</h3><p>'+e(txt.trim().replace(id==='4'?/Advanced students [^.]+\. /g:/Beginners [^.]+\. /g,''))+'</p>').join('')+pair('If work is wet','Practice the next layer on scrap. Do not stack wet paintings. Label the back with name and period before starting.')+end('Teacher copy  /  Water Color')));
   }
   for(const p of projects){
@@ -4455,6 +4494,7 @@ function renderBinder(main,course,u){
   main.appendChild(panel);
   panel.innerHTML='<div class="binder-tools"><label>Projects<select aria-label="Projects"></select></label><label>Print set<select aria-label="Print set"></select></label><button type="button" disabled>Print / Save PDF</button></div><p class="binder-info"></p><iframe title="US Letter print preview"></iframe>';
   const [which,part]=panel.querySelectorAll('select'), frame=panel.querySelector('iframe'), btn=panel.querySelector('button'), status=panel.querySelector('p');
+  if(['u4','u14'].includes(u.id))which.add(new Option('Jan 4–15 · First two weeks','january'));
   which.add(new Option('Core sequence','core'));which.add(new Option('All projects and options','all'));
   u.projects.forEach(p=>which.add(new Option(p.name,p.id)));
   for(const [v,label] of Object.entries({all:'Complete packet',student:'Student copies',teacher:'Teacher notes and rubrics',post:'Classroom posts',sheet:'Worksheets',rubric:'Rubrics',covers:'Cover art'}))part.add(new Option(label,v));
@@ -4466,7 +4506,7 @@ function renderBinder(main,course,u){
   function show(){
     const version=++count;
     const pages=binderPages(course,u,which.value,part.value);
-    status.textContent=pages.length+' pages • US Letter • '+(which.value==='core'?'Proposed sequence. ':'')+'Choose Cover art for individual project covers. Check examples and references before copying.';
+    status.textContent=pages.length+' pages • US Letter • '+(which.value==='january'?'Use the student PDFs above for illustrated demos and practice pages. ':'')+(which.value==='core'?'Proposed sequence. ':'')+'Choose Cover art for individual project covers. Check examples and references before copying.';
     btn.disabled=true;
     frame.onload=()=>{
       if(version!==count)return;
@@ -4797,8 +4837,8 @@ const CHECK_FILES={
   u3p4:{hint:'The Classroom draft says Wild Card. This plan uses Tier 2.'},
   u3p6:{sheet:'Meccha Chameleon • templates',pdf:{sheet:'u03_chameleon'}},
   u3p7:{slides:'Burton Morris • 22 slides'},
-  u4p1:{hint:'January 4–15 prep and practice • p. 3. Older Watercolor Practice Page also available.'},
-  u4p3:{hint:'Single Object Study is a separate observation exercise. Verify technique before reusing.'},
+
+
   u4p4:{demo:'Watercolor Contour Portraits • illustrated rules and steps',hint:'Older portrait sheet includes a small painted sample. Confirm authorship before counting a teacher example.'},
   u4p5:checkUrban,
   u11p1:{sheet:'Advanced Pencil • pages 1–2'},
@@ -4815,8 +4855,8 @@ const CHECK_FILES={
   u12p7:checkOctober,u12p8:checkMask,
   u13p2:{sheet:'Advanced Color Wheel • templates',hint:'Check the sample wheel against the value scale requirement.'},
   u13p3:{cover:'That’s a Wrap! • gift box poster',hint:'A 19-slide deck is available. Review the gift box reference against the acrylic assignment.'},
-  u14p1:{hint:'January 4–15 prep and practice • p. 4. Use the advanced worksheet.'},
-  u14p3:{hint:'Choose a dessert reference with clear shadows before the lesson.'},
+
+
   u14p5:checkUrban
 };
 for(const id of ['u2','u12']){
@@ -4831,6 +4871,16 @@ function checkEvidence(u,p){
   if(!(original||extra))return {};
   if((original||extra).name!==p.name)return {hint:'Title changed. Confirm resources for the new title.'};
   const found={...CHECK_FILES[p.id]};
+  const file=januaryFile(p);
+  if(file){
+    found.color=file[0]+'.pdf • Classroom';
+    found.pdf={color:file[0]};
+    found.hint=file[2]+'. '+(p.tier==='TIER 1'?'Keep page 3 for next week.':'Generated demo. Confirm your own finished example separately.');
+    if(p.tier==='TIER 2'){
+      found.demo='Illustrated steps • p. 1';
+      found.pdf.demo=file[0];
+    }
+  }
   if((original&&!CHECK_GUIDE_GAPS.includes(p.id))||(extra&&extra.name!=='Box Practice'&&!extra.name.startsWith('Life & Death')))found.guide='Unit Guides • Unit '+u.num;
   const title=p.name==='Inktober Sketchbook'?'Inktober':p.name;
   const post=(CLASSROOM_POSTS[u.id]||[]).find(a=>a.title.replace(/^\[[^\]]+\]\s*/,'')===title);
@@ -5207,6 +5257,7 @@ function renderCurriculum(cv) {
     viewTabs.appendChild(b);
   });
   main.appendChild(viewTabs);
+  if(currUnitView==='binder'||currUnitView==='classroom'||currUnitView==='checklist')januaryDownloads(main,unit);
   if (currUnitView === 'fall') { showFallLessons(main,unit); return; }
   if (currUnitView === 'classroom') { renderClassroomPosts(main, crPosts); return; }
   if (currUnitView === 'checklist') { renderProjectChecks(main,course,unit); return; }
