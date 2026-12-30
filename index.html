@@ -1413,7 +1413,7 @@ var BOX_META = [
 
 // --- SEED --------------------------------------------------------
 var SEED = {
-  contentVersion: 7,   // raise it when seeded content changes, and add a migrateToVn() step
+  contentVersion: 8,   // raise it when seeded content changes, and add a migrateToVn() step
   boxes: {
     teaching: {
       notes: 'Still life displays:\n  Left side -- [Left and Right] lighting\n  Right side -- [Front, Middle, and Back] lighting\n\n--- GRADING SCALE ---\n0-4 Scale: 0=F(0%) / 1=D(33%) / 1.5=D+(37.5%) / 2=C(50%) / 2.5=B(62.5%) / 2.8=B+(70%) / 3=A-(75%) / 3.5=A(87.5%) / 4=A+(100%)\nGrade %: A=75-100 / B=62-74.9 / C=50-61.9 / D=33-49.9 / F=0-32.9\n\n--- ART RUBRIC ---\nCreativity: 4=Super unique / 3=Original ideas / 2=Borrowed ideas / 1=Copied everything\nRequired Content: 4=All that and some / 3=All of them / 2=Most of them / 1=Nope\nNeatness: 4=Perfect / 3=Mostly neat / 2=Almost neat / 1=Messy\nEffort: 4=Above and beyond / 3=Good effort / 2=More effort needed / 1=Minimal effort\n\nTeaching Framework: INSPIRE -> DESIGN -> CREATE -> PRESENT & REFLECT\n\n--- INTERVIEW TIPS ---\n• Use team talk (we not I)\n• Always tie it back to TEAM\n• Use real life examples\n• Talk about feedback from year one and how I will implement it\n• Summarize what was said in the interview\n• Say something unique about me\n\n--- LESSON ORGANIZATION TEMPLATE ---\n[UNIT] (Element or Principle)\n-> [LESSON] (bonus if ties into art style)\n-> [SKILL] (worksheet)\n-> [PROJECT] (application)\nFILE includes: Worksheets/packets / Examples / Lecture notes / Displays / Simplified version* / Master/teacher copies (primes)\n',
@@ -1424,7 +1424,7 @@ Fall classes reached Units 3 and 13. In January, open Units 4 and 14 for Water C
 
 HOW TO READ THIS LIST
 The tier rows preserve the 20-unit library. Each unit starts with a note identifying the fall version, proposed spring sequence or future options. Only assign the projects selected for your class.
-Open a unit to find its projects and checklist. Use Fall versions for alternate assignments. In Resources, select your OneDrive Teacher Book folder to check available files. Confirm printing and posting separately.
+Open a unit to find its projects and checklist. Use Fall versions for alternate assignments. In Resources, select 02 Art Curriculum - Ramhaus inside Teacher Book. Confirm printing and posting separately.
 
 TIERS:
   T1 -- Skill Builders: 2 points per assigned project
@@ -2537,6 +2537,11 @@ const ADMIN_V6 = {
   'p-syl-sub':'18pihsixp3cua', 'p-syl-bells':'7isai01c1rylb',
   'p-syl-official':'1gadis7hvfcux', 'p-syl-frameworks':'1dnm0pg1i4xujj'
 };
+// v8 changes the folder instructions on the stock v7 overview only.
+function oldAdminDefault(id,valueHash){
+  return ADMIN_V6[id]===valueHash && typeof valueHash==='string' ||
+    (id==='p-syl-overview' && valueHash==='1mu63r81c8xhq8');
+}
 function adminDefault(id){
   return SEED.boxes.teaching.chapters.find(ch=>ch.id==='ch-syllabus').pages.find(p=>p.id===id);
 }
@@ -2544,7 +2549,7 @@ function migrateAdmin2027(){
   const ch=S.boxes?.teaching?.chapters?.find(c=>c.id==='ch-syllabus');
   for(const page of ch?.pages||[]){
     const before=ADMIN_V6[page.id];
-    if(!before||typeof page.content!=='string'||bookValueHash(JSON.stringify(page.content))!==before)continue;
+    if(!before||typeof page.content!=='string'||!oldAdminDefault(page.id,bookValueHash(JSON.stringify(page.content))))continue;
     page.content=adminDefault(page.id).content;
     _contentMigrated=true;
   }
@@ -5561,11 +5566,49 @@ const unitResources=(()=>{
     for(const url of previews)URL.revokeObjectURL(url);
     previews.clear();
   }
+  const artRoot='02 Art Curriculum - Ramhaus';
+  const courseDir=name=>/^Draw \+ Paint [1-4]$/.test(name);
+  const oldRoot=name=>name==='Unit resources'||name==='Spring 2027'||/^Project review - /.test(name);
+  const recognized=name=>name===artRoot||name==='00 Shared'||courseDir(name)||oldRoot(name)||!!unitNumber(name);
+  const unitTabs=['Projects','Resources','Google Classroom','Project checklist','Sub binder & print','Fall 2026','Checklist extras'];
+  // Use the same allowlist for both pickers. Never descend into other
+  // branches of the book such as staff records or archived courses.
+  function permitted(parts){
+    let i=0;
+    if(parts[i]===artRoot)i++;
+    if(i===parts.length)return true;
+    if(parts[i]==='00 Shared')return parts.length===i+1||oldRoot(parts[i+1]);
+    if(oldRoot(parts[i]))return true;
+    if(courseDir(parts[i]))i++;
+    if(i===parts.length)return true;
+    const num=unitNumber(parts[i++]);
+    if(!num||!index.has('u'+Number(num)))return false;
+    return i===parts.length||unitTabs.includes(parts[i])||/^\d\d - /.test(parts[i]);
+  }
+  // Reuse existing project and packet matching while displaying the real path.
+  function lookupPath(path){
+    const parts=path.split('/'),name=parts.pop();
+    if(!parts.length||!permitted(parts))return null;
+    if(parts[0]===artRoot)parts.shift();
+    if(parts[0]==='00 Shared'||courseDir(parts[0]))parts.shift();
+    if(!parts.length)return null;
+    if(unitNumber(parts[0])){
+      const tab=parts[1];
+      if(tab==='Projects')parts.splice(1,1);
+      if(tab==='Sub binder & print'){
+        parts.splice(1,1);
+        parts.unshift('Spring 2027');
+      }
+    }
+    return [...parts,name].join('/');
+  }
   function scanResult(entries){
     const files=new Map(),units=new Set();
     let count=0,unmatched=0;
     for(const {path,source} of entries){
-      const parts=path.split('/'),name=parts.pop();
+      const lookup=lookupPath(path);
+      if(!lookup)continue;
+      const parts=lookup.split('/'),name=parts.pop();
       if(!supported.test(name)||/^[.~]/.test(name))continue;
       const spring=parts[0]==='Spring 2027';
       const top=parts[0];
@@ -5593,18 +5636,17 @@ const unitResources=(()=>{
         keys=/^January /.test(name)?['u4','u14']:/^Teacher Book - Units/.test(name)?[1,2,3,10,11,12,13].map(n=>'u'+n):['review'];
       }else if(top==='Unit resources'&&!parts.length)keys=['review'];
       if(!keys.length){unmatched++;continue}
-      const entry={name,path,source};
+      const entry={name,path,lookup,source};
       for(const key of keys){
         if(!files.has(key))files.set(key,[]);
         files.get(key).push(entry);
       }
       count++;
     }
-    if(!count)throw Error('Choose the Teacher Book folder, Unit resources, or a numbered unit folder containing files.');
+    if(!count)throw Error('Choose 02 Art Curriculum - Ramhaus, a course or a numbered unit with files. Older Unit resources folders still work.');
     for(const list of files.values())list.sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}));
     return {files,count,unmatched,units};
   }
-  const recognized=name=>name==='Unit resources'||name==='Spring 2027'||/^Project review - /.test(name)||unitNumber(name);
   async function readFolder(handle){
     const entries=[];
     // If the wrong parent was selected, do not traverse unrelated folders.
@@ -5612,7 +5654,9 @@ const unitResources=(()=>{
       for await(const child of dir.values()){
         if(child.name.startsWith('.')||(!parts.length&&!recognized(child.name)))continue;
         const path=parts.concat(child.name);
-        if(child.kind==='directory')await walk(child,path);
+        if(child.kind==='directory'){
+          if(permitted(path))await walk(child,path);
+        }
         else entries.push({path:path.join('/'),source:child});
       }
     }
@@ -5645,15 +5689,16 @@ const unitResources=(()=>{
     folderControls(panel,bar);
     add(panel,'p','resource-help','Read-only for this tab. No uploads or automatic checkmarks. Refresh after adding files. Reconnect after reloading the app.');
     if(watercolor(u))audit(panel,u,checkRows(u,'all'),true);
-    add(panel,'div','resource-path','Teacher Book / Unit resources / '+unitDir(base));
-    add(panel,'p','resource-help','Drop shared materials in this unit folder. Use the project folders below for individual lessons. Keep the numbered prefixes when renaming.');
+    const course=CURRICULUM.find(c=>c.units.includes(base));
+    add(panel,'div','resource-path',['Teacher Book',artRoot,course.label,unitDir(base)].join(' / '));
+    add(panel,'p','resource-help','Use Projects for numbered lessons and Resources for shared unit files. Keep the original numbers. Google Classroom holds post drafts, Project checklist holds review copies, and Sub binder & print holds unit packets.');
     renderGroups(panel,u);
   }
   function folderControls(panel,bar,feedback){
     const button=(name,fn)=>{const b=add(bar,'button','',name);b.type='button';b.onclick=fn;return b};
     const picker=add(panel,'input','','');picker.type='file';picker.multiple=true;picker.setAttribute('webkitdirectory','');picker.hidden=true;
     const msg=feedback||add(panel,'p','resource-status','');msg.setAttribute('role','status');
-    const choose=button(library?'Change folder':'Choose Teacher Book folder',()=>connect(false));
+    const choose=button(library?'Change folder':'Choose Ramhaus folder',()=>connect(false));
     if(library&&!feedback){
       button(root?'Refresh files':'Reselect to refresh',()=>connect(true));
       button('Disconnect',()=>{pending++;root=library=null;clearPreviews();renderCanvas()});
@@ -5676,7 +5721,7 @@ const unitResources=(()=>{
     }
     picker.onchange=()=>{if(picker.files.length)connect(false,picker.files)};
     if(feedback)return;
-    msg.textContent=library?library.count+' local files matched across the selected library.'+(library.unmatched?' '+library.unmatched+' unmatched.':''):'Choose Teacher Book in your synced OneDrive to include the spring packets and review files.';
+    msg.textContent=library?library.count+' local files matched across the selected library.'+(library.unmatched?' '+library.unmatched+' unmatched.':''):'Select only 02 Art Curriculum - Ramhaus in OneDrive. Include 00 Shared for the January binder and reviews. The original Teacher Book layout also works.';
   }
   // Match the combined edition only. The earlier binder and example supplement
   // share this folder. Never fall back to the first PDF in the results.
@@ -5693,7 +5738,7 @@ const unitResources=(()=>{
     function action(label,fn,cls=''){
       const b=add(bar,'button',cls,label);b.type='button';b.onclick=fn;return b;
     }
-    const candidates=found(u.id).filter(f=>/^Spring 2027\/January 4-15[^/]*\/[^/]+$/i.test(f.path)&&completeName(f.name));
+    const candidates=found(u.id).filter(f=>/^Spring 2027\/January 4-15[^/]*\/[^/]+$/i.test(f.lookup)&&completeName(f.name));
     const source=candidates.length===1?candidates[0].source:null;
     const current=library;
     function ready(){
@@ -5749,7 +5794,7 @@ const unitResources=(()=>{
     }else{
       folderControls(card,bar,msg);
       const reason=!library?'':candidates.length?'Multiple editions found. ':'Binder missing from this selection. ';
-      msg.textContent=reason+'Open & print lets you pick the 00 COMPLETE PDF from the January sub kit. Or select the synced Teacher Book folder to find it automatically. Read-only for this tab.';
+      msg.textContent=reason+'Open & print lets you pick the 00 COMPLETE PDF from the January sub kit. Or select 02 Art Curriculum - Ramhaus to find it under 00 Shared. Read-only for this tab.';
     }
   }
     // The dated OneDrive packets retain their original order regardless of UI sorting.
@@ -5765,7 +5810,7 @@ const unitResources=(()=>{
       ];
       if(includeGuide)pages.push(['02 Student masters.pdf',1,'Unit guide','guide']);
       return pages.flatMap(([name,page,title,key])=>{
-        const item=found(u.id).find(f=>f.path.startsWith('Spring 2027/Unit ')&&f.name===name);
+        const item=found(u.id).find(f=>f.lookup.startsWith('Spring 2027/Unit ')&&f.name===name);
         return item?[{...item,page,title,key}]:[];
       });
     }
@@ -5810,7 +5855,7 @@ const unitResources=(()=>{
     for(const row of index.get(u.id)){
       if(current!==row.group){current=row.group;add(panel,'h3','',current)}
       const others=(shared[row.id]||[]).flatMap(found);
-      const block=group(row.path.split('/').pop(),found(row.id),row.path,others,focusId===row.id);
+      const block=group(row.path.split('/').pop(),found(row.id),row.group?row.path:'Projects/'+row.path,others,focusId===row.id);
       const pages=packetPages(u,row);
       if(pages.length){
         const links=add(block,'div','resource-links','');
@@ -5844,7 +5889,7 @@ const unitResources=(()=>{
     const attachment=januaryFile(p)?.[0];
     const projectFiles=found(p.id);
     for(const f of projectFiles){
-      if(f.path.startsWith('Spring 2027/')){
+      if(f.lookup.startsWith('Spring 2027/')){
         if(f.path.includes('/Cover PNGs/')&&/\.png$/i.test(f.name))record('cover',f);
         if(attachment&&f.name===attachment+'.pdf'){
           record('color',f);
@@ -5880,7 +5925,7 @@ const unitResources=(()=>{
       }
     }
     for(const f of found(u.id)){
-      if(f.path.startsWith('Spring 2027/'))continue;
+      if(f.lookup.startsWith('Spring 2027/'))continue;
       if(/^unit[ _-]+guide\b.*\.(pdf|docx?)$/i.test(f.name))record('guide',f);
       if(/^(rammy|raminations?)\b.*\.(mov|mp4|m4v)$/i.test(f.name))record('video',f);
     }
@@ -5895,10 +5940,10 @@ const unitResources=(()=>{
     headline.setAttribute('role','status');
     const report=new Map();
     if(!library){
-      add(card,'p','','Choose your synced Teacher Book folder to compare files with this checklist.');
+      add(card,'p','','Choose 02 Art Curriculum - Ramhaus to compare OneDrive files with this checklist.');
     }else if(!library.units.has(u.id)&&!rows.some(({p})=>found(p.id).length)){
       headline.textContent='OneDrive · No Unit '+u.num+' files identified';
-      add(card,'p','','Select the full Teacher Book folder in Resources to include this unit and the January kit.');
+      add(card,'p','','Select 02 Art Curriculum - Ramhaus in Resources to include this unit and the January kit.');
     }else{
       let matched=0,missing=0,manual=0;
       const gaps=[];
@@ -7700,7 +7745,7 @@ openCheckLink();
       // A stock Admin refresh is not a new local edit. Preserve the old time
       // so a more recent teacher edit from another device still wins.
       const id=k.endsWith(',"content"]') ? JSON.parse(k).at(-2)?.[1] : null;
-      const refresh=ADMIN_V6[id] && ADMIN_V6[id]===s.h[k] && s.t[k]!=null && f[k]===adminDefault(id).content;
+      const refresh=oldAdminDefault(id,s.h[k]) && s.t[k]!=null && f[k]===adminDefault(id).content;
       if(!refresh)s.t[k]=now;
       s.h[k]=h;changed=true;
     });
