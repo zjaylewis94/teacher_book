@@ -43,11 +43,14 @@ Most Semester 2 units list only a T1 intro worksheet so far.
   courses from `S.curriculum`. Every unit is its own row, shown by default (tap a course header to fold it;
   `+ Add unit` shows in Edit mode). There's no Curriculum tab.
   On phones a project opens as a full-screen sheet with a Back button.
-- **Ramhaus = the wheel**, the overview of what the curriculum offers. Clicking a segment opens its page: an
-  "In the Curriculum" list, then its goals/lessons/notes. Mediums link to their units (`RAMHAUS_UNIT_LINKS`: intro unit +
-  advanced partner; the core links to the Masterpiece units). The other rings list projects matched by keyword
-  (`RAMHAUS_KEYWORDS`), so they update as projects change; tune the keywords there. The Mediums ring doesn't match the
-  units yet: it has Markers (no unit) and no Animation, Acrylic or Lino (13 and 18 only appear as advanced partners).
+- **Ramhaus** maps 11 medium segments and the Free Expression studio (Masterpiece units 10 and 20) to the 20 unit IDs in `RAMHAUS_MEDIA`.
+  The outer ring introduces foundations and the inner ring develops advanced concepts. `RAMHAUS_STUDIES` holds topic
+  introductions. `RAMHAUS_LIBRARY` holds reusable mini lessons, artwork links and resources independently of the yearly plan.
+  Each resource can have several topics. Combining topics narrows results to items matching all selected topics.
+  `RAMHAUS_PROJECT_TOPICS` supplements keyword matches by stable project ID. A match does not establish teaching history.
+  Keep each original `label` as the saved notes key when changing `display`. The wheel and index read projects
+  from active courses. Fall versions and checklist extras have separate links outside the project totals.
+  `RAMHAUS_KEYWORDS` matches skills to project names and descriptions. The Markers tool also checks materials.
   Page tools (rename, move, delete) are the ⋮ after the page tabs; chapter tools are the ⋮ on each sidebar row.
 - GitHub Sync saves `teacher_book_data.json` to the **private `subroutine-data` repo**, which is the default. Any device still set to the
   public `SUBROUTINE` repo gets switched automatically. Its settings slot is `teacher_book_gh_cfg`.
