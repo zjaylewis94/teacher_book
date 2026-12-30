@@ -971,6 +971,22 @@ li::marker{font-weight:bold;color:#15425a}
 .resource-page button,.resource-page a,.resource-file button,.resource-file a{color:var(--gold);text-decoration:underline;text-underline-offset:2px;text-align:left;font:inherit;cursor:pointer;background:none;border:none;padding:0;overflow-wrap:anywhere}
 .resource-file small{margin:0}
 .resource-view h3{margin:18px 0 2px;font-size:.9rem}
+.drive-audit{margin:14px 0;padding:12px;background:var(--s1);border:1px solid var(--br);border-radius:8px;overflow-wrap:anywhere}
+.drive-audit strong{display:block;font-size:.91rem}
+.drive-audit p{font-size:.78rem;margin:5px 0;color:var(--mid)}
+.drive-audit .drive-missing{color:var(--text);font-size:.81rem}
+.drive-audit .drive-missing b{margin-right:7px}
+.drive-audit .drive-breakdown summary{font-size:.82rem;font-weight:600;cursor:pointer;margin:7px 0}
+.drive-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.drive-actions button{font:inherit;font-weight:600;background:var(--s2);color:var(--text);border:1px solid var(--br);border-radius:6px;padding:7px 10px;cursor:pointer}
+.pc .drive-result{font-size:.77rem;line-height:1.45;margin:5px 0 2px 25px;overflow-wrap:anywhere}
+.pc .drive-result strong,.pc .drive-summary{font-size:.76rem;text-transform:none;letter-spacing:0;color:var(--text)}
+.pc .drive-summary{margin-top:4px}
+.pc .drive-gap{color:var(--gold)}
+.pc .drive-result .resource-page{margin:3px 0}
+.pc .drive-result .resource-page button,.pc .drive-result .resource-page a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.pc .drive-extra{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 15px}
+.pc .drive-extra .drive-result{margin:0 0 10px}
 @media(max-width:520px){.resource-bar select,.resource-bar button:first-of-type{flex-basis:100%}}
 .pc{font-size:.84rem;line-height:1.5;color:var(--text);overflow-wrap:anywhere}
 .pc-tools{display:flex;gap:8px;flex-wrap:wrap}
@@ -4958,7 +4974,7 @@ function renderProjectChecks(main,course,u){
   main.appendChild(panel);
   panel.innerHTML='<div class="pc-tools"><select aria-label="Jump to unit checklist"></select><select aria-label="Checklist scope"></select><button type="button">Print / Save PDF</button></div>'+
     '<div class="pc-score" aria-live="polite"></div><progress aria-label="Checklist progress"></progress>'+
-    '<p class="pc-info"></p><div class="pc-list"></div>';
+    '<div class="pc-drive"></div><p class="pc-info"></p><div class="pc-list"></div>';
   const [jump,scope]=panel.querySelectorAll('select'),list=panel.querySelector('.pc-list');
   const info=panel.querySelector('.pc-info'),bar=panel.querySelector('progress'),score=panel.querySelector('.pc-score');
   const units=(S.curriculum||CURRICULUM).flatMap(c=>c.units.map(v=>[c,v]));
@@ -4990,8 +5006,12 @@ function renderProjectChecks(main,course,u){
     if(u.id==='u13')info.textContent+=' Original plan shown. Fall 2026 skipped Tier 2 and used That’s a Wrap! for Tier 3 (8 points).';
     if(scope.value==='extra')info.textContent+=' These older checklist entries are excluded from the unit total.';
     if(u.projects.some(p=>!CHECK_TIERS[p.tier]))info.textContent+=' Quizzes and unassigned tiers are outside the checklist.';
-    current().forEach((row,index)=>{
+    const rows=current();
+    const drive=unitResources.audit(panel.querySelector('.pc-drive'),u,rows);
+    if(drive)info.textContent='Printed checklists use the December review and your checkmarks. File matches never change them or confirm posting.';
+    rows.forEach((row,index)=>{
       const {p,files,items}=row;
+      const evidence=drive?.get(p.id);
       const box=el('details','pc-project'),head=el('summary'),title=el('span'),count=el('b'),tag=el('small');
       box.open=index===0||scope.value==='january';
       const day=SPRING_UNITS[u.id]?.route.find(r=>r[0]===p.id);
@@ -5001,6 +5021,7 @@ function renderProjectChecks(main,course,u){
       const grid=el('div','pc-grid');box.appendChild(grid);
       const pending=el('small','pc-pending');
       title.appendChild(pending);
+      if(drive)unitResources.describeGaps(title,evidence,items);
       function recount(){
         const r=projectCheck(u,p);
         count.textContent=r.have+'/'+r.need;
@@ -5021,7 +5042,12 @@ function renderProjectChecks(main,course,u){
         function describe(){
           sub.replaceChildren();
           const manual=tick.checked!==!!a.source;
+          if(evidence?.has(a.key)){
+            if(manual)sub.append(tick.checked?'Confirmed by you':'Recheck');
+            return;
+          }
           if(manual)sub.append(tick.checked?'Confirmed by you':'Recheck · ');
+          if(evidence&&a.source)sub.append('Book reference · ');
           if(a.link){
             const link=el('a');link.href='worksheets/pdf/'+a.link+'.pdf';link.target='_blank';link.rel='noopener';link.textContent=a.source;
             sub.append(link);
@@ -5029,12 +5055,19 @@ function renderProjectChecks(main,course,u){
         }
         describe();
         tick.onchange=()=>{change(a.key,tick.checked);describe();recount();refresh();};
-        cell.append(line,sub);grid.appendChild(cell);
+        cell.append(line,sub);
+        if(evidence&&a.key!=='printed')unitResources.itemLinks(cell,evidence,a.key);
+        grid.appendChild(cell);
+      }
+      if(drive){
+        const extra=el('div','drive-extra');box.appendChild(extra);
+        unitResources.projectButton(extra,p);
+        if(evidence)unitResources.itemLinks(extra,evidence,'rubric');
       }
       if(files.rubric||files.hint){
         const note=el('p','pc-helper');
-        note.textContent=[files.rubric,files.hint].filter(Boolean).join('   •   ');
-        box.appendChild(note);
+        note.textContent=[!evidence?.has('rubric')&&files.rubric,files.hint].filter(Boolean).join('   •   ');
+        if(note.textContent)box.appendChild(note);
       }
       const memo=el('input','pc-note');memo.type='text';memo.placeholder='Add a file location or prep note';
       memo.setAttribute('aria-label','Prep note for '+p.name);
@@ -5188,12 +5221,13 @@ const unitResources=(()=>{
       return {path:parts.join('/'),source:f};
     }));
   }
+  function add(parent,tag,cls,text){
+    const node=el(tag,cls);node.textContent=text;parent.appendChild(node);return node;
+  }
+  const found=k=>library?.files.get(k)||[];
   function render(main,u){
     const base=catalog.find(v=>v.id===u.id);
     const panel=el('section','resource-view');main.appendChild(panel);
-    function add(parent,tag,cls,text){
-      const node=el(tag,cls);node.textContent=text;parent.appendChild(node);return node;
-    }
     if(!base){add(panel,'p','','This unit has no numbered library folder yet.');return}
     const bar=add(panel,'div','resource-bar','');
     const select=add(bar,'select','','');select.setAttribute('aria-label','Resource unit');
@@ -5220,7 +5254,7 @@ const unitResources=(()=>{
         const result=files?fromFiles(files):await readFolder(handle);
         if(version!==pending)return;
         clearPreviews();root=handle;library=result;
-        if(curSec==='curriculum'&&currUnitView==='resources')renderCanvas();
+        if(curSec==='curriculum'&&['resources','checklist'].includes(currUnitView))currKeepScroll(renderCanvas);
       }catch(e){
         if(version!==pending)return;
         msg.textContent=e.name==='AbortError'?'Selection canceled.':e.name==='Error'?e.message:'Folder unavailable. Check OneDrive access and reselect the folder.';
@@ -5229,33 +5263,37 @@ const unitResources=(()=>{
     }
     picker.onchange=()=>{if(picker.files.length)connect(false,picker.files)};
     msg.textContent=library?library.count+' local files matched across the selected library.'+(library.unmatched?' '+library.unmatched+' unmatched.':''):'Choose Teacher Book in your synced OneDrive to include the spring packets and review files.';
-    add(panel,'p','resource-help','Read-only for this tab. No upload or checklist changes. After adding files, refresh here. Reconnect after reloading the app.');
+    add(panel,'p','resource-help','Read-only for this tab. No uploads or automatic checkmarks. Refresh after adding files. Reconnect after reloading the app.');
+    if(watercolor(u))audit(panel,u,checkRows(u,'all'),true);
     add(panel,'div','resource-path','Teacher Book / Unit resources / '+unitDir(base));
     add(panel,'p','resource-help','Drop shared materials in this unit folder. Use the project folders below for individual lessons. Keep the numbered prefixes when renaming.');
-    const found=k=>library?.files.get(k)||[];
+    renderGroups(panel,u);
+  }
     // The dated OneDrive packets retain their original order regardless of UI sorting.
-    function packetPages(row){
+    function packetPages(u,row,includeGuide=false){
       if(!SPRING_UNITS[u.id]||row.group)return [];
       const n=Number(row.id.split('p')[1]);
       const posts=['u4','u14'].includes(u.id)?6:4;
       const pages=[
-        ['01 Teacher binder - all options.pdf',posts+2*(n-1),'Classroom draft'],
-        ['02 Student masters.pdf',n+1,'Worksheet'],
-        ['03 Scoring sheets.pdf',n,'Rubric'],
-        ['04 Cover sheets.pdf',n+1,'Cover']
+        ['01 Teacher binder - all options.pdf',posts+2*(n-1),'Classroom draft','post'],
+        ['02 Student masters.pdf',n+1,'Worksheet','sheet'],
+        ['03 Scoring sheets.pdf',n,'Rubric','rubric'],
+        ['04 Cover sheets.pdf',n+1,'Cover','cover']
       ];
-      return pages.flatMap(([name,page,title])=>{
+      if(includeGuide)pages.push(['02 Student masters.pdf',1,'Unit guide','guide']);
+      return pages.flatMap(([name,page,title,key])=>{
         const item=found(u.id).find(f=>f.path.startsWith('Spring 2027/Unit ')&&f.name===name);
-        return item?[{...item,page,title}]:[];
+        return item?[{...item,page,title,key}]:[];
       });
     }
-    function showFiles(parent,list,origin=''){
+    function showFiles(parent,list,origin='',compact=false){
       for(const item of list){
-        const row=add(parent,'div',item.page?'resource-page':'resource-file','');
+        const row=add(parent,'div',item.page||compact?'resource-page':'resource-file','');
         const mime=types[item.name.split('.').pop().toLowerCase()];
-        const name=item.page?item.title+' · p. '+item.page:item.name;
+        const name=item.page?item.title+' · p. '+item.page:item.name+(compact&&!mime?' · Open in OneDrive':'');
         const label=add(row,mime?'button':'strong','',name);
-        if(item.page)label.title=item.name;
+        if(compact)label.title=origin+item.path;
+        else if(item.page)label.title=item.name;
         else
         add(row,'small','',origin+item.path.slice(0,item.path.lastIndexOf('/'))+(mime?'':' · Open in OneDrive'));
         if(!mime)continue;
@@ -5273,6 +5311,7 @@ const unitResources=(()=>{
         };
       }
     }
+  function renderGroups(panel,u){
     function group(title,list,folder='',other=[],open=false){
       const block=add(panel,'details','resource-group','');
       const summary=add(block,'summary','',title);
@@ -5289,7 +5328,7 @@ const unitResources=(()=>{
       if(current!==row.group){current=row.group;add(panel,'h3','',current)}
       const others=(shared[row.id]||[]).flatMap(found);
       const block=group(row.path.split('/').pop(),found(row.id),row.path,others,focusId===row.id);
-      const pages=packetPages(row);
+      const pages=packetPages(u,row);
       if(pages.length){
         const links=add(block,'div','resource-links','');
         add(links,'strong','','Spring packet pages');
@@ -5300,13 +5339,147 @@ const unitResources=(()=>{
     if(found('review').length)group('All-unit resources',found('review'));
     if(library)add(panel,'p','resource-help','Counts include shared files. Packet page links reuse the unit PDFs. Check the grade level and version before assigning. Open PDFs and images here. Other file types are listed for use in OneDrive.');
   }
+  // Evidence stays in the active folder session. Never change projectChecks or
+  // infer a printed class set, publication or approval from a file's presence.
+  const watercolor=u=>u.id==='u4'||u.id==='u14';
+  function projectEvidence(u,p){
+    const original=byId.get(p.id);
+    if(!original||original.name!==p.name||!index.get(u.id).includes(original))return null;
+    const matches=new Map();
+    function record(key,file){
+      if(!matches.has(key))matches.set(key,[]);
+      matches.get(key).push(file);
+    }
+    for(const file of packetPages(u,original,true))record(file.key,file);
+    const binder=matches.get('post')?.[0];
+    if(binder){
+      const n=Number(p.id.split('p')[1]);
+      if(!matches.has('guide'))record('guide',{...binder,title:'Unit guide',page:2});
+      if(!matches.has('sheet'))record('sheet',{...binder,title:'Worksheet',page:17+n});
+      if(!matches.has('rubric'))record('rubric',{...binder,title:'Rubric',page:binder.page+1});
+    }
+    const attachment=januaryFile(p)?.[0];
+    const projectFiles=found(p.id);
+    for(const f of projectFiles){
+      if(f.path.startsWith('Spring 2027/')){
+        if(f.path.includes('/Cover PNGs/')&&/\.png$/i.test(f.name))record('cover',f);
+        if(attachment&&f.name===attachment+'.pdf'){
+          record('color',f);
+          if(p.tier==='TIER 2')record('demo',{...f,page:1,title:'Illustrated steps'});
+        }
+        if(attachment&&f.name===attachment+'.png')record('demo',f);
+        if(/^05 Urban sketching reference.*\.pdf$/i.test(f.name))record('color',f);
+        continue;
+      }
+      const stem=f.name.replace(/\.[^.]+$/,'').toLowerCase().replace(/[_-]+/g,' ').replace(/\bwater colou?r\b/g,'watercolor');
+      if(/\b(reference|inspiration|student example)\b/.test(stem))continue;
+      if(/\.(pptx?|odp)$/i.test(f.name)){record('slides',f);continue}
+      if(/\.(mov|mp4|m4v)$/i.test(f.name)){
+        if(/\b(rammy|raminations?)\b/.test(stem))record('video',f);
+        continue;
+      }
+      if(!/\.(pdf|png|jpe?g|gif|webp|docx?|odt|txt|tiff?|heic)$/i.test(f.name))continue;
+      const labels=[
+        ['example',/\b(teacher|my|finished) (example|sample|exemplar)\b/],
+        ['guide',/\bunit guide\b/],['post',/\b(classroom (post|draft|text)|assignment text)\b/],
+        ['rubric',/\b(rubric|scoring (sheet|guide))\b/],['cover',/\bcover\b/],
+        ['slides',/\b(slides|slide deck)\b/],['demo',/\b(demo|demonstration|instructions?|step by step)\b/],
+        ['color',/\b(colou?r (version|copy|handout|worksheet)|full colou?r)\b/],
+        ['sheet',/\b(worksheet|handout|student (page|copy|master))\b/]
+      ];
+      const key=labels.find(([,pattern])=>pattern.test(stem))?.[0];
+      if(key)record(key,f);
+    }
+    // The two levels share the same audited print demonstration.
+    if(p.id==='u4p5'||p.id==='u14p5'){
+      for(const f of [...projectFiles,...(shared[p.id]||[]).flatMap(found)]){
+        if(/\burban[ _-]+sketching\b.*\bprint\.pdf$/i.test(f.name))record('demo',f);
+      }
+    }
+    for(const f of found(u.id)){
+      if(f.path.startsWith('Spring 2027/'))continue;
+      if(/^unit[ _-]+guide\b.*\.(pdf|docx?)$/i.test(f.name))record('guide',f);
+      if(/^(rammy|raminations?)\b.*\.(mov|mp4|m4v)$/i.test(f.name))record('video',f);
+    }
+    return matches;
+  }
+  function audit(parent,u,rows,inResources=false){
+    if(!watercolor(u))return null;
+    if(!inResources)parent.replaceChildren();
+    const card=add(parent,'div','drive-audit','');
+    const headline=add(card,'strong','','OneDrive · No folder connected');
+    headline.setAttribute('role','status');
+    const report=new Map();
+    if(!library){
+      add(card,'p','','Choose the synced Teacher Book folder in Resources to compare files with the checklist.');
+    }else if(!library.units.has(u.id)&&!rows.some(({p})=>found(p.id).length)){
+      headline.textContent='OneDrive · No Unit '+u.num+' files identified';
+      add(card,'p','','Select the full Teacher Book folder in Resources to include this unit and the January kit.');
+    }else{
+      let matched=0,missing=0,manual=0;
+      const gaps=[];
+      for(const {p,items} of rows){
+        const evidence=projectEvidence(u,p);
+        report.set(p.id,evidence);
+        const labels=[];
+        for(const {key,label} of items){
+          if(!evidence||key==='printed')manual++;
+          else if(evidence.has(key))matched++;
+          else {missing++;labels.push(label)}
+        }
+        if(labels.length)gaps.push([p.name,labels.join(' · ')]);
+      }
+      headline.textContent='OneDrive · '+matched+' matched · '+missing+' without a match · '+manual+' manual';
+      if(gaps.length){
+        const group=gaps.length>1?add(card,'details','drive-breakdown',''):card;
+        if(group!==card)add(group,'summary','','View gaps by project');
+        for(const [name,labels] of gaps){
+          const line=add(group,'p','drive-missing','');
+          add(line,'b','',name);
+          line.append('No match · '+labels);
+        }
+      }
+      add(card,'p','',(inResources?'All planned projects. ':'')+'Checklist items matched by folder and file name. Confirm printed copies by hand.');
+      if(!inResources)add(card,'p','','Check Project resources for other files. Use “Teacher example” in a finished sample’s file name.');
+    }
+    const actions=add(card,'div','drive-actions','');
+    function jump(label,scope){
+      const button=add(actions,'button','',label);button.type='button';
+      button.onclick=()=>{
+        focusId=null;
+        if(scope)checkScope[u.id]=scope;
+        currUnitView=scope?'checklist':'resources';
+        renderCanvas();
+        document.querySelector(scope?'.pc-tools':'.resource-bar')?.scrollIntoView({block:'start'});
+      };
+    }
+    if(inResources){
+      jump('All projects checklist','all');
+      jump('Jan 4–15 checklist','january');
+    }else jump(library?'Refresh or change folder in Resources':'Open Resources');
+    return report.size?report:null;
+  }
+  function describeGaps(title,evidence,items){
+    if(!evidence){add(title,'small','drive-summary','Check files manually for this new or renamed project.');return}
+    const gaps=items.filter(a=>a.key!=='printed'&&!evidence.has(a.key)).map(a=>a.label);
+    add(title,'small','drive-summary'+(gaps.length?' drive-gap':''),
+      gaps.length?'No file match · '+gaps.join(' · '):'OneDrive · All file items matched');
+  }
+  function itemLinks(cell,evidence,key){
+    const line=add(cell,'div','drive-result','');
+    const files=evidence.get(key);
+    const title=key==='rubric'?'Rubric':'OneDrive';
+    if(!files){add(line,'span','drive-gap',title+' · No match');return}
+    add(line,'strong','',title+' · Matched');
+    showFiles(line,files,'',true);
+  }
   function projectButton(body,p){
     if(!byId.has(p.id))return;
     const b=el('button','curr-cr-copy');b.type='button';b.textContent='Project resources';b.style.marginBottom='10px';
     b.onclick=()=>{focusId=p.id;currUnitView='resources';renderCanvas()};
     body.appendChild(b);
   }
-  return {render,projectButton};
+  return {render,projectButton,audit,describeGaps,itemLinks};
 })();
 
 function renderCurriculum(cv) {
