@@ -978,6 +978,18 @@ li::marker{font-weight:bold;color:#15425a}
 .drive-audit .drive-missing b{margin-right:7px}
 .drive-audit .drive-breakdown summary{font-size:.82rem;font-weight:600;cursor:pointer;margin:7px 0}
 .drive-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.complete-binder{padding:16px 19px;background:#eaf5f3;border:1px solid #cee6e2;border-radius:13px;color:#164f4f;margin-bottom:16px;overflow-wrap:anywhere}
+.complete-binder h2{font:700 1.22rem/1.35 var(--title)}
+.complete-binder h2 .book-icon{margin:0 8px 3px 0;width:21px;height:21px}
+.complete-binder p{font:500 .85rem/1.5 var(--ui);margin-top:5px}
+.complete-binder .binder-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.complete-binder :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;font:600 .86rem/1.4 var(--ui);border-radius:8px;background:#fff;border:1px solid #bbd7d2;cursor:pointer;color:var(--gd);text-decoration:none}
+.complete-binder .binder-open{background:var(--gold);border-color:var(--gold);color:white}
+.complete-binder :is(button,a):hover{background:var(--gd);color:white}
+.complete-binder button:disabled{opacity:.65;cursor:wait}
+.complete-binder .binder-feedback{font-size:.8rem;color:var(--mid);margin-top:10px}
+.single-binder-title{font:600 1rem var(--ui);margin:20px 0 10px}
+@container (max-width:480px){.complete-binder .binder-actions>*{flex:1 1 100%;min-height:44px}}
 .drive-actions button{font:inherit;font-weight:600;background:var(--s2);color:var(--text);border:1px solid var(--br);border-radius:6px;padding:7px 10px;cursor:pointer}
 .pc .drive-result{font-size:.77rem;line-height:1.45;margin:5px 0 2px 25px;overflow-wrap:anywhere}
 .pc .drive-result strong,.pc .drive-summary{font-size:.76rem;text-transform:none;letter-spacing:0;color:var(--text)}
@@ -5249,11 +5261,11 @@ function checkRows(u,mode){
 // Optional direct links from a prep list, e.g. #checklist/4/january.
 let checkScope={};
 function openCheckLink(){
-  const resource=location.hash.match(/^#resources\/(\d+)$/);
+  const resource=location.hash.match(/^#(resources|binder)\/(\d+)$/);
   if(resource){
-    const id='u'+resource[1],c=(S.curriculum||CURRICULUM).find(c=>c.units.some(u=>u.id===id));
+    const id='u'+resource[2],c=(S.curriculum||CURRICULUM).find(c=>c.units.some(u=>u.id===id));
     if(c){
-      currUnitView='resources';openUnit(c.id,id);
+      currUnitView=resource[1];openUnit(c.id,id);
       document.querySelector('.unit-header')?.scrollIntoView({block:'start'});
     }
     return;
@@ -5457,7 +5469,16 @@ const unitResources=(()=>{
   const unitNumber=s=>/^Unit (\d{2})(?: - |$)/i.exec(s)?.[1];
   let library=null,root=null,pending=0,focusId=null;
   const previews=new Set();
-  function clearPreviews(){for(const url of previews)URL.revokeObjectURL(url);previews.clear()}
+  let pickedPDF=false,binderURL=null;
+  function releaseBinder(){
+    if(binderURL)URL.revokeObjectURL(binderURL);
+    binderURL=null;pickedPDF=false;
+  }
+  function clearPreviews(){
+    releaseBinder();
+    for(const url of previews)URL.revokeObjectURL(url);
+    previews.clear();
+  }
   function scanResult(entries){
     const files=new Map(),units=new Set();
     let count=0,unmatched=0;
@@ -5539,11 +5560,19 @@ const unitResources=(()=>{
       const c=(S.curriculum||CURRICULUM).find(c=>c.units.some(v=>v.id===select.value));
       if(c){focusId=null;openUnit(c.id,select.value)}
     };
+    folderControls(panel,bar);
+    add(panel,'p','resource-help','Read-only for this tab. No uploads or automatic checkmarks. Refresh after adding files. Reconnect after reloading the app.');
+    if(watercolor(u))audit(panel,u,checkRows(u,'all'),true);
+    add(panel,'div','resource-path','Teacher Book / Unit resources / '+unitDir(base));
+    add(panel,'p','resource-help','Drop shared materials in this unit folder. Use the project folders below for individual lessons. Keep the numbered prefixes when renaming.');
+    renderGroups(panel,u);
+  }
+  function folderControls(panel,bar,feedback){
     const button=(name,fn)=>{const b=add(bar,'button','',name);b.type='button';b.onclick=fn;return b};
     const picker=add(panel,'input','','');picker.type='file';picker.multiple=true;picker.setAttribute('webkitdirectory','');picker.hidden=true;
-    const msg=add(panel,'p','resource-status','');msg.setAttribute('role','status');
+    const msg=feedback||add(panel,'p','resource-status','');msg.setAttribute('role','status');
     const choose=button(library?'Change folder':'Choose Teacher Book folder',()=>connect(false));
-    if(library){
+    if(library&&!feedback){
       button(root?'Refresh files':'Reselect to refresh',()=>connect(true));
       button('Disconnect',()=>{pending++;root=library=null;clearPreviews();renderCanvas()});
     }
@@ -5556,7 +5585,7 @@ const unitResources=(()=>{
         const result=files?fromFiles(files):await readFolder(handle);
         if(version!==pending)return;
         clearPreviews();root=handle;library=result;
-        if(curSec==='curriculum'&&['resources','checklist'].includes(currUnitView))currKeepScroll(renderCanvas);
+        if(curSec==='curriculum'&&['resources','checklist','binder'].includes(currUnitView))currKeepScroll(renderCanvas);
       }catch(e){
         if(version!==pending)return;
         msg.textContent=e.name==='AbortError'?'Selection canceled.':e.name==='Error'?e.message:'Folder unavailable. Check OneDrive access and reselect the folder.';
@@ -5564,12 +5593,82 @@ const unitResources=(()=>{
       }finally{choose.disabled=false;picker.value=''}
     }
     picker.onchange=()=>{if(picker.files.length)connect(false,picker.files)};
+    if(feedback)return;
     msg.textContent=library?library.count+' local files matched across the selected library.'+(library.unmatched?' '+library.unmatched+' unmatched.':''):'Choose Teacher Book in your synced OneDrive to include the spring packets and review files.';
-    add(panel,'p','resource-help','Read-only for this tab. No uploads or automatic checkmarks. Refresh after adding files. Reconnect after reloading the app.');
-    if(watercolor(u))audit(panel,u,checkRows(u,'all'),true);
-    add(panel,'div','resource-path','Teacher Book / Unit resources / '+unitDir(base));
-    add(panel,'p','resource-help','Drop shared materials in this unit folder. Use the project folders below for individual lessons. Keep the numbered prefixes when renaming.');
-    renderGroups(panel,u);
+  }
+  // Match the combined edition only. The earlier binder and example supplement
+  // share this folder. Never fall back to the first PDF in the results.
+  const completeName=name=>/^00 complete\b.*\bwater\s*color\b.*\bbinder\b.*\b0?4\b.*\b14\b.*\.pdf$/i.test(name);
+  function binderShortcut(main,u){
+    if(!watercolor(u))return;
+    const card=add(main,'section','complete-binder','');
+    const title=add(card,'h2','','Complete sub binder');
+    title.prepend(bookIcon('cloud'));
+    add(card,'p','','Units 4 & 14 · Jan 4–15, 2027 · 32 pages');
+    const bar=add(card,'div','binder-actions','');
+    const msg=add(card,'p','binder-feedback','');msg.setAttribute('role','status');
+    const picker=add(card,'input','','');picker.type='file';picker.accept='.pdf,application/pdf';picker.hidden=true;
+    function action(label,fn,cls=''){
+      const b=add(bar,'button',cls,label);b.type='button';b.onclick=fn;return b;
+    }
+    const candidates=found(u.id).filter(f=>/^Spring 2027\/January 4-15[^/]*\/[^/]+$/i.test(f.path)&&completeName(f.name));
+    const source=candidates.length===1?candidates[0].source:null;
+    const current=library;
+    function ready(){
+      msg.textContent='In the PDF viewer, print single-sided on US Letter. Student sets use pages 18–22 for Unit 4 and 23–27 for Unit 14.';
+    }
+    function choosePDF(){picker.click()}
+    function present(page){
+      bar.replaceChildren();
+      function link(label,cls,suffix){
+        const a=add(bar,'a',cls,label);a.target='_blank';a.rel='noopener noreferrer';a.href=binderURL+suffix;
+        return a;
+      }
+      const open=link('Open & print binder','binder-open','');open.prepend(bookIcon('binder'));
+      const guide=link('Copy guide · p. 2','','#page=2');
+      if(pickedPDF)action('Disconnect PDF',disconnect);
+      ready();
+      if(page)(page===2?guide:open).click();
+    }
+    function disconnect(){
+      releaseBinder();currKeepScroll(renderCanvas);
+    }
+    async function read(src,page,manual=false){
+      const valid=()=>card.isConnected&&library===current;
+      bar.querySelectorAll('button').forEach(b=>b.disabled=true);
+      msg.textContent='Opening the OneDrive PDF…';
+      try{
+        const file=src.kind==='file'?await src.getFile():src;
+        const signature=await file.slice(0,5).text();
+        if(!valid())return;
+        if(!completeName(file.name)||signature!=='%PDF-'){
+          msg.textContent='Choose the 00 COMPLETE watercolor binder PDF for Units 4 and 14 in the January sub kit.';
+          return;
+        }
+        pickedPDF=manual;
+        binderURL=URL.createObjectURL(file.slice(0,file.size,types.pdf));
+        present(page);
+      }catch(e){
+        if(!valid())return;
+        msg.textContent='Make the binder available on this device in OneDrive, then choose the PDF again.';
+        if(!bar.querySelector('.pick-pdf'))action('Choose PDF',choosePDF,'pick-pdf');
+      }finally{bar.querySelectorAll('button').forEach(b=>b.disabled=false)}
+    }
+    picker.onchange=()=>{
+      const file=picker.files[0];picker.value='';
+      if(file)read(file,1,true);
+    };
+    if(binderURL){present();return}
+    const open=action('Open & print binder',source?()=>read(source,1):choosePDF,'binder-open');
+    open.prepend(bookIcon('binder'));
+    if(source){
+      action('Copy guide · p. 2',()=>read(source,2));
+      ready();
+    }else{
+      folderControls(card,bar,msg);
+      const reason=!library?'':candidates.length?'Multiple editions found. ':'Binder missing from this selection. ';
+      msg.textContent=reason+'Open & print lets you pick the 00 COMPLETE PDF from the January sub kit. Or select the synced Teacher Book folder to find it automatically. Read-only for this tab.';
+    }
   }
     // The dated OneDrive packets retain their original order regardless of UI sorting.
     function packetPages(u,row,includeGuide=false){
@@ -5782,7 +5881,7 @@ const unitResources=(()=>{
     b.onclick=()=>{focusId=p.id;currUnitView='resources';renderCanvas()};
     body.appendChild(b);
   }
-  return {render,projectButton,audit,describeGaps,itemLinks};
+  return {render,projectButton,audit,describeGaps,itemLinks,binderShortcut};
 })();
 
 function renderCurriculum(cv) {
@@ -6007,11 +6106,18 @@ function renderCurriculum(cv) {
   });
   main.appendChild(viewTabs);
   if(currUnitView==='resources'){unitResources.render(main,unit);return;}
+  if(currUnitView==='binder')unitResources.binderShortcut(main,unit);
   if(currUnitView==='binder'||currUnitView==='classroom'||currUnitView==='checklist')januaryDownloads(main,unit);
   if (currUnitView === 'fall') { showFallLessons(main,unit); return; }
   if (currUnitView === 'classroom') { renderClassroomPosts(main, crPosts); return; }
   if (currUnitView === 'checklist') { renderProjectChecks(main,course,unit); return; }
-  if (currUnitView === 'binder') { renderBinder(main,course,unit); return; }
+  if (currUnitView === 'binder') {
+    if(main.querySelector('.complete-binder')){
+      const heading=el('h2','single-binder-title');heading.textContent='Print this unit only';
+      main.appendChild(heading);
+    }
+    renderBinder(main,course,unit);return;
+  }
 
   var tiers = CURR_TIERS;
   tiers.forEach(function(tier) {
