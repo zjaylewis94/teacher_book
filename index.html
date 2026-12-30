@@ -1324,6 +1324,9 @@ button.curr-proj-card{padding-right:36px}
 .admin-binders{justify-content:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .admin-binders a{background:var(--gold);color:white;border-color:var(--gold)}
 .admin-unit{border:1px solid var(--br);border-radius:9px;margin-top:14px;padding:0 15px 7px}
+.admin-compare{display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap;font-size:.88rem;margin-bottom:18px}
+.admin-header .admin-edit[hidden]{display:none}
+.admin-unit>p:first-of-type{padding:10px 12px;margin:10px 0 6px;background:var(--gg);color:var(--gd);border-radius:6px;font-size:.92rem;line-height:1.5}
 .admin-unit-head{padding:6px 0;border-bottom:1px solid var(--br);margin-bottom:5px}
 .admin-unit-head h3{margin:0;font-size:.92rem}
 .admin-open-unit{background:none;font-size:.82rem;min-height:36px;padding:0 5px;border:none}
@@ -1410,168 +1413,190 @@ var BOX_META = [
 
 // --- SEED --------------------------------------------------------
 var SEED = {
-  contentVersion: 6,   // raise it when seeded content changes, and add a migrateToVn() step
+  contentVersion: 7,   // raise it when seeded content changes, and add a migrateToVn() step
   boxes: {
     teaching: {
       notes: 'Still life displays:\n  Left side -- [Left and Right] lighting\n  Right side -- [Front, Middle, and Back] lighting\n\n--- GRADING SCALE ---\n0-4 Scale: 0=F(0%) / 1=D(33%) / 1.5=D+(37.5%) / 2=C(50%) / 2.5=B(62.5%) / 2.8=B+(70%) / 3=A-(75%) / 3.5=A(87.5%) / 4=A+(100%)\nGrade %: A=75-100 / B=62-74.9 / C=50-61.9 / D=33-49.9 / F=0-32.9\n\n--- ART RUBRIC ---\nCreativity: 4=Super unique / 3=Original ideas / 2=Borrowed ideas / 1=Copied everything\nRequired Content: 4=All that and some / 3=All of them / 2=Most of them / 1=Nope\nNeatness: 4=Perfect / 3=Mostly neat / 2=Almost neat / 1=Messy\nEffort: 4=Above and beyond / 3=Good effort / 2=More effort needed / 1=Minimal effort\n\nTeaching Framework: INSPIRE -> DESIGN -> CREATE -> PRESENT & REFLECT\n\n--- INTERVIEW TIPS ---\n• Use team talk (we not I)\n• Always tie it back to TEAM\n• Use real life examples\n• Talk about feedback from year one and how I will implement it\n• Summarize what was said in the interview\n• Say something unique about me\n\n--- LESSON ORGANIZATION TEMPLATE ---\n[UNIT] (Element or Principle)\n-> [LESSON] (bonus if ties into art style)\n-> [SKILL] (worksheet)\n-> [PROJECT] (application)\nFILE includes: Worksheets/packets / Examples / Lecture notes / Displays / Simplified version* / Master/teacher copies (primes)\n',
       chapters: [
         { id:'ch-syllabus', label:'Syllabus', parent:'admin', pages:[
-          {id:'p-syl-overview', icon:'🗂️', label:'Project Overview', content:`PROJECT OVERVIEW -- ALL UNITS (2026-27)
-From the UNIT GUIDES Google Doc (Drive: The Library/Educator/teacher_book/ramhaus/).
-Every project with its description is under Art Curriculum in the sidebar. (suggested) = not in the Aug 26 plan yet.
-Deadlines: TBD.
+          {id:'p-syl-overview', icon:'🗂️', label:'Project Overview', content:`PROJECT OVERVIEW -- 2026–27
+Fall classes reached Units 3 and 13. In January, open Units 4 and 14 for Water Color. See Year at a Glance for spring targets.
+
+HOW TO READ THIS LIST
+The tier rows preserve the 20-unit library. Each unit starts with a note identifying the fall version, proposed spring sequence or future options. Only assign the projects selected for your class.
+Open a unit to find its projects and checklist. Use Fall versions for alternate assignments. In Resources, select your OneDrive Teacher Book folder to check available files. Confirm printing and posting separately.
 
 TIERS:
-  T1 -- Skill Builders: 1-2 days each · 2 pts each
-  T2 -- Practice Projects: 4-6 days · 4 pts each
-  T3 -- Major Project: 1-2 weeks · 8 pts · ONE per unit
-  WC -- Wild Card: flex slot (shows, holidays, student interest)
-  No master studies this year.
+  T1 -- Skill Builders: 2 points per assigned project
+  T2 -- Practice Projects: 4 points per assigned project
+  T3 -- Major Project: 8 points for the final
+  WC -- Wild Card: optional, points vary
+  Suggested projects are options. TBD means the project is still a draft.
 
 =====================================================
-INTRO: ONBOARDING  (first 2 weeks)
+INTRO: ONBOARDING (original fall plan)
   Days 1-3:  Guided Landscape (colored pencil) -- the hook
              [backup: Disney Draw / Stitch]
   Days 4-5:  Rules, procedures, grading, Ramhaus wheel, workflow slideshow
   Week 2:    Get-to-Know-You Zine · Sketchbook setup · Baseline drawing
 
 =====================================================
-DRAW + PAINT 1  (INTRO · SEMESTER 1)
-Draw + Paint 1 builds your foundation. You'll move from pencil to ink to your first paints, learning value, line, and color in that order, because each one depends on the one before it. Every unit follows the same path: skill builders, then practice projects, then one major project.
+DRAW + PAINT 1 (BEGINNER · UNITS 1–4)
+Fall covered Pencil, Pen + Ink and Tempera. Water Color moved to January.
 
 UNIT 1: PENCIL
+  Fall 2026 · Gem Value Practice was a Tier 1 version. The perspective room was due Sept 29. Earlier tier dates are open.
   T1  Pencil Intro Worksheet · Value Practice · Shading with Forms
   T2  Mad Scientist Light Logic · Extruding 101
   T3  1 Point Perspective Room
   WC  Tunnel Book · Food Truck
 
 UNIT 2: PEN + INK
+  Fall 2026 · Tier 2 used Contour Hand Illusion. Tier deadlines were Oct 9, Oct 16 and Oct 30.
   T1  Pen + Ink Intro Worksheet · Pen Shading Techniques · Line Quality + Line Weights
   T2  Contour Line Hands · Zen Doodle w/ Emphasis
   T3  Weighted Contour Line Still Life Drawing
   WC  Inktober Sketchbook · Halloween Masks
 
 UNIT 3: TEMPERA
+  Fall 2026 · Tier 2 used the camouflage version of 2D Mecca Chameleon. The fall guide lists Sparkmatik as a Wild Card. Tier deadlines were Nov 12, Nov 20 and Dec 9.
   T1  Tempera Intro Worksheet · Color Theory Worksheet
   T2  Blending Tubes (Smooth + Segmented) · Sparkmatik Blobs · Impossible Shape Painting · 2D Mecca Chameleon
   T3  Burton Morris Product Painting
   WC  Digital Painting (TBD) · Disco Ball Painting
 
 UNIT 4: WATER COLOR
+  Spring target · Jan 4–Feb 5. Water Color Worksheet → Object Study Painting → Urban Sketching Final.
   T1  Water Color Worksheet · Value Wash Scale (suggested)
   T2  Object Study Painting · Contour Watercolor Portrait (suggested)
   T3  Urban Sketching Final
-  WC  Holiday Project (TBD)
+  WC  Paper Snowflakes (optional, up to 2 points)
 
 =====================================================
-DRAW + PAINT 2  (INTRO · SEMESTER 2)
-Draw + Paint 2 adds color and new ways to make marks. You'll layer colored pencil, get dramatic with charcoal, blend pastel, scratch into scratchboard, and make your drawings move. The semester ends with a masterpiece in the medium you choose.
+DRAW + PAINT 2 (BEGINNER · UNITS 5–10)
+After Water Color, plan for Colored Pencil and Charcoal. Add Pastel only if time allows.
 
 UNIT 5: COLORED PENCIL
+  Spring target · Feb 8–Mar 11. Intro worksheet → Color Layering Gradients → Koons Dog → Half Face Celeb.
   T1  Colored Pencil Intro Worksheet · Color Layering Gradients (suggested)
   T2  Koons Dog · Layered Fruit Study (suggested)
   T3  Half Face Celeb (Color Edition)
   WC  Guided Landscape Revisited (suggested) · Sneaker Design (suggested)
 
 UNIT 6: CHARCOAL
+  Spring target · Mar 15–Apr 30. Intro worksheet → Toned Paper Shading → Charcoal Water Droplet → Figure Drawing.
   T1  Charcoal Intro Worksheet · Toned Paper Shading (suggested)
   T2  Charcoal Water Droplet · Still Life Practice · Gesture Drawings (suggested)
   T3  Figure Drawing
   WC  Expressive Self-Portrait (suggested) · Night Scene (suggested)
 
 UNIT 7: PASTEL
+  Optional in May · Intro worksheet → Color Blend Sunset → Bold Still Life. Finish Charcoal first.
   T1  Pastel Intro Worksheet · Soft Pastel Blending (suggested) · Oil Pastel Techniques (suggested)
   T2  Color Blend Sunset (suggested) · Sgraffito Pattern Study (suggested) · Complementary Shadow Study (suggested)
   T3  Bold Still Life (suggested)
   WC  Wayne Thiebaud Desserts (suggested)
 
 UNIT 8: SCRATCHBOARD
+  Library only · Available for future use. No spring window assigned.
   T1  Scratchboard Intro Worksheet · Value Reversal Study (suggested)
   T2  Texture Sampler (suggested) · Animal Eye Study (suggested)
   T3  Scratchboard Animal
   WC  Colored Scratchboard (suggested)
 
 UNIT 9: ANIMATION
+  Library only · Available for future use. No spring window assigned.
   T1  Animation Intro Worksheet · Flipbook (suggested)
   T2  Bouncing Ball (suggested) · Looping GIF (suggested) · Zoetrope Strip (suggested)
   T3  10-Second Short (suggested)
   WC  Rammy Mini Lesson (suggested)
 
 UNIT 10: MASTERPIECE
+  Library only · Future capstone, no scheduled dates.
   T1  Masterpiece Intro Worksheet · Project Proposal (suggested) · Thumbnail Sketches (suggested)
   T2  Medium Test Panels (suggested) · Composition Study (suggested)
   T3  Final Masterpiece (suggested)
   WC  Art Show Setup (suggested)
 
 =====================================================
-DRAW + PAINT 3  (ADVANCED · SEMESTER 1)
-Draw + Paint 3 returns to first-semester media with a higher ceiling. Worksheets marked with a plus go deeper than their intro versions, and major projects leave more room for your own ideas. You'll trade tempera for acrylic and start mixing media on purpose.
+DRAW + PAINT 3 (ADVANCED · UNITS 11–14)
+Fall covered Advanced Pencil, Advanced Pen + Ink and Acrylic. Advanced Water Color moved to January.
 
 UNIT 11: ADVANCED PENCIL
+  Fall 2026 · Advanced versions use five layers for the tunnel book and two-point perspective for the truck. No confirmed deadlines.
   T1  Pencil Intro Worksheet+ · Advanced Gradients
   T2  Fruit Studies · Constructing + Editing Form · Cast Shadow Studies
   T3  Surrealist Forms Landscape
   WC  Tunnel Book · Food Truck
 
 UNIT 12: ADVANCED PEN + INK
+  Fall 2026 · The contour illusion uses four objects. Ink wash and Sumi-e follow. No confirmed deadlines.
   T1  Pen + Ink Intro Worksheet+ · Pen Shading Techniques · Line Quality + Line Weights
   T2  Contour Line Forms/Objects · Ink Wash Blockout / Pen Texture
   T3  Ink Wash (Sumi-e)
   WC  Inktober Sketchbook · Halloween Masks
 
 UNIT 13: ACRYLIC
+  Fall 2026 · The Advanced Color Wheel was Tier 1 (Nov 20). Tier 2 was skipped. That’s a Wrap! was the 8-point Tier 3 final (Dec 10). The tier rows below show the original plan.
   T1  Acrylic Intro Worksheet · Color Theory / Value Scales Worksheet+
   T2  That's a Wrap! · Sparkmatik Blobs · 3D Mecca Chameleon
   T3  Candy Box
   WC  Digital Painting (TBD) · Vector Painting
 
 UNIT 14: ADVANCED WATER COLOR
+  Spring target · Jan 4–Feb 5. Water Color Worksheet+ → Sweet Treats Painting → Urban Sketching Final.
   T1  Water Color Worksheet+ · Limited Palette Study (suggested)
   T2  Sweet Treats Painting · Still Life Practice
   T3  Urban Sketching Final
-  WC  Holiday Project (TBD)
+  WC  Paper Snowflakes (optional, up to 2 points)
 
 =====================================================
-DRAW + PAINT 4  (ADVANCED · SEMESTER 2)
-Draw + Paint 4 finishes the advanced track. You'll push realism in colored pencil and charcoal, use pastel expressively, carve your first prints, and animate a short film. You'll close with a masterpiece that shows your voice.
+DRAW + PAINT 4 (ADVANCED · UNITS 15–20)
+Follow Advanced Water Color with Colored Pencil and Charcoal. Save Pastel for classes ready to move on.
 
 UNIT 15: ADVANCED COLORED PENCIL
+  Spring target · Feb 8–Mar 11. Intro worksheet+ → Skin Tone Mixing → Colored Pencil Candy Drawing → Full Face Celeb.
   T1  Colored Pencil Intro Worksheet+ · Skin Tone Mixing (suggested)
   T2  Colored Pencil Candy Drawing · Glass + Metal Study (suggested)
   T3  Full Face Celeb (Color Edition)
   WC  Album Cover (suggested)
 
 UNIT 16: ADVANCED CHARCOAL
+  Spring target · Mar 15–Apr 30. Intro worksheet+ → 8 Head Figure Proportions → Still Life Practice → Figure Drawing.
   T1  Charcoal Intro Worksheet+ · 8 Head Figure Proportions (suggested) · Gesture Speed Drills (suggested)
   T2  Still Life Practice · Tim Burton Portrait
   T3  Figure Drawing
   WC  Cinematic Frame (suggested)
 
 UNIT 17: ADVANCED PASTEL
+  Optional in May · Intro worksheet+ → Color Temperature Study → Layered Stroke Study → Expressive Color Composition. Finish Charcoal first.
   T1  Pastel Intro Worksheet+ · Color Temperature Study (suggested)
   T2  Layered Stroke Study (suggested) · Expressive Color Portrait (suggested)
   T3  Expressive Color Composition (suggested)
   WC  Pastel on Black (suggested)
 
 UNIT 18: LINO PRINTS
+  Library only · Available for future use. No spring window assigned.
   T1  Lino Print Intro Worksheet+ · Carving Sampler (suggested)
   T2  Positive / Negative Space Design (suggested) · Stamp Set (suggested)
   T3  Lino Block Print
   WC  Printed Poster (suggested)
 
 UNIT 19: ADVANCED ANIMATION
+  Library only · Available for future use. No spring window assigned.
   T1  Animation Intro Worksheet+ · Walk Cycle (suggested)
   T2  Storyboard + Animatic (suggested) · Lip Sync (suggested)
   T3  Animated Short (suggested)
   WC  Rammy Mini Lesson (suggested)
 
 UNIT 20: MASTERPIECE
+  Library only · Future capstone, no scheduled dates.
   T1  Masterpiece Intro Worksheet+ · Concept Proposal (suggested) · Sketchbook Development (suggested)
   T2  Study Series (suggested) · Mid-Point Critique (suggested)
   T3  Final Masterpiece (suggested)
   WC  Art Show Curator (suggested)
 `},
-          {id:'p-syl-philosophy', icon:'🧭', label:'Philosophy', content:`RAMHAUS CURRICULUM -- CLASS PHILOSOPHY
+          {id:'p-syl-philosophy', icon:'🧭', label:'Philosophy', content:`RAMHAUS CURRICULUM -- CLASS PHILOSOPHY · 2026–27
 
 Art = Communication
 Every project, every exercise, every critique circles back to this. If it doesn't say something, it isn't finished.
@@ -1592,33 +1617,29 @@ NARRATIVE -- The story. The most important N.
   → Guernica doesn't describe war -- it makes you feel it.
   → Avant-garde > kitsch because kitsch tells you how to feel. Narrative trusts the viewer.
 
-SCORING ART (critique framework):
-  Score each N from 1-10. A piece doesn't need to max all three.
-  Strong narrative can carry low novelty. But nothing below an 8 in narrative.
+CRITIQUE
+In discussion, rate each N from 1 to 10. Aim for at least an 8 in narrative and explain how the work tells its story. Keep these discussion ratings out of the gradebook. Use the project rubric and point cap for assessment.
 
------------------------------------------------------
-THE 3 N's WITHIN EACH UNIT (4 / 6 / 10 day arc):
-  T1 -- NARRATIVE (4 days): what do you want to say? medium intro, vocab, artist context
-  T2 -- NOVELTY   (6 days): how do you make them care? technique + skill practice
-  T3 -- NUANCE   (10 days): how little do you need to say it? the project, restraint, editing
+THE 3 N's WITHIN EACH UNIT (flexible pacing):
+  T1 -- Narrative. What do you want to say? Learn the medium and describe what you see.
+  T2 -- Novelty. What makes the image worth a second look? Try a new approach and compare results.
+  T3 -- Nuance. Which details matter most? Refine the work and explain a choice.
 
-TWO TRACKS: 1-2's (beginner, outer-ring) and 3-4's (advanced, inner-ring).
-Same medium, same units -- the 3-4's just get a higher ceiling on the T3 project.
+TWO TRACKS: Draw + Paint 1–2 introduces skills. Draw + Paint 3–4 gives students more independence and often uses a worksheet marked +.
+The courses can use different media. Beginners worked in tempera while advanced students used acrylic in the fall.
 
-WHY THIS WORKS:
-  · Every unit is a complete arc -- sub can run any unit independently
-  · Kids internalize the rhythm by unit 3: we talk, we practice, we make
-  · Sub always inherits students mid-T3 -- easiest phase to supervise
-  · Nuance is taught every month, not saved for the end of the year
+JANUARY EXAMPLE
+  · Start both classes with washes. Give beginners a light and shadow problem and advanced students a glazing problem.
+  · Apply those skills in Object Study or Sweet Treats. Ask students to point to an edge that shows the direction of light.
+  · Build toward Urban Sketching. Adjust the pace to the work each class has finished.
 
------------------------------------------------------
 4 CORE PRINCIPLES:
   1. Work general to specific
   2. Art = Communication
   3. The 3 N's -- Narrative, Novelty, Nuance
   4. Elements of Art + Principles of Design (built into the Ramhaus Wheel)
 `},
-          {id:'p-syl-wheel', icon:'☯', label:'Ramhaus Wheel', content:`THE RAMHAUS WHEEL -- HOW IT WORKS
+          {id:'p-syl-wheel', icon:'☯', label:'Ramhaus Wheel', content:`THE RAMHAUS WHEEL -- 2026–27
 
 Each unit spirals through all 4 rings simultaneously.
 The wheel is not sequential -- it's a lens applied to every unit.
@@ -1632,12 +1653,12 @@ OUTER RING -- Ways of Working (Big Ideas)
   · Color Theory
   · Art History & Context
   · Visual Vocabulary
-  → Tier 1: 2-3 short worksheets or discussion exercises
+  → Tier 1 starts with a skill exercise or discussion.
 
 MEDIUMS RING -- Materials & Techniques
-  · Pencil · Charcoal · Ink · Pastels
-  · Color Pencils · Markers · Tempera · Watercolor · Scratchboard
-  → Tier 1/2: 1-2 practice exercises
+  · Fall 2026 used pencil, pen and ink, then tempera or acrylic.
+  · Spring targets are watercolor, colored pencil and charcoal. Pastel is optional.
+  · The library also includes scratchboard, lino prints, animation and the Masterpiece capstones.
 
 ELEMENTS & PRINCIPLES RING -- Core Concepts
   · Line · Shape & Form · Color & Value · Texture
@@ -1645,52 +1666,38 @@ ELEMENTS & PRINCIPLES RING -- Core Concepts
   → Tier 2: structured exercises
 
 CORE -- Free Expression
-  · Medium of choice
-  · Full personal creative application
+  · Make personal choices about subject, composition and emphasis within the assignment.
   → Tier 3: 1 major project per unit
 
 ------------------------------
-UNIT STRUCTURE (per month) -- 3 N's ARC:
-  Each unit touches at least one panel from each ring.
-
-  Week 1 → NARRATIVE
-    Outer ring: Art History & Context / Visual Vocabulary
-    T1 worksheets -- vocab, discussion, short critique
-
-  Week 2 → NOVELTY
-    Mediums ring + Elements ring: technique practice, concept exercises
-    T1/T2 -- medium exploration, structured skill-building
-
-  Weeks 3-4 → NUANCE
-    Core (Free Expression): the T3 project
-    Student chooses medium, applies concept with restraint and intent
+WATER COLOR EXAMPLE
+  T1 -- Observe where the light hits. Label a hard edge, a soft edge and a reserved white.
+  T2 -- Paint an object under one light or a dessert from the class reference. Compare the overlap between two washes.
+  T3 -- In Urban Sketching, group the scene into large shapes and choose which details will draw the viewer in.
 `},
-          {id:'p-syl-year', icon:'📅', label:'Year at a Glance', content:`YEAR AT A GLANCE -- 2026-27
+          {id:'p-syl-year', icon:'📅', label:'Year at a Glance', content:`YEAR AT A GLANCE -- 2026–27
+Beginners reached Unit 3 and advanced students reached Unit 13 in fall. Start both classes with Water Color on January 4.
 
-Two courses side by side, each unit paired on the same medium:
-  Draw + Paint 1-2 (intro, Units 1-10)  ·  Draw + Paint 3-4 (advanced, Units 11-20)
-  The advanced unit has a higher ceiling (the "+" worksheets) and a more open-ended Tier 3.
+FALL 2026
+  Draw + Paint 1: Unit 1 Pencil · Unit 2 Pen + Ink · Unit 3 Tempera
+  Draw + Paint 3: Unit 11 Advanced Pencil · Unit 12 Advanced Pen + Ink · Unit 13 Acrylic
 
------------------------------------------------------
-THE 3 N's ARC (within every unit):
-  T1 -- NARRATIVE: Skill Builders -- 1-2 days each · 2 pts each
-  T2 -- NOVELTY: Practice Projects -- 4-6 days · 4 pts each
-  T3 -- NUANCE: Major Project -- 1-2 weeks · 8 pts · ONE per unit
-  Wild Card -- one flex slot per unit (shows, holidays, student interest)
-  No master studies this year.
+In Unit 13 the class skipped Tier 2. That’s a Wrap! became the 8-point final. See Project Overview for the original plan and recorded fall dates.
 
------------------------------------------------------
-SEMESTER 1:
-  Intro: Onboarding -- first 2 weeks (see the Intro chapter)
-  Draw + Paint 1: Unit 1 Pencil · Unit 2 Pen + Ink · Unit 3 Tempera · Unit 4 Water Color
-  Draw + Paint 3: Unit 11 Advanced Pencil · Unit 12 Advanced Pen + Ink · Unit 13 Acrylic · Unit 14 Advanced Water Color
+SPRING 2027
+These are target windows from the spring substitute binder. Adjust each class separately. The page ranges refer to the full spring binder.
+  · Jan 4–Feb 5 · Units 4 and 14, Water Color. Pages 3–16 and 17–30.
+  · Feb 8–Mar 11 · Units 5 and 15, Colored Pencil. Pages 31–45 and 46–60.
+  · Mar 15–Apr 30 · Units 6 and 16, Charcoal. Pages 61–75 and 76–90.
+  · May · Finish Charcoal first. If ready, try Units 7 and 17, Pastel. Pages 91–102 and 103–117.
 
-SEMESTER 2:
-  Draw + Paint 2: Unit 5 Colored Pencil · Unit 6 Charcoal · Unit 7 Pastel · Unit 8 Scratchboard · Unit 9 Animation · Unit 10 Masterpiece
-  Draw + Paint 4: Unit 15 Advanced Colored Pencil · Unit 16 Advanced Charcoal · Unit 17 Advanced Pastel · Unit 18 Lino Prints · Unit 19 Advanced Animation · Unit 20 Masterpiece
+SCHOOL CALENDAR
+  · Jan 4 classes resume. Jan 18, Feb 12 and Feb 15 are holidays.
+  · Mar 12 ends the third quarter. Spring break runs Mar 29–Apr 2. Classes resume Apr 5.
+  · May 26 is the last day of high school. Check campus announcements for finals.
 
------------------------------------------------------
-PAIRS (intro unit / advanced unit):
+FULL LIBRARY
+Units 8–10 and 18–20 remain available for future use. The pairs below show the full course sequence.
   Unit 1 Pencil / Unit 11 Advanced Pencil
   Unit 2 Pen + Ink / Unit 12 Advanced Pen + Ink
   Unit 3 Tempera / Unit 13 Acrylic
@@ -1701,80 +1708,56 @@ PAIRS (intro unit / advanced unit):
   Unit 8 Scratchboard / Unit 18 Lino Prints
   Unit 9 Animation / Unit 19 Advanced Animation
   Unit 10 Masterpiece / Unit 20 Masterpiece
-
-Source: the UNIT GUIDES Google Doc.
 `},
-          {id:'p-syl-sub', icon:'🤝', label:'Sub Guide', content:`SUB REFERENCE GUIDE
+          {id:'p-syl-sub', icon:'🤝', label:'Sub Guide', content:`SUB REFERENCE GUIDE -- 2026–27
+Start January with Unit 4 for beginners and Unit 14 for advanced classes. Open the complete 32-page binder above for the first two weeks. Page 2 is the copy guide.
 
-Thank you for covering my class! I hope they treat you well. Ramona runs a
-DIFFERENT bell schedule each day -- check the "Bell Schedules" page in this
-app, or the schedules posted around the room. My conference period is 5th,
-so depending on the day you might get a big lunch.
+DAILY ROUTINE
+  1. Check the day’s bell schedule, take attendance and read the previous period log.
+  2. Show the example and demonstrate one step. Check progress halfway through class.
+  3. Leave seven minutes for cleanup. Rinse brushes, wipe tables and dry named work flat.
+  4. Record where work is stored, supplies to refill and the first step for next class. Keep student records in the approved private system.
 
------------------------------------------------------
-QUICK LOGISTICS:
+WHAT TO COPY
+Print one complete binder, single-sided on US Letter. Copy page 3 once per period. Keep the original with the sub.
+  · Beginners need pages 18–22 per student. For weekly copies, use 18–20 and then 21–22. Display the apple on page 30 and set out an object under one light.
+  · Advanced students need pages 23–27 each. For weekly copies, use 23–25 and then 26–27. Project page 28 or print one color photo per table. Display the cupcake on page 31.
+  · For paper scoring, keep pages 8 and 10 per beginner or 15 and 17 per advanced student separate from the packets.
+  · Use watercolor paper for paintings. Check class sets, Classroom attachments and section access before teaching.
 
-MY AREA:
-  · Use my space however you need. There's a mini fridge in the connecting
-    room to 241 (the ceramics room) -- small, but good for drinks + lunch.
-    Microwave in there too.
+JAN 4–8
+  · Model a flat wash, a graded wash and edges on wet and dry paper. Reserve white for highlights.
+  · Unit 4 uses the Water Color Worksheet and a shaded sphere. Unit 14 uses the Worksheet+ and a limited-palette scene.
+  · At the Jan 8 check-in, look for controlled edges, light and value changes. Return the practice sheet for week two.
 
-BATHROOM:
-  · STUDENTS: max 2 out at once. Make a Minga pass (or have them make their
-    own) before they leave.
-  · YOU: closest one is down the hall, around the corner to the right. Two
-    doors -- student restrooms on the side, staff restroom in the back.
+JAN 11–15
+  · Unit 4 paints Object Study. Unit 14 paints Sweet Treats. Show the color examples, then have students sketch two crops and map the white areas.
+  · Build from a pale wash to shadows. Advanced students can add colored pencil after the paint dries.
+  · At the Jan 15 check-in, collect the study, practice sheet and reflection. Record whether to repeat a demonstration, allow more time or start Urban Sketching.
 
-CLEANUP:
-  · PLEASE ALLOW 5 MINUTES FOR CLEAN-UP at the end of every period.
+GRADING
+Record project points and rubric feedback. Leave letter grades to Mr. Lewis.
+  T1 -- Skill builder, up to 2 points per assigned project.
+  T2 -- Practice, up to 4 points per assigned project.
+  T3 -- Final, up to 8 points.
+The first two weeks cover 6 possible points. The Urban Sketching final brings the core to 14. Use 0–4 rubric levels for feedback on individual criteria. Keep the project cap separate.
 
------------------------------------------------------
-MY RULES (sparknotes version):
-  · Phones loosely allowed for educational use -- inspiration images, music,
-    Google Classroom, anything that helps them get in the zone. As long as
-    work is getting done and they're not abusing it, I'm happy.
-  · Snacking is okay if it doesn't get disruptive.
-  · No bags on desks.
-  · No kids behind my desk area.
+ROOM AND PASSES
+  · Conference period is 5th. Check campus notices for schedule changes.
+  · Use Minga passes and keep at most two students out at a time, subject to current campus procedures.
+  · The staff restroom is down the hall to the right, behind the student restrooms. The connecting room has a fridge and microwave.
 
------------------------------------------------------
-HOW THE CLASS WORKS (for longer coverage):
+CLASSROOM EXPECTATIONS
+  · Keep bags off desks and students out of the teacher work area. Return equipment and leave tables clean.
+  · Follow current campus rules for phones and referrals. Check with the office if a procedure is unclear.
+  · Ask students what they want to communicate and which choice helps a viewer see it.
 
-Each unit is built around ONE medium and moves through three tiers on a
-4 / 6 / 10 day rhythm:
-
-  T1 -- SKILL BUILDERS / Narrative (4 days)
-    Learn the medium, vocab, the "why." Short skill exercises.
-
-  T2 -- PRACTICE / Novelty (6 days)
-    Apply the skills, experiment, make it visually interesting.
-
-  T3 -- FINAL PROJECT / Nuance (10 days)
-    One committed piece. Keep them working, ask "what is this saying?"
-
-Two tracks: 1-2's (beginner) and 3-4's (advanced) -- same medium, the
-advanced classes just get a higher ceiling on the T3. Each unit = ~1 month.
-
------------------------------------------------------
-GRADING:
-  Tier 1 = 2 pts · Tier 2 = 4 pts · Tier 3 = 8 pts · Quiz = 2 pts
-  Scale: 20-15=A · 14-10=B · 9-8=C · 7-5=D · 4-0=F
-
------------------------------------------------------
-CLASSROOM CULTURE:
-  · Art = Communication. Always ask: what is this saying?
-  · Students should be able to defend every creative choice.
-  · Effort and professional conduct matter as much as skill.
-
------------------------------------------------------
-IF YOU'RE STUCK:
-  · Check the current unit (Art Curriculum in this app's sidebar)
-  · Every project has a brief, materials list, and step-by-step instructions
-  · When in doubt: give them the T3 project and let them work
-  · Contact: zlewis@riversideunified.org
+AFTER JANUARY
+Finish Water Color before moving to Colored Pencil and Charcoal. Pastel is optional. Use Year at a Glance and the full spring binder for the next target window.
 `},
-          {id:'p-syl-bells', icon:'🔔', label:'Bell Schedules', content:`RAMONA BELL SCHEDULES 2025-2026
-Ramona runs a DIFFERENT schedule each day -- check which one applies.
+          {id:'p-syl-bells', icon:'🔔', label:'Bell Schedules', content:`RAMONA BELL SCHEDULES 2026–27
+Use the regular schedule on Monday and Friday, office hours on Tuesday and Thursday, and collaboration on Wednesday. Period 5 is the conference period.
+Check campus announcements for minimum days, rallies and finals. For finals, check which periods meet that day.
 
 -----------------------------------------------------
 REGULAR
@@ -1811,7 +1794,7 @@ WEDNESDAY (Collaboration)
   P6   1:43-2:30   (47)
 
 -----------------------------------------------------
-MINIMUM DAY  (8/15, 8/29, 11/7)
+MINIMUM DAY
   P0   7:45-8:18   (33)
   P1   8:30-9:05   (35)
   P2   9:12-9:47   (35)
@@ -1822,7 +1805,7 @@ MINIMUM DAY  (8/15, 8/29, 11/7)
   LUNCH 12:35-1:10 (35)
 
 -----------------------------------------------------
-PEP RALLIES  (10/17, 11/14, 1/23, 3/20, 4/3)
+PEP RALLIES
   P0   7:30-8:23   (53)
   P1   8:30-9:13   (43)
   P2   9:20-10:03  (43)
@@ -1833,7 +1816,7 @@ PEP RALLIES  (10/17, 11/14, 1/23, 3/20, 4/3)
   P6   2:37-3:20   (43)
 
 -----------------------------------------------------
-HOMECOMING & RAMONA DAY  (10/3, 5/15)
+HOMECOMING & RAMONA DAY
   P0   7:45-8:18   (33)
   P1   8:30-8:56   (26)
   P2   9:03-9:29   (26)
@@ -1844,17 +1827,14 @@ HOMECOMING & RAMONA DAY  (10/3, 5/15)
   LUNCH 1:20-1:55  (35)
 
 -----------------------------------------------------
-FINAL EXAMS  (12/16, 12/17, 12/18, 5/26, 5/27, 5/28)
+FINAL EXAMS
   P1,2,3  8:30-10:35  (125)
   P4,5,6  10:45-12:50 (125)
   LUNCH   12:50-1:25  (35)
-
------------------------------------------------------
-NOTE: My conference period is 5th.
 `},
-          {id:'p-syl-official', icon:'📄', label:'Official Syllabus', content:`RHS DRAW & PAINT -- OFFICIAL SYLLABUS
+          {id:'p-syl-official', icon:'📄', label:'Official Syllabus', content:`RHS DRAW & PAINT -- 2026–27
 Mr. Lewis · zlewis@riversideunified.org
-(Logged from the handout version. Keep this as the student-facing copy.)
+Beginners start spring in Unit 4 and advanced students in Unit 14. Both classes move from Water Color to Colored Pencil and Charcoal. Pastel is an extension if time allows.
 
 -----------------------------------------------------
 CLASS DESCRIPTION
@@ -1898,44 +1878,21 @@ GENERAL RUBRIC (4 / 3 / 2 / 1):
 -----------------------------------------------------
 TIER SYSTEM
 
-Every unit is built around one medium and moves through three tiers. Each
-tier is both a stage of skill-building AND a stage of communication (the
-3 N's). You complete them in order -- each one sets up the next.
+Each unit focuses on a medium. Your teacher selects the projects. Skill builders introduce a technique, practice lets you experiment, and the final brings your ideas together.
 
-  Tier 1 -- SKILL BUILDERS / Narrative (4 days)
-    Learn the medium: techniques, vocabulary, and the "why" behind the work.
-    Short exercises that build the foundation. Figure out what you want to say.
+  Tier | Focus | Goal | Project cap
+  1 | Skill builders | Narrative | 2 points
+  2 | Practice | Novelty | 4 points
+  3 | Final | Nuance | 8 points
 
-  Tier 2 -- PRACTICE / Novelty (6 days)
-    Apply and refine those skills. Practice projects where you experiment and
-    make the work visually interesting. This is where you find your hook.
+ASSESSMENT
+Your substitute will record points and rubric feedback for each assigned project. Mr. Lewis determines letter grades.
+Rubric levels describe each skill. The project cap is the most you can earn on that assignment. The three core Water Color projects are worth 2, 4 and 8 points, for 14 total. Optional projects count only when assigned.
 
-  Tier 3 -- FINAL PROJECT / Nuance (10 days)
-    One committed piece that demonstrates full understanding. Restraint,
-    craft, and a personal or conceptual idea. Say the most with the most skill.
-
-  Tier | Focus                 | Time     | Pts   | Tier Total
-  1    | Skill Builders        | 4 days   | 2 pts | ~6 pts
-  2    | Practice Projects     | 6 days   | 4 pts | ~8 pts
-  3    | Final Project         | 10 days  | 8 pts | 8 pts
-
-LETTER GRADES (total unit points):
-  A  15-20  Mastery              (100-75%)
-  B  12-15  Strong understanding (74.9-62%)
-  C  10-12  Basic understanding  (61.9-50%)
-  D  7-10   Limited/incomplete   (49.9-33%)
-  F  6-     Insufficient progress (32.9-0%)
-
-4-POINT SCALE: 4=A+  3=A-  2=C  1=D  0=F
-  (B's are earned by a combination of 3's and 2's.)
-  Gradebook percentage scale is adjusted to match the 4-point scale.
-
------------------------------------------------------
 LATE WORK
 
 No late penalties. Students can turn in work anytime up to the end of the
-semester -- everyone demonstrates skill at their own pace. The class usually
-moves at about one unit per month. Not satisfied with a grade? You're always
+semester -- everyone demonstrates skill at their own pace. Not satisfied with a grade? You're always
 welcome to redo work for improvement.
 
 -----------------------------------------------------
@@ -1951,31 +1908,20 @@ RULES:
   · No offensive or vulgar language
   · Clean tables before leaving
   · Clean equipment and return it where it belongs
-  · NO CELL PHONES (unless used for educational purposes)
+  · Follow current school rules for phones and classroom devices
   · No bags on desks
+  · Classroom concerns and referrals follow current school procedures.
 
-CONSEQUENCES:  [** VERIFY -- new school policy this year **]
-  1. Verbal warning
-  2. Home / parent / guardian contact
-  3. Referral to the office  [** NEW? confirm this is now step 3 **]
-  (Old ladder was: detention -> conference -> referral last.
-   Double-check the recent policy email before finalizing.)
-
------------------------------------------------------
 "Art is communication. Design is a solution." -- Lewis
-
-=====================================================
-NOTE (for me, not students):
-   Tier system now blended: Skill/Narrative -> Practice/Novelty -> Final/Nuance.
-   Choice-based system fully dropped -- one project per tier now.
-   Grade scale, rubric, late-work policy, and rules all unchanged.
-   Only open item: confirm the new consequences order (referral = step 3?).
 `},
-          {id:'p-syl-frameworks', icon:'🧩', label:'Frameworks (ref)', content:`TEACHING FRAMEWORKS -- REFERENCE ONLY
-(Logged for later. NOT yet integrated -- don't want framework soup.
- Current load-bearing models stay: Art=Communication, the 3 N's, Ramhaus.)
+          {id:'p-syl-frameworks', icon:'🧩', label:'Frameworks (ref)', content:`TEACHING FRAMEWORKS -- 2026–27 REFERENCE
+Use Art = Communication, the three N’s and the Ramhaus Wheel for instruction. The models below are optional teaching references. They add no assignments or grading requirements.
 
-=====================================================
+WATER COLOR DISCUSSION
+  · Ask students to point out a technique they learned from the demo.
+  · Have them explain one change they made to the crop, color or edge.
+  · Invite them to name one revision they would carry into Urban Sketching.
+
 1) STAGES OF MAKING  (Jackie Gerstein -- User Generated Education)
    A growth ladder, bottom to top:
 
@@ -1988,7 +1934,7 @@ NOTE (for me, not students):
    WHY IT FITS US:
    This is basically our whole class argument drawn as a ladder. Copying
    isn't worthless -- it's the BOTTOM RUNG. Day one landscape = Copy.
-   The year moves them up the ladder. Masterpiece unit = Create.
+   Students can make an original composition in Urban Sketching. The Masterpiece capstone is a future option.
 
    POSSIBLE MAP (not committed):
      Intro / early units .... Copy -> Advance
@@ -2006,10 +1952,7 @@ NOTE (for me, not students):
    (center: realise your idea / find the vision / final revisions)
 
    WHY IT FITS US:
-   This is a real WORKFLOW for making one piece. Our Masterpiece planning
-   phase already gropes toward this (brainstorm -> thumbnails -> studies ->
-   execute -> critique). Could formalize it as the process students run on
-   every big T3 project.
+   A student can try this with Object Study or Sweet Treats. Pick a reference, compare two thumbnails, paint a study, then revise one edge after peer feedback.
 
    POSSIBLE USE (not committed):
      Print as a wall poster + hand out for the Masterpiece unit planning.
@@ -2050,13 +1993,6 @@ HOW THE 3 FRAMEWORKS RELATE:
    · CREATIVE PROCESS .... the per-project method (Research -> Revise loop)
    · WORK FLOW ........... a general maker workflow (Idea -> Share),
                           shown as an example of how I personally work
-
-=====================================================
-DECISION LATER:
-   Use one, both, or neither. If integrated, probably:
-   - Stages of Making = the YEAR arc (where am I as an artist)
-   - Creative Process = the PER-PROJECT method (how do I make this)
-   Keep it light -- kids only need 1-2 frameworks to actually stick.
 `},
         ]},
         { id:'ch-t1', label:'Ramhaus', parent:'curriculum',
@@ -2586,8 +2522,37 @@ function hydrateState() {
 var _contentMigrated = false;
 var OLD_UNIT_CHAPTERS = ['ch-u1','ch-u2','ch-u3','ch-u4','ch-u5','ch-u7','ch-u8','ch-u9','ch-u10','ch-u12','ch-master'];
 
+function bookValueHash(str){   // Same change detector as the private sync metadata.
+  var a = 0x811c9dc5, b = 0x01000193 ^ str.length;
+  for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c, 2246822519); }
+  return (a >>> 0).toString(36) + (b >>> 0).toString(36);
+}
+
+// Original Admin content fingerprints from v6. Never replace a teacher edit or
+// recreate a renamed, moved or deleted page. Sync can deliver older text separately
+// from contentVersion, so check these eight fields even after the first upgrade.
+const ADMIN_V6 = {
+  'p-syl-overview':'1l0i64x1j3wkp2', 'p-syl-philosophy':'wy15su1kmmb5j',
+  'p-syl-wheel':'1iazo1jkdad4b', 'p-syl-year':'1jf22uk1gyphow',
+  'p-syl-sub':'18pihsixp3cua', 'p-syl-bells':'7isai01c1rylb',
+  'p-syl-official':'1gadis7hvfcux', 'p-syl-frameworks':'1dnm0pg1i4xujj'
+};
+function adminDefault(id){
+  return SEED.boxes.teaching.chapters.find(ch=>ch.id==='ch-syllabus').pages.find(p=>p.id===id);
+}
+function migrateAdmin2027(){
+  const ch=S.boxes?.teaching?.chapters?.find(c=>c.id==='ch-syllabus');
+  for(const page of ch?.pages||[]){
+    const before=ADMIN_V6[page.id];
+    if(!before||typeof page.content!=='string'||bookValueHash(JSON.stringify(page.content))!==before)continue;
+    page.content=adminDefault(page.id).content;
+    _contentMigrated=true;
+  }
+}
+
 function migrateContent() {
   var v = S.contentVersion || 0;
+  migrateAdmin2027();
   if (v >= SEED.contentVersion) return;
   if (v < 2) migrateToV2();
   if (v < 3) migrateToV3();
@@ -7494,11 +7459,20 @@ function renderAdminPage(cv,ch,page){
   adminNode(intro,'h1','',page.label);
   const edit=adminNode(top,'button','admin-edit','Edit');edit.type='button';edit.prepend(bookIcon('edit'));
   let editor=null;
-  function read(){
+  function read(reference=false){
     const layout=adminNode(wrap,'div','admin-layout');
     const nav=adminNode(layout,'nav','admin-index');
     nav.setAttribute('aria-label','Sections in '+page.label);
     const article=adminNode(layout,'article','admin-article');
+    const standard=adminDefault(page.id);
+    const shown=reference?standard:page;
+    if(standard && page.content!==standard.content){
+      const bar=adminNode(article,'div','admin-compare');
+      adminNode(bar,'span','',reference?'Viewing the 2026–27 reference':'Your saved version');
+      const swap=adminNode(bar,'button','admin-edit',reference?'Return to saved page':'View 2026–27 reference');
+      swap.type='button';
+      swap.onclick=()=>{layout.remove();edit.hidden=!reference;read(!reference);cv.scrollTop=0;wrap.querySelector('.admin-compare button').focus({preventScroll:true})};
+    }
     if(page.id==='p-syl-sub'){
       const quick=adminNode(article,'div','admin-binders');
       for(const n of [4,14]){
@@ -7507,10 +7481,20 @@ function renderAdminPage(cv,ch,page){
         a.onclick=e=>{if(location.hash===a.hash){e.preventDefault();openCheckLink()}};
       }
     }
-    if(page.id==='p-syl-bells'&&/2025[-–]2026/.test(page.content)){
+    if(page.id==='p-syl-bells'||page.id==='p-syl-year'){
+      const links=adminNode(article,'div','admin-binders');
+      for(const [title,url] of [
+        ['Ramona bell schedules','https://ramona.riversideunified.org/about-us/bell-schedules'],
+        ['RUSD calendar · 2026–27','https://resources.finalsite.net/images/v1791308563/riversideunifiedorg/hu4xr8qmahqu1v05eeit/2026-27RUSDCalendar62626_1.pdf']
+      ]){
+        const a=adminNode(links,'a','',title);
+        a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+      }
+    }
+    if(page.id==='p-syl-bells'&&/2025[-–]2026/.test(shown.content)){
       adminNode(article,'div','admin-notice','2025–26 reference. Confirm the current bell schedule before using these times.');
     }
-    adminPageContent(article,page);
+    adminPageContent(article,shown);
     const anchors=[...article.querySelectorAll('.admin-anchor')].filter(h=>h.textContent.trim());
     if(anchors.length<2){nav.remove();return}
     adminNode(nav,'h2','','On this page');
@@ -7705,16 +7689,21 @@ openCheckLink();
     }
     return build(root);
   }
-  function hash(str){   // two FNV-1a passes = 64 bits, plenty to spot a change
-    var a = 0x811c9dc5, b = 0x01000193 ^ str.length;
-    for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c, 2246822519); }
-    return (a >>> 0).toString(36) + (b >>> 0).toString(36);
-  }
+  const hash = bookValueHash;
   // Stamp the pieces that changed since the last look. Does nothing until sync is turned on.
   function stamp(){
     var s = loadSync(); if (!s || typeof S === 'undefined') return false;
     var f = flatten(S), now = Date.now(), changed = false;
-    Object.keys(f).forEach(function(k){ var h = hash(JSON.stringify(f[k])); if (s.h[k] !== h) { s.h[k] = h; s.t[k] = now; changed = true; } });
+    Object.keys(f).forEach(function(k){
+      var h = hash(JSON.stringify(f[k]));
+      if(s.h[k]===h)return;
+      // A stock Admin refresh is not a new local edit. Preserve the old time
+      // so a more recent teacher edit from another device still wins.
+      const id=k.endsWith(',"content"]') ? JSON.parse(k).at(-2)?.[1] : null;
+      const refresh=ADMIN_V6[id] && ADMIN_V6[id]===s.h[k] && s.t[k]!=null && f[k]===adminDefault(id).content;
+      if(!refresh)s.t[k]=now;
+      s.h[k]=h;changed=true;
+    });
     Object.keys(s.h).forEach(function(k){ if (!(k in f) && s.h[k] !== '-') { s.h[k] = '-'; s.t[k] = now; changed = true; } });
     if (changed) storeSync(s);
     return changed;
