@@ -1256,7 +1256,7 @@ button.curr-proj-card{padding-right:36px}
  .editor-body{padding:18px}
 }
 @media screen and (max-width:680px){
- #canvas:not(:has(#curr-wrap)){padding:18px 14px!important}
+  #canvas:not(:has(#curr-wrap)):not(.admin-canvas){padding:18px 14px!important}
  #sb{padding-top:53px}
  #topbar{padding:0 9px 0 5px;gap:5px;height:54px}
  #hbg{padding:7px}
@@ -1278,6 +1278,90 @@ button.curr-proj-card{padding-right:36px}
  #logo svg{display:none}
  #logo{font-size:1rem}
  #tb-right button,#tb-right #sync-btn{min-width:34px;padding:5px}
+}
+</style>
+<style>
+/* Admin reading view */
+.admin-tabs .tab-pill{padding-inline:10px;flex:none}
+.admin-menu,.admin-tabs.compact .tab-pill,.admin-index select{display:none}
+.admin-menu,.admin-index select{min-width:0;width:100%;font:600 1rem var(--ui);color:var(--text);background:white;padding:8px 10px;border:1px solid var(--br2);border-radius:7px}
+.admin-tabs.compact .admin-menu{display:block;flex:1;margin:5px 4px 5px 14px}
+.admin-tabs .tab-add{justify-content:center;min-width:40px;font-size:1.25rem}
+#canvas.admin-canvas{container-type:inline-size;padding:0 clamp(14px,3.125vw,40px) 32px!important}
+.admin-shell{max-width:1140px;margin:auto;padding-top:clamp(18px,4cqw,32px);color:var(--text);overflow-wrap:anywhere}
+.admin-header,.admin-unit-head,.admin-binders{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-header{margin-bottom:20px}
+.admin-header h1{font:700 clamp(1.65rem,4cqw,2.2rem)/1.12 var(--title);letter-spacing:-.65px;margin:5px 0 0}
+.admin-kicker,.admin-index h2{font:700 .72rem/1.3 var(--ui);letter-spacing:1.2px;color:var(--gold);text-transform:uppercase}
+.admin-edit,.admin-binders a,.admin-open-unit{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;font:650 .86rem var(--ui);border-radius:7px;color:var(--gd);background:white;border:1px solid var(--br2);min-height:40px;padding:0 15px;cursor:pointer;text-decoration:none}
+.admin-edit:hover,.admin-binders a:hover,.admin-open-unit:hover,.admin-index button:hover{background:var(--gg);color:var(--gd)}
+.admin-shell svg{width:16px;height:16px}
+.admin-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(178px,21cqw,230px);gap:3cqw;align-items:start}
+.admin-index{grid-column:2;grid-row:1;position:sticky;top:0;max-height:calc(100dvh - 175px);overflow:auto;border-left:1px solid var(--br2);padding:4px 0 4px 12px}
+.admin-index h2{margin:4px 9px 10px}
+.admin-index button{display:block;text-align:left;width:100%;border:none;border-radius:6px;background:none;padding:8px 9px;cursor:pointer;color:var(--mid);font:600 .85rem/1.35 var(--ui);overflow-wrap:anywhere}
+.admin-article{grid-column:1;grid-row:1;min-width:0;padding:clamp(20px,3.2cqw,38px);background:white;border:1px solid var(--br);border-radius:13px;box-shadow:var(--shade);font:400 1rem/1.62 var(--ui);color:var(--mid)}
+.admin-layout:not(:has(.admin-index)) .admin-article{grid-column:1/-1;max-width:840px;width:100%}
+.admin-article p{margin:0 0 .72em}
+.admin-article h2{font:700 1.3rem/1.3 var(--title);color:var(--text);margin:0 0 13px;letter-spacing:-.25px}
+.admin-article h3{font:700 1rem/1.4 var(--ui);color:var(--text);margin:1.2em 0 .4em}
+.admin-article .admin-group{font:700 .8rem/1.5 var(--ui);color:var(--gold);letter-spacing:.5px;margin-bottom:6px}
+.admin-section:has(.admin-group)+.admin-section{margin-top:0;padding-top:0;border:none}
+.admin-article .admin-definition{margin:.6em 0}
+.admin-definition strong{color:var(--text)}
+.admin-shell .editor-body{overflow-x:auto}
+.admin-shell .editor-toolbar{margin-inline:0;padding-inline:6px}
+.admin-shell .admin-finish{margin:12px 0 0 auto;display:flex}
+.admin-article ul,.admin-article ol{padding-left:1.35em;margin:.6em 0 1em}
+.admin-article li{padding-left:.2em;margin:.28em 0}
+.admin-article li::marker{font-weight:700;color:var(--gold)}
+.admin-source{font:700 .8rem/1.5 var(--ui);color:var(--gold);letter-spacing:.45px}
+.admin-article .admin-meta{font-size:.91rem;color:var(--dim)}
+.admin-lead{font-weight:650}
+.admin-anchor{scroll-margin-top:12px}
+.admin-section{border-top:1px solid var(--br);margin-top:24px;padding-top:24px}
+.admin-section:first-child{border:none;padding-top:0;margin-top:0}
+.admin-binders{justify-content:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.admin-binders a{background:var(--gold);color:white;border-color:var(--gold)}
+.admin-unit{border:1px solid var(--br);border-radius:9px;margin-top:14px;padding:0 15px 7px}
+.admin-unit-head{padding:6px 0;border-bottom:1px solid var(--br);margin-bottom:5px}
+.admin-unit-head h3{margin:0;font-size:.92rem}
+.admin-open-unit{background:none;font-size:.82rem;min-height:36px;padding:0 5px;border:none}
+.admin-tier{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:5px 0;align-items:baseline;line-height:1.45}
+.admin-tag{font:700 .76rem/1.8 var(--ui);color:var(--gd);background:var(--gg);border-radius:5px;min-width:36px;text-align:center;padding:0 6px}
+.admin-tag[data-tier=T2]{background:#e6f0fc;color:#234f86}
+.admin-tag[data-tier=T3]{background:#f1ebfa;color:#67478d}
+.admin-tag[data-tier=WC],.admin-tag[data-tier="Wild Card"]{background:#fcf0d8;color:#804d0b}
+.admin-table{margin:14px 0;max-width:100%;overflow-x:auto;border:1px solid var(--br);border-radius:8px}
+.admin-table table{width:100%;border-spacing:0;font:400 .94rem/1.45 var(--ui);font-variant-numeric:tabular-nums;color:var(--mid);text-align:left;overflow-wrap:normal}
+.admin-table th,.admin-table td{padding:9px 12px;text-align:left}
+.admin-table thead th{background:var(--gg);color:var(--gd);font-size:.85rem}
+.admin-table tbody tr+tr>*{border-top:1px solid var(--br)}
+.admin-table tbody th{color:var(--text);font-weight:650}
+.admin-table .admin-lunch{background:#fdf6e7}
+.admin-notice,.admin-section.admin-caution{background:#fff7e6;color:#72490b;border:1px solid #ebd6a9;border-radius:8px;font-size:.94rem;line-height:1.5;padding:14px 16px;margin-bottom:18px}
+.admin-rich img{max-width:100%;height:auto}
+.admin-rich pre{white-space:pre-wrap}
+.admin-article :last-child{margin-bottom:0}
+@container (max-width:740px){
+  .admin-header{margin-bottom:12px}
+  .admin-layout{display:flex;align-items:stretch;flex-direction:column;gap:6px}
+  .admin-index{border:none;background:var(--bg);padding:6px 0 9px;z-index:1;max-height:none;overflow:visible}
+  .admin-index h2,.admin-index button{display:none}
+  .admin-index select{display:block}
+  .admin-anchor{scroll-margin-top:calc(3rem + 20px)}
+}
+@container (max-width:470px){
+  .admin-article{font-size:.96rem;padding:16px}
+  .admin-article h2{font-size:1.15rem}
+  .admin-binders a,.admin-edit{padding:0 10px}
+  .admin-unit{padding-inline:10px}
+  .admin-unit-head{gap:6px}
+  .admin-unit-head h3{font-size:.86rem}
+  .admin-tier{gap:7px}
+  .admin-tag{min-width:30px;font-size:.72rem}
+  .admin-table table{font-size:.85rem}
+  .admin-table th,.admin-table td{padding:9px 6px}
 }
 </style>
 </head>
@@ -3019,10 +3103,14 @@ function showPageMenu(anchorEl, ch, page) {
 // --- TAB BAR (chapters/projects) ---------------------------------
 function buildTabBar() {
   var bar = document.getElementById('tab-bar');
+  bar._stopAdminTabs?.();bar._stopAdminTabs=null;
   bar.innerHTML = '';
   var meta = bm(curTab);
+  var ch = (curSec === 'chapter' && curChapter) ? findChapter(curChapter) : null;
+  var admin=ch?.parent==='admin'&&ch.id!=='ch-t1';
+  bar.classList.toggle('admin-tabs',admin);
   bar.style.display = curSec==='curriculum'?'none':'flex';
-  document.getElementById('notes-btn').hidden=curSec!=='curriculum';
+  document.getElementById('notes-btn').hidden=curSec!=='curriculum'&&!admin;
   bar.style.setProperty('--rc', meta.color);
 
   function pill(label, on, onclick) {
@@ -3041,11 +3129,9 @@ function buildTabBar() {
     bar.appendChild(c);
   }
 
-  pill('Notes', curSec === 'notes', function(){ openSection('notes'); });
-
-  var ch = (curSec === 'chapter' && curChapter) ? findChapter(curChapter) : null;
+  if(!admin)pill('Notes', curSec === 'notes', function(){ openSection('notes'); });
   if (!ch) return;
-  crumb('\u2190 ' + ch.label);
+  if(!admin)crumb('\u2190 ' + ch.label);
 
   // Ramhaus has two views instead of pages: the wheel and its planning notes
   if (ch.id === 'ch-t1') {
@@ -3056,8 +3142,26 @@ function buildTabBar() {
   }
 
   if (!ch.pages) ch.pages = [];
+  function selectPage(id){
+    curPage=id;buildTabBar();renderCanvas();
+    if(admin){
+      document.getElementById('canvas').scrollTop=0;
+      const active=bar.querySelector('.tab-pill.on');
+      const next=active?.offsetWidth?active:bar.querySelector('select');
+      next?.focus({preventScroll:true});
+    }
+  }
+  if(admin&&ch.pages.length){
+    const menu=el('select','admin-menu');
+    menu.setAttribute('aria-label',ch.label+' pages');
+    for(const p of ch.pages)menu.add(new Option(p.label,p.id));
+    menu.value=curPage;
+    menu.onchange=()=>selectPage(menu.value);
+    bar.appendChild(menu);
+  }
   ch.pages.forEach(function(page) {
-    pill(page.label, curPage === page.id, function(){ curPage = page.id; buildTabBar(); renderCanvas(); });
+    const btn=pill(page.label,curPage===page.id,()=>selectPage(page.id));
+    if(admin&&curPage===page.id)btn.setAttribute('aria-current','page');
   });
   var addPg = el('button', 'tab-add'); addPg.title = 'Add page'; addPg.appendChild(tx('+'));
   addPg.onclick = addPage;
@@ -3067,6 +3171,18 @@ function buildTabBar() {
     var more = el('button', 'tab-add'); more.title = 'Rename, move or delete this page'; more.appendChild(tx('\u22ee'));
     more.onclick = function(e){ e.stopPropagation(); showPageMenu(more, ch, page); };
     bar.appendChild(more);
+  }
+  if(admin){
+    // Fall back to a labeled page picker when the real tab names don't fit.
+    const fit=()=>{
+      bar.classList.remove('compact');
+      if(bar.scrollWidth>bar.clientWidth+1)bar.classList.add('compact');
+    };
+    fit();
+    const observer=new ResizeObserver(fit);
+    observer.observe(bar);
+    document.fonts?.addEventListener('loadingdone',fit);
+    bar._stopAdminTabs=()=>{observer.disconnect();document.fonts?.removeEventListener('loadingdone',fit)};
   }
 }
 
@@ -3080,6 +3196,7 @@ function addPage() {
   ch.pages.push(page);
   curPage = page.id;
   save(); buildTabBar(); renderCanvas();
+  if(ch.parent==='admin')document.querySelector('.admin-edit')?.click();
 }
 
 // --- CANVAS ROUTER ------------------------------------------------
@@ -7194,6 +7311,238 @@ function renderRamhausNotes(cv, meta, ch) {
   cv.appendChild(wrap);
 }
 
+// Reading mode is a view of the current page. Only the regular editor writes to the book.
+function adminNode(parent,tag,cls='',text=''){
+  const node=el(tag,cls);
+  node.textContent=text;parent.appendChild(node);return node;
+}
+function adminTable(parent,labels,rows){
+  const frame=adminNode(parent,'div','admin-table');
+  const table=adminNode(frame,'table'),head=table.createTHead().insertRow();
+  for(const label of labels)adminNode(head,'th','',label).scope='col';
+  const body=table.createTBody();
+  for(const cells of rows){
+    const tr=body.insertRow();
+    if(cells[0]==='LUNCH')tr.className='admin-lunch';
+    cells.forEach((s,i)=>{
+      const cell=adminNode(tr,i?'td':'th','',s);
+      if(!i)cell.scope='row';
+    });
+  }
+  return body;
+}
+function adminPageContent(article,page){
+  const raw=page.content||'',kind=page.id;
+  let lines=raw.split(/\r?\n/);
+  if(/<\/?[a-z][^>]*>/i.test(raw)){
+    // The existing editor stores plain seed lines as paragraphs on the first edit.
+    // Reuse that outline when possible. Keep custom formatted documents intact.
+    const template=el('template');template.innerHTML=raw;
+    const nodes=[...template.content.childNodes];
+    const simple=kind.startsWith('p-syl-')&&nodes.every(node=>node.nodeType===3?!node.textContent.trim():
+      node.nodeName==='HR'||(node.nodeName==='P'&&!node.querySelector(':not(br)')&&
+      (!node.querySelector('br')||!node.textContent.trim())&&node.hasAttribute('style')===!!node.textContent.trim()&&
+      (!node.style.color||/^var\(--(text|gold|mid)\)$/.test(node.style.color))&&
+      (!node.style.fontSize||['1.2rem','0.95rem'].includes(node.style.fontSize))&&
+      [...node.style].every(k=>['margin','margin-top','margin-bottom','margin-left','margin-right','padding-left','line-height','color','font-size','font-weight','letter-spacing'].includes(k))));
+    if(!simple){
+      const rich=adminNode(article,'div','admin-rich');
+      template.content.querySelectorAll('script,style,object,embed,iframe,link,meta,base').forEach(n=>n.remove());
+      template.content.querySelectorAll('*').forEach(n=>{
+        for(const attr of [...n.attributes]){
+          if(/^on|^(id|name|contenteditable|autofocus|srcdoc|form|formaction)$/i.test(attr.name)||
+             /^\s*javascript:/i.test(attr.value))n.removeAttribute(attr.name);
+        }
+        if(n.matches('input,button,textarea,select'))n.disabled=true;
+        if(n.matches('a'))n.rel='noopener noreferrer';
+      });
+      rich.append(template.content);
+      for(const h of rich.querySelectorAll('h1,h2,h3,p')){
+        if(h.matches('p')&&!(h.style.fontSize==='1.2rem'&&h.style.fontWeight==='700'))continue;
+        h.classList.add('admin-anchor');
+      }
+      for(const t of [...rich.querySelectorAll('table')]){
+        const shell=el('div','admin-table');t.replaceWith(shell);shell.appendChild(t);
+      }
+      return;
+    }
+    lines=nodes.filter(n=>n.nodeType===1).map(n=>n.nodeName==='HR'?'---':
+      ' '.repeat(Math.min(50,Math.round((parseFloat(n.style.paddingLeft)||0)/7)))+n.textContent);
+  }
+  const overview=kind==='p-syl-overview',bells=kind==='p-syl-bells',year=kind==='p-syl-year';
+  const official=kind==='p-syl-official';
+  const tidy=s=>s.replace(/\s+--\s+/g,' — ').replace(/\s+->\s+/g,' → ');
+  const caption=s=>s.replace(/\s*[:：]$/,'').replace(/\s+/g,' ');
+  const bell=/^(P[\d,]+(?:\/RALLY)?|OH|LUNCH)\s+(\d{1,2}:\d\d)\s*[-–]\s*(\d{1,2}:\d\d)\s+\((\d+)\)$/;
+  const paired=/^(Unit \d+ .+?) \/ (Unit \d+ .+)$/i;
+  const grade=/^([ABCDF])\s+(\d+-\d*)\s+(.+?)\s+\(([^)]+%)\)$/;
+  const rubric=/^(.+?)\s+--\s+([^/]+) \/ ([^/]+) \/ ([^/]+) \/ ([^/]+)$/;
+  let section=article,group=null,body=null,lastIndent=0;
+  const clean=i=>(lines[i]||'').trim();
+  function heading(label,short){
+    if(section!==article&&section.childElementCount===1)section.firstElementChild.classList.add('admin-group');
+    section=adminNode(article,'section','admin-section');
+    const h=adminNode(section,'h2','admin-anchor',tidy(caption(label)));
+    if(short)h.dataset.short=caption(short);
+    return h;
+  }
+  function makeUnitLink(target,n){
+    const id='u'+Number(n);
+    const course=(S.curriculum||CURRICULUM).find(c=>c.units.some(u=>u.id===id));
+    if(!course)return;
+    const b=adminNode(target,'button','admin-open-unit','Open unit');
+    b.type='button';b.append(bookIcon('forward'));b.setAttribute('aria-label','Open unit '+n);
+    b.onclick=()=>{currUnitView='projects';openUnit(course.id,id)};
+  }
+  function collect(i,pattern){
+    const rows=[];
+    while(pattern.test(clean(i)))rows.push(clean(i++).match(pattern).slice(1).map(s=>s.trim()));
+    return rows;
+  }
+  if(!raw.trim()){adminNode(article,'p','','Choose Edit to add content to this page.');return}
+  for(let i=0;i<lines.length;i++){
+    const s=clean(i),indent=lines[i].length-lines[i].trimStart().length;
+    if(!s||/^([=═─-])\1{2,}$/.test(s)){body=group=null;continue}
+    if(i===0&&/^p-syl-/.test(kind)&&s===s.toUpperCase()&&s.length<100){
+      adminNode(article,'p','admin-source',tidy(s));
+      continue;
+    }
+    if(bells&&bell.test(clean(i+1))){
+      const label=caption(s);
+      heading(label,label.split(' (')[0]);
+      const rows=collect(i+1,bell);
+      adminTable(section,['Period','Start','End','Min'],rows);
+      i+=rows.length;body=group=null;continue;
+    }
+    if(year&&paired.test(s)){
+      const rows=collect(i,paired);
+      adminTable(section,['Beginner','Advanced'],rows);
+      i+=rows.length-1;body=group=null;continue;
+    }
+    if(official&&/^Tier\s*\|/.test(s)){
+      const cells=line=>line.split('|').map(a=>a.trim());
+      const heads=cells(s),rows=[];
+      while(clean(i+1).includes('|')&&cells(clean(i+1)).length===heads.length)rows.push(cells(clean(++i)));
+      adminTable(section,heads,rows);body=group=null;continue;
+    }
+    if(official&&(grade.test(s)||rubric.test(s))){
+      const grades=grade.test(s),rows=collect(i,grades?grade:rubric);
+      adminTable(section,grades?['Grade','Points','Description','Percent']:['Criterion','4','3','2','1'],rows);
+      i+=rows.length-1;body=group=null;continue;
+    }
+    const unit=overview&&s.match(/^UNIT\s+(\d+):\s*(.+)$/i);
+    if(unit){
+      group=adminNode(section,'div','admin-unit');
+      const top=adminNode(group,'div','admin-unit-head');
+      adminNode(top,'h3','',s);makeUnitLink(top,unit[1]);body=null;continue;
+    }
+    const tier=s.match(/^(T[123]|WC|Wild Card)\s+(?:--\s*)?(.+)$/);
+    if(tier){
+      const row=adminNode(group||section,'div','admin-tier');
+      adminNode(row,'span','admin-tag',tier[1]).dataset.tier=tier[1];
+      body=adminNode(row,'div','',tidy(tier[2]));lastIndent=indent;continue;
+    }
+    const lead=s.match(/^([A-Z][A-Z &]+)\s+--\s+(.+)$/);
+    const special=/^(DRAW \+ PAINT [1-4]\b|INTRO: ONBOARDING|THE 3 N's\b|TWO TRACKS:|HOW THE CLASS WORKS|MY RULES|NOTE \(for me|[123]\) [A-Z]|UNIT STRUCTURE|4 CORE PRINCIPLES)/.test(s);
+    const caps=/[A-Z]{3}/.test(s)&&s.toUpperCase()===s;
+    const title=/^[A-Z][A-Z '/&0-9]+(?:\s*\(.+\))?:$/.test(s);
+    if(!indent&&(special||title||caps||lead||/^CONSEQUENCES:/.test(s))){
+      const short=s.split(/\s+\(|\s+--\s+|:\s+/)[0];
+      if(lead&&kind==='p-syl-philosophy'){
+        heading(lead[1]);adminNode(section,'p','admin-lead',lead[2]);
+      }else if(/^TWO TRACKS:/.test(s)){
+        heading('Two tracks');adminNode(section,'p','',s.slice(11).trim());
+      }else{
+        heading(s,short);
+      }
+      if(/^NOTE \(for me|^CONSEQUENCES/.test(s))section.classList.add('admin-caution');
+      group=body=null;continue;
+    }
+    if(year&&/^Draw \+ Paint \d: /.test(s)){
+      const split=s.indexOf(': ');
+      adminNode(section,'h3','',s.slice(0,split));
+      const list=adminNode(section,'ul','admin-year');
+      for(const item of s.slice(split+2).split(' · '))adminNode(list,'li','',item);
+      body=group=null;continue;
+    }
+    if(lead){
+      body=adminNode(section,'p','admin-definition');
+      adminNode(body,'strong','',lead[1]);
+      body.append(' — '+tidy(lead[2]));
+    }else if(/^(?:·|→|\d+\.)\s/.test(s)){
+      const numbered=/^\d/.test(s);
+      let list=section.lastElementChild;
+      if(!list?.matches(numbered?'ol':'ul'))list=adminNode(section,numbered?'ol':'ul');
+      body=adminNode(list,'li','',tidy(s.replace(/^(?:·|→|\d+\.)\s+/,'')));
+      if(numbered)body.value=parseInt(s,10);
+    }else if(/^(Weeks? \d+.*→|Tier [1-3] --|Art = Communication$)/.test(s)||indent&&title){
+      adminNode(section,'h3','',tidy(caption(s)));body=null;
+    }else if(body&&kind.startsWith('p-syl-')&&((indent===lastIndent&&!overview&&!year&&!/[.!?]$/.test(body.textContent.trim())&&!/^(?:Scale|Tier \d|Source|Days? \d|Week \d)/.test(s))||indent>lastIndent)){
+      body.append(' '+tidy(s));
+    }else{
+      body=adminNode(group||section,'p',/^Source:|^From the UNIT GUIDES/.test(s)?'admin-meta':'',tidy(s));
+    }
+    lastIndent=indent;
+  }
+}
+function renderAdminPage(cv,ch,page){
+  cv.classList.add('admin-canvas');cv.scrollTop=0;
+  const wrap=adminNode(cv,'div','admin-shell');
+  const top=adminNode(wrap,'header','admin-header');
+  const intro=adminNode(top,'div');
+  adminNode(intro,'div','admin-kicker','Admin   /   '+ch.label);
+  adminNode(intro,'h1','',page.label);
+  const edit=adminNode(top,'button','admin-edit','Edit');edit.type='button';edit.prepend(bookIcon('edit'));
+  let editor=null;
+  function read(){
+    const layout=adminNode(wrap,'div','admin-layout');
+    const nav=adminNode(layout,'nav','admin-index');
+    nav.setAttribute('aria-label','Sections in '+page.label);
+    const article=adminNode(layout,'article','admin-article');
+    if(page.id==='p-syl-sub'){
+      const quick=adminNode(article,'div','admin-binders');
+      for(const n of [4,14]){
+        const a=adminNode(quick,'a','','Unit '+n+' binder');
+        a.href='#binder/'+n;a.prepend(bookIcon('binder'));
+        a.onclick=e=>{if(location.hash===a.hash){e.preventDefault();openCheckLink()}};
+      }
+    }
+    if(page.id==='p-syl-bells'&&/2025[-–]2026/.test(page.content)){
+      adminNode(article,'div','admin-notice','2025–26 reference. Confirm the current bell schedule before using these times.');
+    }
+    adminPageContent(article,page);
+    const anchors=[...article.querySelectorAll('.admin-anchor')].filter(h=>h.textContent.trim());
+    if(anchors.length<2){nav.remove();return}
+    adminNode(nav,'h2','','On this page');
+    const select=adminNode(nav,'select');select.setAttribute('aria-label','Jump to section');
+    select.add(new Option('Jump to section',''));
+    const jump=h=>{
+      h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'start'});
+    };
+    anchors.forEach((h,i)=>{
+      const label=(h.dataset.short||h.textContent).replace(/\b[A-Z]{2,}(?:['’][A-Z]+)?\b/g,word=>word[0]+word.slice(1).toLowerCase());
+      const b=adminNode(nav,'button','',label);b.type='button';b.onclick=()=>jump(h);
+      select.add(new Option(label,String(i)));
+    });
+    select.onchange=()=>{if(select.value!=='')jump(anchors[Number(select.value)]);select.value=''};
+  }
+  edit.onclick=()=>{
+    if(editor){
+      editor.wrap.remove();editor=null;
+      edit.replaceChildren(bookIcon('edit'),'Edit');read();
+    }else{
+      wrap.querySelector('.admin-layout').remove();
+      edit.replaceChildren(bookIcon('done'),'Done');
+      editor=buildEditor('Write anything here…',textToHtml(page.content||''),html=>{page.content=html;save()});
+      wrap.appendChild(editor.wrap);
+      const finish=adminNode(editor.wrap,'button','admin-edit admin-finish','Done editing');
+      finish.type='button';finish.onclick=()=>{edit.click();edit.focus({preventScroll:true})};
+      editor.body.focus({preventScroll:true});
+    }
+    cv.scrollTop=0;
+  };
+  read();
+}
 function renderChapterPage(cv,meta,box) {
   var ch = curChapter ? findChapter(curChapter) : null;
   if (!ch) return;
@@ -7212,6 +7561,10 @@ function renderChapterPage(cv,meta,box) {
     var wrap2 = el('div',''); wrap2.style.maxWidth = '720px';
     var empty = el('div','pg-sub'); empty.appendChild(tx('No pages yet -- tap + above to add one.'));
     wrap2.appendChild(empty); cv.appendChild(wrap2); return;
+  }
+  if(ch.parent==='admin'){
+    renderAdminPage(cv,ch,page);
+    return;
   }
 
   var wrap = el('div','');
