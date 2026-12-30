@@ -1256,7 +1256,7 @@ button.curr-proj-card{padding-right:36px}
  .editor-body{padding:18px}
 }
 @media screen and (max-width:680px){
-  #canvas:not(:has(#curr-wrap)):not(.admin-canvas){padding:18px 14px!important}
+  #canvas:not(:has(#curr-wrap)):not(.admin-canvas):not(.rh-canvas){padding:18px 14px!important}
  #sb{padding-top:53px}
  #topbar{padding:0 9px 0 5px;gap:5px;height:54px}
  #hbg{padding:7px}
@@ -1365,6 +1365,40 @@ button.curr-proj-card{padding-right:36px}
   .admin-tag{min-width:30px;font-size:.72rem}
   .admin-table table{font-size:.85rem}
   .admin-table th,.admin-table td{padding:9px 6px}
+}
+</style>
+<style>
+/* Ramhaus responds to the workspace remaining after the sidebar and tabs. */
+#canvas.rh-canvas{container-type:size;min-height:0;padding:0;overflow:auto}
+.rh-stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,34cqw,430px);min-height:100%;max-width:1260px;margin:auto}
+.rh-wheel{padding:16px 12px 14px;text-align:center;min-width:0}
+.rh-wheel .pg-h1{font-size:1.85rem;line-height:1.08}
+.rh-wheel .pg-sub{margin-bottom:5px}
+.rh-dial{position:relative;margin:auto;width:min(100%,640px,max(350px,100cqh - 156px))}
+.rh-dial canvas{width:100%;height:auto;display:block;cursor:pointer;touch-action:none}
+.rh-tooltip{position:absolute;z-index:2;pointer-events:none;width:min(230px,94%);background:white;color:var(--mid);box-shadow:0 3px 15px #172f4033;border:1px solid var(--br2);border-radius:9px;padding:9px 12px;text-align:left;font:400 .82rem/1.45 var(--ui)}
+.rh-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 14px;margin:6px auto;color:var(--mid);font-size:.75rem}
+.rh-hint{color:var(--dim);font-size:.75rem;line-height:1.4}
+.rh-info{border-left:1px solid var(--br);padding:26px;display:flex;flex-direction:column;gap:14px}
+.rh-canvas .editor-toolbar{margin:0;padding-inline:4px;position:static;flex-wrap:wrap;overflow:visible}
+.rh-canvas .editor-body{min-height:145px;overflow-x:auto;overflow-wrap:anywhere}
+.rh-canvas .rh-links{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.rh-canvas .rh-link{min-width:0;overflow-wrap:anywhere}
+.rh-notes,.rh-content{max-width:860px;margin:auto;padding:24px clamp(14px,4cqw,32px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.rh-notes .pg-sub{margin:0}
+.rh-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px clamp(14px,4cqw,24px);border-bottom:1px solid var(--br);background:var(--s1)}
+.rh-heading button{font:600 .85rem var(--ui);padding:8px 12px;background:var(--s2);color:var(--mid);cursor:pointer;border:1px solid var(--br);border-radius:7px}
+.rh-heading h2{font:700 1.4rem/1.2 var(--title);margin:0;overflow-wrap:anywhere}
+.rh-ring{color:var(--mid);font-size:.8rem;margin-left:auto}
+@container (max-width:775px){
+  .rh-stage{display:block}
+  .rh-info{border:0;border-top:1px solid var(--br);padding:16px clamp(16px,5cqw,36px);gap:8px}
+  .rh-info>div{margin:auto;width:100%;max-width:520px}
+}
+@container (max-width:560px){
+  .rh-heading h2{order:1;width:100%}
+  .rh-wheel{padding-inline:6px}
+  .rh-hint{padding-inline:12px}
 }
 </style>
 </head>
@@ -6842,14 +6876,12 @@ function renderNotes(cv,meta,box) {
 // --- RAMHAUS WHEEL -----------------------------------------------
 function renderRamhaus(cv, meta, box, ch) {
   cv.innerHTML = '';
-  var narrow = window.innerWidth <= 900;
-  cv.style.cssText = narrow ? 'padding:0;overflow-y:auto;display:flex;flex-direction:column'
-                            : 'padding:0;overflow:hidden;display:flex;flex-direction:row;flex:1;height:100%';
+  cv.style.cssText = ''; cv.className='rh-canvas'; cv.scrollTop=0;
+  var stage=el('div','rh-stage');
+  cv.appendChild(stage);
 
   // -- LEFT (top on narrow screens): Wheel panel --
-  var leftPanel = el('div','');
-  leftPanel.style.cssText = (narrow ? 'flex:none;width:100%;' : 'flex:0 0 660px;overflow-y:auto;border-right:1px solid var(--br);')
-    + 'display:flex;flex-direction:column;align-items:center;padding:20px 0 24px';
+  var leftPanel = el('div','rh-wheel');
 
   var title = el('div','pg-h1');
   title.style.color = meta.color;
@@ -6860,19 +6892,17 @@ function renderRamhaus(cv, meta, box, ch) {
   leftPanel.appendChild(sub);
 
   // Canvas container
-  var wheelWrap = el('div','');
-  wheelWrap.style.cssText = 'position:relative;width:100%;max-width:580px;margin:0 auto';
+  var wheelWrap = el('div','rh-dial');
   var wheelCanvas = document.createElement('canvas');
-  wheelCanvas.style.cssText = 'display:block;width:100%;cursor:pointer';
+  wheelCanvas.setAttribute('aria-label','Ramhaus teaching wheel');
   wheelWrap.appendChild(wheelCanvas);
-  var tooltip = el('div','');
-  tooltip.style.cssText = 'position:absolute;background:var(--s2);border:1px solid var(--br2);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--text);max-width:215px;pointer-events:none;opacity:0;transition:opacity 0.15s;z-index:99;line-height:1.5;box-shadow:0 2px 12px rgba(0,0,0,.4)';
+  var tooltip = el('div','rh-tooltip');
+  tooltip.hidden=true;
   wheelWrap.appendChild(tooltip);
   leftPanel.appendChild(wheelWrap);
 
   // Legend
-  var legend = el('div','');
-  legend.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:10px 16px 2px;font-size:11px;color:var(--mid)';
+  var legend = el('div','rh-legend');
   var legendItems = [
     {color:'#1a3d6b',label:'Ways of Working'},
     {color:'#7a3020',label:'Mediums'},
@@ -6887,16 +6917,14 @@ function renderRamhaus(cv, meta, box, ch) {
   });
   leftPanel.appendChild(legend);
 
-  var hint = el('div','');
-  hint.style.cssText = 'font-size:10px;color:var(--dim);text-align:center;margin:4px 0 2px';
-  hint.textContent = 'Drag any ring to rotate it · Drag white handles on outer ring to resize · Hover for details';
+  var hint = el('div','rh-hint');
+  hint.textContent = 'Tap a section to open it. Drag a ring to rotate or a white handle to resize.';
   leftPanel.appendChild(hint);
 
-  cv.appendChild(leftPanel);
+  stage.appendChild(leftPanel);
 
   // -- RIGHT: quick info panel (notes are now their own tab) --
-  var rightPanel = el('div','');
-  rightPanel.style.cssText = 'flex:1;overflow-y:auto;padding:24px 28px;display:flex;flex-direction:column;gap:14px;min-width:0';
+  var rightPanel = el('div','rh-info');
 
   var rnTitle = el('div','dj-label'); rnTitle.textContent = 'The Approach';
   rightPanel.appendChild(rnTitle);
@@ -6906,17 +6934,17 @@ function renderRamhaus(cv, meta, box, ch) {
   blurb.innerHTML = 'Ramhaus is the Bauhaus-inspired wheel behind the curriculum: an overview of everything it offers.<br><br>Click a segment to open it: mediums jump to their units, and the other rings list the projects that cover them. Each segment also keeps its own goals and notes.<br><br>The units themselves are under <b>Art Curriculum</b> in the sidebar.';
   rightPanel.appendChild(blurb);
 
-  cv.appendChild(rightPanel);
+  stage.appendChild(rightPanel);
 
   // -- Init wheel on the canvas --
-  var SIZE = 580;
+  var R_CORE=72,R_EL_I=75,R_EL_O=147,R_MED_I=150,R_MED_O=238,R_OUT_I=241,R_OUT_O=294;
+  var SIZE = 2*(R_OUT_O+8); // Leave the full outer stroke and a clear margin on all sides.
   wheelCanvas.width = SIZE*2; wheelCanvas.height = SIZE*2;
   var wCtx = wheelCanvas.getContext('2d');
   wCtx.scale(2,2);
   var wcx=SIZE/2, wcy=SIZE/2;
   var GAP=0.015;
 
-  var R_CORE=72,R_EL_I=75,R_EL_O=147,R_MED_I=150,R_MED_O=238,R_OUT_I=241,R_OUT_O=294;
   var rotEl=0,rotMed=0,rotOut=0;
 
   var outerData=[
@@ -6995,20 +7023,25 @@ function renderRamhaus(cv, meta, box, ch) {
       wCtx.restore();return;
     }
     var mid=(seg.startAngle+seg.endAngle)/2;
-    var arcLen=(seg.endAngle-seg.startAngle)*(seg.r1+seg.r2)/2;
-    if(arcLen<26)return;
-    var lr=(seg.r1+seg.r2)/2;
-    var lx=wcx+lr*Math.cos(mid),ly=wcy+lr*Math.sin(mid);
-    wCtx.save();wCtx.translate(lx,ly);
+    var radius=(seg.r1+seg.r2)/2;
+    wCtx.save();
+    wCtx.translate(wcx+radius*Math.cos(mid),wcy+radius*Math.sin(mid));
     var rot=mid+Math.PI/2;
-    if(rot>Math.PI*.5&&rot<Math.PI*1.5)rot-=Math.PI;
-    wCtx.rotate(rot);
-    var bh=seg.r2-seg.r1,fs=bh>65?11:bh>42?10:9;
-    wCtx.font='500 '+fs+'px sans-serif';wCtx.fillStyle=seg.textColor;
+    wCtx.rotate(Math.cos(rot)<0 ? rot-Math.PI : rot);
+    wCtx.fillStyle=seg.textColor;
     wCtx.textAlign='center';wCtx.textBaseline='middle';
-    var words=seg.label.split(' ');
-    if(arcLen<55||words.length===1){wCtx.fillText(seg.label,0,0);}
-    else{var lines=wrapLines(words,arcLen*.82);var lh=fs+2.5,th=lines.length*lh;lines.forEach(function(l,i){wCtx.fillText(l,0,-th/2+i*lh+lh/2);});}
+    // Wrap within the narrowest part of the text block and leave room for handles.
+    var outer=seg.r2===R_OUT_O;
+    var halfAngle=(seg.endAngle-seg.startAngle)/2;
+    var words=seg.label.split(' '),lines,lh,limit;
+    for(var fs=outer?14:seg.r1===R_EL_I?13:15;fs>=9;fs--){
+      wCtx.font='500 '+fs+'px sans-serif';
+      lh=fs+2;
+      limit=Math.min(outer?145:135,2*(radius-lh)*Math.tan(halfAngle)-(outer?24:5));
+      lines=wrapLines(words,limit);
+      if(lines.length*lh<=seg.r2-seg.r1-4 && lines.every(l=>wCtx.measureText(l).width<=limit))break;
+    }
+    lines.forEach((l,i)=>wCtx.fillText(l,0,(i-(lines.length-1)/2)*lh,limit));
     wCtx.restore();
   }
   function drawHandles(){
@@ -7073,85 +7106,77 @@ function renderRamhaus(cv, meta, box, ch) {
   }
   function wToC(e){
     var rect=wheelCanvas.getBoundingClientRect(),sc=SIZE/rect.width;
-    var ex=e.touches?e.touches[0].clientX:e.clientX;
-    var ey=e.touches?e.touches[0].clientY:e.clientY;
-    return[(ex-rect.left)*sc,(ey-rect.top)*sc];
+    return [(e.clientX-rect.left)*sc,(e.clientY-rect.top)*sc];
   }
 
-  wheelCanvas.addEventListener('mousedown',function(e){
-    var c=wToC(e),mx=c[0],my=c[1];
-    var dh=wGetHandle(mx,my);
-    if(dh>=0){wState='handle';wDragHdl=dh;wheelCanvas.style.cursor='grabbing';e.preventDefault();return;}
-    var zone=wGetZone(mx,my);
-    if(zone==='el'||zone==='med'||zone==='out'){
-      wState='ring-'+zone;wDragStartA=Math.atan2(my-wcy,mx-wcx);
-      wDragStartR=zone==='el'?rotEl:zone==='med'?rotMed:rotOut;
-      wheelCanvas.style.cursor='grabbing';e.preventDefault();
-    }
-  });
-  wheelCanvas.addEventListener('mousemove',function(e){
-    var c=wToC(e),mx=c[0],my=c[1];
-    if(wState==='handle'){dividers[wDragHdl]=Math.atan2(my-wcy,mx-wcx)-rotOut;tooltip.style.opacity='0';wRebuild(-1);return;}
-    if(wState.indexOf('ring-')===0){
-      var cur=Math.atan2(my-wcy,mx-wcx),delta=cur-wDragStartA;
-      if(wState==='ring-el')rotEl=wDragStartR+delta;
-      else if(wState==='ring-med')rotMed=wDragStartR+delta;
-      else rotOut=wDragStartR+delta;
-      tooltip.style.opacity='0';wRebuild(-1);return;
-    }
-    var dh=wGetHandle(mx,my),zone=wGetZone(mx,my);
-    wheelCanvas.style.cursor=dh>=0?'ew-resize':(zone==='el'||zone==='med'||zone==='out')?'grab':'default';
-    var idx=wGetHov(mx,my);
-    if(idx!==wLastHov){wLastHov=idx;wRebuild(idx);}
-    if(idx>=0){
-      var wr=wheelWrap.getBoundingClientRect();
-      var tx2=e.clientX-wr.left+14,ty2=e.clientY-wr.top+14;
-      if(tx2+225>wr.width)tx2=e.clientX-wr.left-228;
-      tooltip.style.left=tx2+'px';tooltip.style.top=ty2+'px';
-      tooltip.innerHTML=wAllSegs[idx].tip||wAllSegs[idx].label;
-      tooltip.style.opacity='1';
-    } else tooltip.style.opacity='0';
-  });
-  window.addEventListener('mouseup',function(){
-    if(wState!=='idle'){wState='idle';wDragHdl=-1;wheelCanvas.style.cursor='pointer';wRebuild(wLastHov);}
-  });
-  wheelCanvas.addEventListener('mouseleave',function(){
-    if(wState==='idle'){wLastHov=-1;wRebuild(-1);tooltip.style.opacity='0';}
-  });
-  wheelCanvas.addEventListener('touchstart',function(e){
-    var c=wToC(e),mx=c[0],my=c[1];
-    var dh=wGetHandle(mx,my);
-    if(dh>=0){wState='handle';wDragHdl=dh;e.preventDefault();return;}
-    var zone=wGetZone(mx,my);
-    if(zone==='el'||zone==='med'||zone==='out'){
-      wState='ring-'+zone;wDragStartA=Math.atan2(my-wcy,mx-wcx);
-      wDragStartR=zone==='el'?rotEl:zone==='med'?rotMed:rotOut;
-      e.preventDefault();
-    }
-  },{passive:false});
-  wheelCanvas.addEventListener('touchmove',function(e){
-    if(wState==='idle')return;e.preventDefault();
-    var c=wToC(e),mx=c[0],my=c[1];
-    if(wState==='handle'){dividers[wDragHdl]=Math.atan2(my-wcy,mx-wcx)-rotOut;wRebuild(-1);return;}
-    var cur=Math.atan2(my-wcy,mx-wcx),delta=cur-wDragStartA;
-    if(wState==='ring-el')rotEl=wDragStartR+delta;
-    else if(wState==='ring-med')rotMed=wDragStartR+delta;
-    else rotOut=wDragStartR+delta;
+  // Keep dividers in circular order, including when the pointer crosses the angle seam.
+  function moveDivider(index,angle){
+    const turn=Math.PI*2, n=dividers.length, span=.56;
+    const prev=index===0?dividers[n-1]-turn:dividers[index-1];
+    const next=index===n-1?dividers[0]+turn:dividers[index+1];
+    const target=angle-rotOut;
+    const nearest=target+turn*Math.round((dividers[index]-target)/turn);
+    dividers[index]=clamp(nearest,prev+span,next-span);
+  }
+  function hover(e,mx,my){
+    const idx=wGetHov(mx,my), handle=wGetHandle(mx,my);
+    wheelCanvas.style.cursor=handle>=0?'ew-resize':idx<0?'default':idx===0?'pointer':'grab';
+    if(idx!==wLastHov){wLastHov=idx;wRebuild(idx)}
+    tooltip.hidden=idx<0||handle>=0;
+    if(tooltip.hidden)return;
+    const segment=wAllSegs[idx];
+    tooltip.innerHTML=segment.tip||segment.label;
+    const rect=wheelWrap.getBoundingClientRect(),view=cv.getBoundingClientRect();
+    const x=e.clientX-rect.left,y=e.clientY-rect.top;
+    const width=tooltip.offsetWidth,height=tooltip.offsetHeight;
+    const top=Math.max(0,view.top-rect.top),bottom=Math.min(rect.height,view.bottom-rect.top);
+    tooltip.style.left=clamp(x+14+width<=rect.width?x+14:x-width-14,0,rect.width-width)+'px';
+    tooltip.style.top=clamp(y+14+height<=bottom?y+14:y-height-14,top,Math.max(top,bottom-height))+'px';
+  }
+  function clearHover(){
+    tooltip.hidden=true;
+    if(wLastHov!==-1){wLastHov=-1;wRebuild(-1)}
+  }
+  let press=null,tapped=null;
+  wheelCanvas.onpointerdown=e=>{
+    if(press||!e.isPrimary||e.button!==0)return;
+    tapped=null;
+    const [x,y]=wToC(e),zone=wGetZone(x,y);
+    if(zone==='none')return;
+    clearHover();
+    press={id:e.pointerId,x:e.clientX,y:e.clientY,idx:wGetHov(x,y),moved:false};
+    wDragHdl=wGetHandle(x,y);
+    wState=wDragHdl>=0?'handle':zone;
+    wDragStartA=Math.atan2(y-wcy,x-wcx);
+    wDragStartR=zone==='el'?rotEl:zone==='med'?rotMed:rotOut;
+    wheelCanvas.setPointerCapture(e.pointerId);
+  };
+  wheelCanvas.onpointermove=e=>{
+    const [x,y]=wToC(e);
+    if(!press){if(e.pointerType!=='touch')hover(e,x,y);return}
+    if(press.id!==e.pointerId)return;
+    if(!press.moved&&Math.hypot(e.clientX-press.x,e.clientY-press.y)<5)return;
+    press.moved=true;
+    wheelCanvas.style.cursor='grabbing';
+    const angle=Math.atan2(y-wcy,x-wcx),rotation=wDragStartR+angle-wDragStartA;
+    if(wState==='handle')moveDivider(wDragHdl,angle);
+    else if(wState==='el')rotEl=rotation;
+    else if(wState==='med')rotMed=rotation;
+    else if(wState==='out')rotOut=rotation;
     wRebuild(-1);
-  },{passive:false});
-  wheelCanvas.addEventListener('touchend',function(){wState='idle';wDragHdl=-1;wRebuild(-1);});
-
-  // Click -> the segment's page: what it links to in the curriculum, plus its planning notes
-  wheelCanvas.addEventListener('click', function(e) {
-    if (wState !== 'idle') return;
-    var c = wToC(e), mx = c[0], my = c[1];
-    var idx = wGetHov(mx, my);
-    if (idx < 0) return;
-    var seg = wAllSegs[idx];
-    if (!seg) return;
-    openRamhausUnit(cv, meta, box, ch, seg);
-  });
-
+  };
+  function finish(e){
+    if(press?.id!==e.pointerId)return;
+    if(e.type==='pointerup'&&!press.moved&&wState!=='handle')tapped=wAllSegs[press.idx];
+    press=null;wState='idle';wDragHdl=-1;wheelCanvas.style.cursor='pointer';
+  }
+  // Wait for the native click so a touch cannot also activate a newly drawn unit link.
+  wheelCanvas.onclick=()=>{
+    if(tapped)openRamhausUnit(cv,meta,box,ch,tapped);
+    tapped=null;
+  };
+  wheelCanvas.onpointerup=wheelCanvas.onpointercancel=wheelCanvas.onlostpointercapture=finish;
+  wheelCanvas.onpointerleave=clearHover;
   wRebuild(-1);
 }
 
@@ -7235,35 +7260,19 @@ function ramhausLinkSection(seg) {
 function openRamhausUnit(cv, meta, box, ch, seg) {
   if (!ch.unitNotes) ch.unitNotes = {};
   cv.innerHTML = '';
-  cv.style.cssText = 'padding:0;overflow-y:auto;display:flex;flex-direction:column;flex:1';
-
-  var hdr = el('div','');
-  hdr.style.cssText = 'display:flex;align-items:center;gap:14px;padding:14px 24px;border-bottom:1px solid var(--br);background:var(--s1);flex-shrink:0;position:sticky;top:0;z-index:10';
-
-  var backBtn = el('button','');
-  backBtn.style.cssText = 'background:var(--s2);border:1px solid var(--br);border-radius:7px;color:var(--mid);font-family:Rajdhani,sans-serif;font-size:.8rem;font-weight:600;letter-spacing:1px;padding:6px 14px;cursor:pointer;transition:all .15s';
-  backBtn.textContent = '\u2190 Back to Wheel';
-  backBtn.onmouseover = function(){ backBtn.style.borderColor='var(--gold)'; backBtn.style.color='var(--gold)'; };
-  backBtn.onmouseout  = function(){ backBtn.style.borderColor='var(--br)';   backBtn.style.color='var(--mid)'; };
-  backBtn.onclick = function() { renderRamhaus(cv, meta, box, ch); };
-
-  var dot = el('div','');
-  dot.style.cssText = 'width:12px;height:12px;border-radius:50%;flex-shrink:0;background:'+seg.color;
-
-  var titleEl = el('div','');
-  titleEl.style.cssText = 'font-family:Rajdhani,sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text)';
-  titleEl.textContent = seg.label;
-
-  var ringTag = el('div','');
-  ringTag.style.cssText = 'font-size:.68rem;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase;font-family:Rajdhani,sans-serif;font-weight:600;background:var(--s2);border:1px solid var(--br);border-radius:20px;padding:3px 10px;margin-left:auto';
-  var ringName = (seg.r1 === 0) ? 'Free Expression' : seg.r2 <= 147 ? 'Elements & Principles' : seg.r2 <= 238 ? 'Mediums' : 'Ways of Working';
-  ringTag.textContent = ringName;
-
-  hdr.appendChild(backBtn); hdr.appendChild(dot); hdr.appendChild(titleEl); hdr.appendChild(ringTag);
+  cv.style.cssText='';cv.className='rh-canvas';cv.scrollTop=0;
+  var hdr=el('div','rh-heading');
+  var backBtn=el('button','');
+  backBtn.type='button';
+  backBtn.textContent='← Back to Wheel';
+  backBtn.onclick=()=>renderRamhaus(cv,meta,box,ch);
+  var titleEl=el('h2','');
+  titleEl.textContent=seg.label;
+  var ringTag=el('div','rh-ring');
+  ringTag.textContent=seg.r1===0?'Free Expression':seg.r2<=147?'Elements & Principles':seg.r2<=238?'Mediums':'Ways of Working';
+  hdr.append(backBtn,titleEl,ringTag);
   cv.appendChild(hdr);
-
-  var body = el('div','');
-  body.style.cssText = 'max-width:860px;width:100%;margin:0 auto;padding:28px 32px;display:flex;flex-direction:column;gap:28px';
+  var body=el('div','rh-content');
 
   body.appendChild(ramhausLinkSection(seg));
 
@@ -7300,14 +7309,14 @@ function openRamhausUnit(cv, meta, box, ch, seg) {
 
 // --- RAMHAUS NOTES (editable planning pages) ----------------------
 function renderRamhausNotes(cv, meta, ch) {
-  cv.style.padding='24px 28px'; cv.style.overflowY='auto';
-  var wrap = el('div',''); wrap.style.maxWidth='760px';
+  cv.style.cssText='';cv.className='rh-canvas';cv.scrollTop=0;
+  var wrap = el('div','rh-notes');
   var h1 = el('div','pg-h1'); h1.style.color=meta.color; h1.appendChild(tx('Ramhaus Notes'));
   var sub = el('div','pg-sub'); sub.appendChild(tx('Planning notes for the curriculum'));
   wrap.appendChild(h1); wrap.appendChild(sub);
 
   (ch.pages||[]).forEach(function(page){
-    var sec = el('div','dj-section'); sec.style.marginBottom='18px';
+    var sec = el('div','dj-section');
     var lbl = el('div','dj-label'); lbl.textContent = page.icon + ' ' + page.label;
     var ed = buildEditor(
       'Notes for ' + page.label + '...',
