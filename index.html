@@ -1379,7 +1379,24 @@ button.curr-proj-card{padding-right:36px}
 .rh-tooltip{position:absolute;z-index:2;pointer-events:none;width:min(230px,94%);background:white;color:var(--mid);box-shadow:0 3px 15px #172f4033;border:1px solid var(--br2);border-radius:9px;padding:9px 12px;text-align:left;font:400 .82rem/1.45 var(--ui)}
 .rh-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 14px;margin:6px auto;color:var(--mid);font-size:.75rem}
 .rh-hint{color:var(--dim);font-size:.75rem;line-height:1.4}
-.rh-info{border-left:1px solid var(--br);padding:26px;display:flex;flex-direction:column;gap:14px}
+.rh-info{border-left:1px solid var(--br);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.rh-total{font:600 .88rem var(--ui);color:var(--mid)}
+.rh-jump,.rh-skills summary{width:100%;cursor:pointer;text-align:left;color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--br);font:600 .86rem/1.25 var(--ui);padding:8px 6px}
+.rh-jump{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.rh-jump span:last-child{color:#853a26;font-variant-numeric:tabular-nums;font-size:.8rem;white-space:nowrap}
+.rh-capstone,.rh-capstone span:last-child{color:#643488}
+.rh-skills summary{color:var(--mid)}
+.rh-skills .rh-jump{font-weight:500}
+.rh-skills .rh-jump span:last-child{color:var(--mid)}
+.rh-jump:hover,.rh-skills summary:hover,.rh-unit:hover,.rh-version:hover{background:var(--s2)}
+.rh-group{margin:6px 0 10px;min-width:0;display:grid;gap:8px}
+.rh-group span{display:block;overflow-wrap:anywhere}
+.rh-group .rh-link-sub{color:var(--mid);font:.76rem/1.4 var(--ui)}
+.rh-unit,.rh-version{border:0;cursor:pointer;text-align:left;background:transparent;padding:5px 0}
+.rh-unit{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-bottom:2px solid var(--cc)}
+.rh-unit .rh-link-title{font:700 1.15rem var(--title)}
+.rh-version{padding:8px 12px;border:1px dashed var(--br2);border-radius:8px}
+.rh-version .rh-link-title{color:var(--mid);font-size:.8rem}
 .rh-canvas .editor-toolbar{margin:0;padding-inline:4px;position:static;flex-wrap:wrap;overflow:visible}
 .rh-canvas .editor-body{min-height:145px;overflow-x:auto;overflow-wrap:anywhere}
 .rh-canvas .rh-links{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
@@ -1394,6 +1411,7 @@ button.curr-proj-card{padding-right:36px}
   .rh-stage{display:block}
   .rh-info{border:0;border-top:1px solid var(--br);padding:16px clamp(16px,5cqw,36px);gap:8px}
   .rh-info>div{margin:auto;width:100%;max-width:520px}
+  .rh-jump,.rh-skills summary{min-height:42px;padding:12px 6px}
 }
 @container (max-width:560px){
   .rh-heading h2{order:1;width:100%}
@@ -6923,18 +6941,7 @@ function renderRamhaus(cv, meta, box, ch) {
 
   stage.appendChild(leftPanel);
 
-  // -- RIGHT: quick info panel (notes are now their own tab) --
-  var rightPanel = el('div','rh-info');
 
-  var rnTitle = el('div','dj-label'); rnTitle.textContent = 'The Approach';
-  rightPanel.appendChild(rnTitle);
-
-  var blurb = el('div','');
-  blurb.style.cssText = 'font-size:.9rem;color:var(--mid);line-height:1.7;max-width:520px';
-  blurb.innerHTML = 'Ramhaus is the Bauhaus-inspired wheel behind the curriculum: an overview of everything it offers.<br><br>Click a segment to open it: mediums jump to their units, and the other rings list the projects that cover them. Each segment also keeps its own goals and notes.<br><br>The units themselves are under <b>Art Curriculum</b> in the sidebar.';
-  rightPanel.appendChild(blurb);
-
-  stage.appendChild(rightPanel);
 
   // -- Init wheel on the canvas --
   var R_CORE=72,R_EL_I=75,R_EL_O=147,R_MED_I=150,R_MED_O=238,R_OUT_I=241,R_OUT_O=294;
@@ -6970,17 +6977,54 @@ function renderRamhaus(cv, meta, box, ch) {
     {label:'Emphasis & Contrast',color:'#1e5c34',textColor:'#c8f0d8',tip:'<b>Emphasis & Contrast</b><br>Visual hierarchy, creating focus, variety vs harmony.'},
     {label:'Movement & Pattern',color:'#134828',textColor:'#c8f0d8',tip:'<b>Movement & Pattern</b><br>Leading the eye through a composition; rhythm, repetition.'},
   ];
-  var medData=[
-    {label:'Pencil',color:'#6b2a1a',textColor:'#fde0d0',tip:'<b>Pencil</b><br>Value, line quality, hatching, blending. The foundation of drawing.'},
-    {label:'Charcoal',color:'#5c2216',textColor:'#fde0d0',tip:'<b>Charcoal</b><br>Expressive mark-making, broad tonal modeling, erasing as drawing.'},
-    {label:'Ink',color:'#4d1c13',textColor:'#fde0d0',tip:'<b>Ink</b><br>Line weight, cross-hatching, wash, permanence and commitment.'},
-    {label:'Pastels',color:'#7a3020',textColor:'#fde0d0',tip:'<b>Pastels</b><br>Color blending on paper, layering, soft vs hard pastel techniques.'},
-    {label:'Color Pencils',color:'#6b2a1a',textColor:'#fde0d0',tip:'<b>Color Pencils</b><br>Layering color, burnishing, controlled detail and texture.'},
-    {label:'Markers',color:'#5c2216',textColor:'#fde0d0',tip:'<b>Markers</b><br>Flat color, gradient blending, bold outlines, speed sketching.'},
-    {label:'Tempera',color:'#7a3020',textColor:'#fde0d0',tip:'<b>Tempera Paint</b><br>Opaque flat color, mixing, layering from dark to light.'},
-    {label:'Watercolor',color:'#6b2a1a',textColor:'#fde0d0',tip:'<b>Watercolor</b><br>Wet-on-wet, wet-on-dry, transparency and layering.'},
-    {label:'Scratchboard',color:'#4d1c13',textColor:'#fde0d0',tip:'<b>Scratchboard</b><br>Subtractive drawing -- scratching light from dark.'},
-  ];
+  const colors=['#6b2a1a','#5c2216','#7a3020','#4d1c13'];
+  const medData=RAMHAUS_MEDIA.filter(s=>s.label!=='RAMHAUS').map((s,i)=>({
+    ...s,color:colors[i%colors.length],textColor:'#fde0d0',r2:R_MED_O
+  }));
+  const core={...RAMHAUS_MEDIA.find(s=>s.label==='RAMHAUS'),r1:0,r2:R_CORE,
+    startAngle:0,endAngle:Math.PI*2,color:'#5e2d80',textColor:'#e8d0f8'};
+
+  // The index and the wheel open the same pages, including on small touchscreens.
+  const panel=el('div','rh-info');
+  const heading=el('div','dj-label');
+  heading.textContent='Unit index';
+  const summary=el('div','rh-total');
+  const index=el('div','rh-index');
+  const groups=[];
+  function jump(seg,caption){
+    const btn=el('button','rh-jump');
+    btn.type='button';
+    const name=el('span'),tag=el('span');
+    name.textContent=seg.display||seg.label;
+    tag.textContent=caption;
+    btn.append(name,tag);
+    btn.onclick=()=>openRamhausUnit(cv,meta,box,ch,seg);
+    return btn;
+  }
+  for(const seg of [...medData,core]){
+    const links=ramhausLinks(seg);
+    groups.push(...links);
+    seg.units=links.map(g=>String(g.unit.num).padStart(2,'0')).join(' · ');
+    const btn=jump(seg,seg.units||'—');
+    if(seg===core)btn.classList.add('rh-capstone');
+    index.appendChild(btn);
+  }
+  summary.textContent=ramhausCount(groups)+' in the plan';
+  panel.append(heading,summary,index);
+  const skills=el('div','rh-skills');
+  for(const [title,segments] of [['Ways of Working',outerData],['Elements & Principles',elData]]){
+    const details=el('details'),toggle=el('summary');
+    toggle.textContent=title;
+    details.appendChild(toggle);
+    for(const seg of segments){
+      const count=ramhausLinks(seg).reduce((n,g)=>n+g.projects.length,0);
+      details.appendChild(jump({...seg,ring:title},count===1?'1 project':count+' projects'));
+    }
+    skills.appendChild(details);
+  }
+  skills.appendChild(jump(RAMHAUS_MARKERS,'Tool'));
+  panel.appendChild(skills);
+  stage.appendChild(panel);
 
   function buildFixed(data,r1,r2,rot){
     var n=data.length,sl=Math.PI*2/n;
@@ -7017,9 +7061,9 @@ function renderRamhaus(cv, meta, box, ch) {
   function drawLabel(seg){
     if(seg.r1===0){
       wCtx.save();wCtx.textAlign='center';wCtx.textBaseline='middle';
-      wCtx.fillStyle='#e8d0f8';wCtx.font='700 13px sans-serif';wCtx.fillText('RAMHAUS',wcx,wcy-9);
-      wCtx.font='400 10px sans-serif';wCtx.fillStyle='rgba(232,208,248,0.75)';wCtx.fillText('Free Expression',wcx,wcy+6);
-      wCtx.font='400 9px sans-serif';wCtx.fillStyle='rgba(232,208,248,0.42)';wCtx.fillText('medium of choice',wcx,wcy+18);
+      wCtx.fillStyle='#e8d0f8';wCtx.font='600 11px sans-serif';wCtx.fillText('FREE EXPRESSION',wcx,wcy-20);
+      wCtx.font='700 17px sans-serif';wCtx.fillStyle='white';wCtx.fillText(seg.display,wcx,wcy);
+      wCtx.font='600 13px sans-serif';wCtx.fillStyle='#e8d0f8';wCtx.fillText(seg.units,wcx,wcy+21);
       wCtx.restore();return;
     }
     var mid=(seg.startAngle+seg.endAngle)/2;
@@ -7033,7 +7077,7 @@ function renderRamhaus(cv, meta, box, ch) {
     // Wrap within the narrowest part of the text block and leave room for handles.
     var outer=seg.r2===R_OUT_O;
     var halfAngle=(seg.endAngle-seg.startAngle)/2;
-    var words=seg.label.split(' '),lines,lh,limit;
+    var words=(seg.display||seg.label).split(' '),lines,lh,limit;
     for(var fs=outer?14:seg.r1===R_EL_I?13:15;fs>=9;fs--){
       wCtx.font='500 '+fs+'px sans-serif';
       lh=fs+2;
@@ -7041,7 +7085,13 @@ function renderRamhaus(cv, meta, box, ch) {
       lines=wrapLines(words,limit);
       if(lines.length*lh<=seg.r2-seg.r1-4 && lines.every(l=>wCtx.measureText(l).width<=limit))break;
     }
-    lines.forEach((l,i)=>wCtx.fillText(l,0,(i-(lines.length-1)/2)*lh,limit));
+    const offset=seg.units?9:0;
+    lines.forEach((l,i)=>wCtx.fillText(l,0,(i-(lines.length-1)/2)*lh-offset,limit));
+    if(seg.units){
+      wCtx.font='600 12px sans-serif';
+      wCtx.fillStyle='#f3bc99';
+      wCtx.fillText(seg.units,0,lines.length*lh/2+2,limit);
+    }
     wCtx.restore();
   }
   function drawHandles(){
@@ -7063,9 +7113,7 @@ function renderRamhaus(cv, meta, box, ch) {
     var outer=buildOuter();
     var med=buildFixed(medData,R_MED_I,R_MED_O,rotMed);
     var elS=buildFixed(elData,R_EL_I,R_EL_O,rotEl);
-    var core=[{label:'RAMHAUS',r1:0,r2:R_CORE,startAngle:0,endAngle:Math.PI*2,color:'#5e2d80',textColor:'#e8d0f8',
-      tip:'<b>Free Expression</b><br>Students choose their preferred medium(s) and apply everything learned to create fully personal, expressive work.'}];
-    wAllSegs=core.concat(elS).concat(med).concat(outer);
+    wAllSegs=[core].concat(elS,med,outer);
     wCtx.clearRect(0,0,SIZE,SIZE);
     wAllSegs.forEach(function(s,i){drawSeg(s,i===hovIdx);});
     wAllSegs.forEach(function(s){drawLabel(s);});
@@ -7125,7 +7173,12 @@ function renderRamhaus(cv, meta, box, ch) {
     tooltip.hidden=idx<0||handle>=0;
     if(tooltip.hidden)return;
     const segment=wAllSegs[idx];
-    tooltip.innerHTML=segment.tip||segment.label;
+    if(segment.tip)tooltip.innerHTML=segment.tip;
+    else{
+      const name=el('b');
+      name.textContent=segment.display+' · '+segment.units;
+      tooltip.replaceChildren(name,el('br'),segment.description);
+    }
     const rect=wheelWrap.getBoundingClientRect(),view=cv.getBoundingClientRect();
     const x=e.clientX-rect.left,y=e.clientY-rect.top;
     const width=tooltip.offsetWidth,height=tooltip.offsetHeight;
@@ -7181,79 +7234,106 @@ function renderRamhaus(cv, meta, box, ch) {
 }
 
 // --- RAMHAUS WHEEL LINKS -------------------------------------------
-// What a wheel segment opens in the curriculum. Mediums link to their units (intro unit + its advanced partner),
-// the core links to the Masterpiece units, and the other rings list projects whose name or description match.
-var RAMHAUS_UNIT_LINKS = {
-  'Pencil':[1,11], 'Ink':[2,12], 'Tempera':[3,13], 'Watercolor':[4,14], 'Color Pencils':[5,15],
-  'Charcoal':[6,16], 'Pastels':[7,17], 'Scratchboard':[8,18], 'Markers':[], 'RAMHAUS':[10,20]
+// Stable note keys keep older saved pages connected when the displayed names change.
+// Use unit IDs so a new unit with a repeated course number cannot take a link.
+const RAMHAUS_MEDIA = [
+  ['Pencil','Pencil',[1,11],'Build form with value, then use perspective and cast shadows to create depth.'],
+  ['Ink','Pen + Ink',[2,12],'Vary line weight and hatching. Carry contour drawing into ink wash and brushwork.'],
+  ['Tempera','Tempera',[3],'Mix opaque colors, blend transitions and simplify a product into bold painted shapes.'],
+  ['Acrylic','Acrylic',[13],'Mix hues and values, then use highlights and folds to show the surface of a wrapper.'],
+  ['Watercolor','Water Color',[4,14],'Build transparent washes from light to dark. Reserve paper whites for shine and add detail when dry.'],
+  ['Color Pencils','Colored Pencil',[5,15],'Layer light strokes to build saturated color, skin tones and reflective surfaces.'],
+  ['Charcoal','Charcoal',[6,16],'Block in the major shadows, lift highlights and use quick gestures to study the figure.'],
+  ['Pastels','Pastel',[7,17],'Compare blended and visible strokes. Use warm and cool color to shape light and mood.'],
+  ['Scratchboard','Scratchboard',[8],'Scratch light marks into a dark ground. Change their direction and spacing to suggest fur and texture.'],
+  ['Lino Prints','Lino Prints',[18],'Plan positive and negative shapes, carve a relief block and pull a consistent print edition.'],
+  ['Animation','Animation',[9,19],'Plan motion one frame at a time. Test timing in short loops before building a longer sequence.'],
+  ['RAMHAUS','Masterpiece',[10,20],'Choose a medium and a personal idea. Develop studies, refine the final piece and prepare it for exhibition.']
+].map(([label,display,numbers,description])=>({label,display,numbers,description}));
+
+const RAMHAUS_MARKERS = {label:'Markers',ring:'Tool',description:'A tool used across projects. These matches include the materials list.'};
+const RAMHAUS_KEYWORDS = {
+  'Observation & Seeing': /observation|from life|gesture|still life|on site|live model|object study|fruit stud|animal eye|glass \+ metal/,
+  'Proportion & Scale':   /proportion|8 head|figure drawing|full figure|oversized|celeb|portrait|walk cycle/,
+  'Light & Shadow':       /\blight(ing|s)?\b|shadow|highlight|reflection|shine|glowing/,
+  'Color Theory':         /color (theory|wheel|mixing|temperature)|complementar|temperature|palette|saturat|skin tone|expressive color/,
+  'Art History & Context':/in the style of|pop art|koons|burton|thiebaud|sumi-e|fauv|sparkmatik|mecca|surrealist|zoetrope|vector art/,
+  'Visual Vocabulary':    /vocabulary|intro worksheet|water color worksheet|critique|proposal|placard|art show/,
+  'Line':                 /line (quality|weight)|contour|hatch|ink line|directional lines|loose line|inktober|carving sampler/,
+  'Shape & Form':         /\bforms?\b|sphere|extrud|\bshapes?\b|\b3d\b|linoleum block|positive . negative/,
+  'Color & Value':        /\bvalues?\b|gradient|blend|glazing|layering|digital painting|skin tone|wash scale|color mixing/,
+  'Texture':              /texture|sgraffito|\bfur\b|strokes|crinkl|granulation|carv(e|ing)/,
+  'Space & Perspective':  /perspective|vanishing|\bdepth\b|\bspace\b|landscape|urban sketching/,
+  'Composition':          /composition|layout|thumbnail|\bcrop|storyboard|album cover|poster|cinematic frame|study series|final masterpiece/,
+  'Emphasis & Contrast':  /emphasis|contrast|focal|dramatic|reversal|on black|positive . negative/,
+  'Movement & Pattern':   /movement|pattern|\bmotion|animat|\bloop|rhythm|flipbook|repeating|snowflake|walk cycle/,
+  'Markers':              /\bmarkers?\b/
 };
-var RAMHAUS_KEYWORDS = {
-  'Observation & Seeing': [/observation/, /from life/, /gesture/, /still life/, /on site/, /live model/],
-  'Proportion & Scale':   [/proportion/, /8 head/, /figure drawing/, /full figure/, /oversized/, /celeb/],
-  'Light & Shadow':       [/\blight\b/, /shadow/, /highlight/],
-  'Color Theory':         [/color theory/, /color wheel/, /complementar/, /temperature/, /palette/, /saturat/],
-  'Art History & Context':[/in the style of/, /pop art/, /koons/, /burton/, /thiebaud/, /sumi-e/, /fauv/, /sparkmatik/, /mecca/],
-  'Visual Vocabulary':    [/vocabulary/, /intro worksheet/],
-  'Line':                 [/line (quality|weight)/, /contour/, /hatch/, /ink line/, /directional lines/, /loose line/],
-  'Shape & Form':         [/\bforms?\b/, /sphere/, /extrud/, /impossible shape/, /flat shapes/, /\b3d\b/],
-  'Color & Value':        [/\bvalues?\b/, /gradient/, /blend/],
-  'Texture':              [/texture/, /sgraffito/, /\bfur\b/, /strokes/],
-  'Space & Perspective':  [/perspective/, /vanishing/, /\bdepth\b/, /\bspace\b/],
-  'Composition':          [/composition/, /layout/, /thumbnail/, /\bcrop/],
-  'Emphasis & Contrast':  [/emphasis/, /contrast/, /focal/, /dramatic/, /reversal/],
-  'Movement & Pattern':   [/movement/, /pattern/, /\bmotion/, /animat/, /\bloop/, /rhythm/]
-};
-function ramhausLinks(label) {
-  var courses = (S.curriculum || []).filter(function(c){ return !c.archived; });
-  var out = {units:[], projects:[], byUnit:Object.prototype.hasOwnProperty.call(RAMHAUS_UNIT_LINKS, label)};
-  if (out.byUnit) {
-    RAMHAUS_UNIT_LINKS[label].forEach(function(num){
-      courses.forEach(function(c){ (c.units || []).forEach(function(u){ if (u.num === num) out.units.push({course:c, unit:u}); }); });
+
+function ramhausLinks(seg) {
+  const all = (S.curriculum || []).filter(c=>!c.archived)
+    .flatMap(course=>(course.units||[]).map(unit=>({course,unit})));
+  const groups = seg.numbers
+    ? seg.numbers.map(n=>all.find(g=>g.unit.id==='u'+n)).filter(Boolean)
+    : all;
+  return groups.map(({course,unit})=>{
+    const projects=(unit.projects||[]).filter(p=>{
+      if(seg.numbers)return true;
+      const text=[p.name,p.desc,seg.ring==='Tool'?p.materials:''].join(' ').toLowerCase();
+      return RAMHAUS_KEYWORDS[seg.label].test(text);
     });
-    return out;
-  }
-  var pats = RAMHAUS_KEYWORDS[label] || [];
-  courses.forEach(function(c){ (c.units || []).forEach(function(u){ (u.projects || []).forEach(function(p){
-    var text = ((p.name || '') + ' ' + (p.desc || '')).toLowerCase();
-    if (pats.some(function(re){ return re.test(text); })) out.projects.push({course:c, unit:u, proj:p});
-  }); }); });
-  return out;
+    return {course,unit,projects};
+  }).filter(g=>seg.numbers||g.projects.length);
 }
+
+function ramhausCount(groups) {
+  const count=groups.reduce((sum,g)=>sum+g.projects.length,0);
+  return groups.length+' unit'+(groups.length===1?'':'s')+' · '+count+' project'+(count===1?'':'s');
+}
+
 function ramhausLinkSection(seg) {
-  var links = ramhausLinks(seg.label);
-  var sec = el('div','dj-section');
-  var lbl = el('div','dj-label'); lbl.textContent = 'In the Curriculum';
+  const groups=ramhausLinks(seg);
+  const sec=el('div','dj-section');
+  const lbl=el('div','dj-label');
+  lbl.textContent=(seg.numbers?'Project plan':'Keyword matches')+' · '+ramhausCount(groups);
   sec.appendChild(lbl);
-  if (!links.units.length && !links.projects.length) {
-    var none = el('div','rh-note');
-    none.textContent = links.byUnit ? 'No unit uses ' + seg.label.toLowerCase() + ' yet.' : 'Nothing in the curriculum matches this yet.';
+  if(!groups.length){
+    const none=el('div','rh-note');
+    none.textContent=seg.numbers?'No linked units in the active courses.':'No matching projects in the active courses.';
     sec.appendChild(none);
-    return sec;
   }
-  var list = el('div','rh-links');
-  links.units.forEach(function(l){
-    var a = el('button','rh-link'); a.type = 'button';
-    a.style.setProperty('--cc', l.course.color);
-    var t = el('div','rh-link-title'); t.textContent = 'Unit ' + l.unit.num + ': ' + l.unit.title;
-    var s = el('div','rh-link-sub'); s.textContent = l.course.label + ' · ' + (l.unit.projects || []).length + ' projects';
-    a.appendChild(t); a.appendChild(s);
-    a.onclick = function(){ openUnit(l.course.id, l.unit.id); };
-    list.appendChild(a);
-  });
-  if (links.projects.length) {
-    var note = el('div','rh-note'); note.textContent = links.projects.length + ' projects mention it (matched by keyword):';
-    sec.appendChild(note);
+  for(const {course,unit,projects} of groups){
+    const group=el('section','rh-group');
+    group.style.setProperty('--cc',course.color);
+    function link(cls,title,sub,view,project){
+      const a=el('button',cls);
+      a.type='button';
+      const t=el('span','rh-link-title'),s=el('span','rh-link-sub');
+      t.textContent=title;
+      s.textContent=sub;
+      a.append(t,s);
+      a.onclick=()=>{currUnitView=view;openUnit(course.id,unit.id,project?.id)};
+      return a;
+    }
+    group.appendChild(link('rh-unit','Unit '+unit.num+' · '+unit.title,course.label+' ↗','projects'));
+    if(seg.numbers && FALL_VERSIONS[unit.id]){
+      const fall=FALL_VERSIONS[unit.id].map(p=>p.name+' ('+p.tier+', '+p.pts+' pts)');
+      if(unit.id==='u13')fall.splice(1,0,'Tier 2 skipped');
+      group.appendChild(link('rh-version','Fall 2026 versions ↗',fall.join(' · '),'fall'));
+      const plan=el('div','rh-link-sub');
+      plan.textContent='Original plan';
+      group.appendChild(plan);
+    }
+    const list=el('div','rh-links');
+    for(const p of projects){
+      const tags=[p.tier,p.pts!=null?p.pts+' pts':'',p.suggested?'Suggested':'',p.draft?'Draft':''];
+      list.appendChild(link('rh-link',p.name,tags.filter(Boolean).join(' · '),'projects',p));
+    }
+    group.appendChild(list);
+    const extras=seg.numbers ? checkExtras(unit) : [];
+    if(extras.length)group.appendChild(link('rh-version','Checklist extras ↗',extras.map(p=>p.name).join(' · '),'checklist'));
+    sec.appendChild(group);
   }
-  links.projects.forEach(function(l){
-    var a = el('button','rh-link'); a.type = 'button';
-    a.style.setProperty('--cc', l.course.color);
-    var t = el('div','rh-link-title'); t.textContent = l.proj.name;
-    var s = el('div','rh-link-sub'); s.textContent = 'Unit ' + l.unit.num + ': ' + l.unit.title + ' · ' + l.proj.tier;
-    a.appendChild(t); a.appendChild(s);
-    a.onclick = function(){ openUnit(l.course.id, l.unit.id, l.proj.id); };
-    list.appendChild(a);
-  });
-  sec.appendChild(list);
   return sec;
 }
 
@@ -7267,16 +7347,16 @@ function openRamhausUnit(cv, meta, box, ch, seg) {
   backBtn.textContent='← Back to Wheel';
   backBtn.onclick=()=>renderRamhaus(cv,meta,box,ch);
   var titleEl=el('h2','');
-  titleEl.textContent=seg.label;
+  titleEl.textContent=seg.display||seg.label;
   var ringTag=el('div','rh-ring');
-  ringTag.textContent=seg.r1===0?'Free Expression':seg.r2<=147?'Elements & Principles':seg.r2<=238?'Mediums':'Ways of Working';
+  ringTag.textContent=seg.ring||(seg.r1===0?'Free Expression':seg.r2<=147?'Elements & Principles':seg.r2<=238?'Mediums':'Ways of Working');
   hdr.append(backBtn,titleEl,ringTag);
   cv.appendChild(hdr);
   var body=el('div','rh-content');
 
   body.appendChild(ramhausLinkSection(seg));
 
-  var overviewText = (seg.tip||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  var overviewText = seg.description || (seg.tip||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   var overSec = el('div','dj-section');
   var overLbl = el('div','dj-label'); overLbl.textContent = 'Overview';
   var overP = el('div',''); overP.style.cssText = 'font-size:.9rem;color:var(--mid);line-height:1.8'; overP.textContent = overviewText;
