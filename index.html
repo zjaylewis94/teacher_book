@@ -1406,6 +1406,25 @@ button.curr-proj-card{padding-right:36px}
 .rh-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px clamp(14px,4cqw,24px);border-bottom:1px solid var(--br);background:var(--s1)}
 .rh-heading button{font:600 .85rem var(--ui);padding:8px 12px;background:var(--s2);color:var(--mid);cursor:pointer;border:1px solid var(--br);border-radius:7px}
 .rh-study{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;font:400 .94rem/1.55 var(--ui);color:var(--mid)}
+.rh-jump.rh-browse{background:#e2f0ed;border:1px solid #bdd8d1;padding:10px;border-radius:6px;color:#155b52}
+.rh-browse span:last-child{color:inherit}
+.rh-archive{min-width:0;font:400 .9rem/1.5 var(--ui);color:var(--mid)}
+.rh-archive-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.rh-archive-tools :is(input,select,button){min-width:0;max-width:100%;padding:9px 12px;background:var(--s1);color:var(--text);border:1px solid var(--br2);border-radius:6px;font:500 .88rem var(--ui)}
+.rh-archive-tools input{flex:1 1 215px}
+.rh-archive-tools button{color:#13564f;cursor:pointer;font-weight:600}
+.rh-archive-tools button:hover,.rh-archive summary:hover{background:var(--s2)}
+.rh-archive a{font-weight:600;color:#075f55;text-underline-offset:3px}
+.rh-archive-help,.rh-archive-tags{font-size:.8rem;color:var(--mid)}
+.rh-archive-list{margin-top:12px}
+.rh-archive details{border-top:1px solid var(--br);padding:0 4px;overflow-wrap:anywhere}
+.rh-archive summary{padding:11px 0;cursor:pointer;font:600 .93rem/1.4 var(--ui);color:var(--text)}
+.rh-archive summary::marker{color:#19675f}
+.rh-archive summary small{display:inline-block;color:var(--mid);font-size:.77rem;white-space:nowrap;font-weight:500;margin-left:12px}
+.rh-archive details[open]{padding-bottom:14px}
+.rh-archive details p{margin:0;max-width:74ch}
+.rh-archive-tags{color:#8d4025;margin:5px 0}
+.rh-archive-list :is(p,a,.rh-archive-tags,.rh-archive-help){margin-left:17px}
 .rh-study :is(h3,h4,p,figure){margin:0}
 .rh-study h3{font:700 1.42rem/1.25 var(--title);color:var(--text);margin-bottom:9px}
 .rh-topic{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
@@ -5633,13 +5652,15 @@ const unitResources=(()=>{
   }
   function clearPreviews(){
     releaseBinder();
+    ramhausVolume.release();
     for(const url of previews)URL.revokeObjectURL(url);
     previews.clear();
   }
   const artRoot='02 Art Curriculum - Ramhaus';
   const courseDir=name=>/^Draw \+ Paint [1-4]$/.test(name);
   const oldRoot=name=>name==='Unit resources'||name==='Spring 2027'||/^Project review - /.test(name);
-  const recognized=name=>name===artRoot||name==='00 Shared'||courseDir(name)||oldRoot(name)||!!unitNumber(name);
+  const archiveDir='Ramhaus Library';
+  const recognized=name=>name===artRoot||name==='00 Shared'||name===archiveDir||courseDir(name)||oldRoot(name)||!!unitNumber(name);
   const unitTabs=['Projects','Resources','Google Classroom','Project checklist','Sub binder & print','Fall 2026','Checklist extras'];
   // Use the same allowlist for both pickers. Never descend into other
   // branches of the book such as staff records or archived courses.
@@ -5647,7 +5668,11 @@ const unitResources=(()=>{
     let i=0;
     if(parts[i]===artRoot)i++;
     if(i===parts.length)return true;
-    if(parts[i]==='00 Shared')return parts.length===i+1||oldRoot(parts[i+1]);
+    if(parts[i]==='00 Shared'){
+      if(parts[i+1]===archiveDir)return parts.length===i+2;
+      return parts.length===i+1||oldRoot(parts[i+1]);
+    }
+    if(!i&&parts[i]===archiveDir)return parts.length===1;
     if(oldRoot(parts[i]))return true;
     if(courseDir(parts[i]))i++;
     if(i===parts.length)return true;
@@ -5704,7 +5729,8 @@ const unitResources=(()=>{
       }else if(spring&&/^00 Spring /.test(name))keys=Object.keys(SPRING_UNITS);
       else if(/^Project review - /.test(top)){
         keys=/^January /.test(name)?['u4','u14']:/^Teacher Book - Units/.test(name)?[1,2,3,10,11,12,13].map(n=>'u'+n):['review'];
-      }else if(top==='Unit resources'&&!parts.length)keys=['review'];
+      }else if(top===archiveDir&&/\.pdf$/i.test(name))keys=['archive'];
+      else if(top==='Unit resources'&&!parts.length)keys=['review'];
       if(!keys.length){unmatched++;continue}
       const entry={name,path,lookup,source};
       for(const key of keys){
@@ -6078,7 +6104,7 @@ const unitResources=(()=>{
     b.onclick=()=>{focusId=p.id;currUnitView='resources';renderCanvas()};
     body.appendChild(b);
   }
-  return {render,projectButton,audit,describeGaps,itemLinks,binderShortcut};
+  return {render,projectButton,audit,describeGaps,itemLinks,binderShortcut,archiveFiles:()=>found('archive')};
 })();
 
 function renderCurriculum(cv) {
@@ -7028,7 +7054,11 @@ function renderRamhaus(cv, meta, box, ch) {
     index.appendChild(btn);
   }
   summary.textContent=ramhausCount(groups)+' in the plan';
-  panel.append(heading,summary,index);
+  const archive=el('button','rh-jump rh-browse');
+  archive.type='button';
+  archive.append(rhText('span','','Lesson archive'),rhText('span','',RAMHAUS_ARCHIVE.length+' entries →'));
+  archive.onclick=()=>openRamhausArchive(cv,meta,box,ch);
+  panel.append(heading,archive,summary,index);
   const skills=el('div','rh-skills');
   for(const [title,segments] of [['Beginner · Ways of Working',outerData],['Advanced · Elements & Principles',elData]]){
     const details=el('details'),toggle=el('summary');
@@ -7505,6 +7535,161 @@ function ramhausExperiment(label){
   demo.append(canvas,rhText('figcaption','',prompt),slider);
   return demo;
 }
+// Reusable archive entries. Page numbers refer to the indexed volume, never to current units.
+const RAMHAUS_ARCHIVE=[
+  [1,3,4,"Seven elements in one wheel",["Visual Vocabulary","Line","Shape & Form","Color & Value","Space & Perspective","Texture"],"Draw a different example in each wedge. Let the marks show the difference between a flat shape and a form with depth."],
+  [1,5,5,"Reading The Scream",["Art History & Context","Movement & Pattern","Visual Vocabulary"],"Describe the figure and setting in one paragraph. In a second, explain how the curves and colors affect the mood. Point to the details behind your reading."],
+  [1,6,7,"Colored pencil technique sampler",["Color Pencils","Color & Value","Shape & Form"],"Build a light-to-dark strip, blend two colors and apply the transitions to simple forms. Look for places where the paper still shows through."],
+  [1,8,8,"A bird in six stages",["Color Pencils","Observation & Seeing","Proportion & Scale","Texture"],"Block in the head and body before drawing feathers. Check the angle of the tail, then layer the darkest and lightest marks to describe the plumage."],
+  [1,9,11,"From a value scale to solids",["Pencil","Light & Shadow","Color & Value","Shape & Form"],"Match the grays on the scale. Apply those values to a cube, cylinder and pyramid, then study how a curved shadow differs from a flat plane."],
+  [1,12,13,"Mix a color wheel",["Color Theory","Watercolor","Tempera","Color Pencils","Visual Vocabulary"],"Start with the primaries and mix the colors that belong between them. Find a neighboring pair and a pair across the wheel. Explain the relationship of each pair."],
+  [1,14,14,"Frog grid study",["Proportion & Scale","Observation & Seeing","Color & Value","Color Pencils"],"Transfer the frog to a six-by-six grid. Check where the outline crosses each square before adding color. Use light and dark to round out the body."],
+  [1,15,16,"An abandoned car in contour",["Line","Observation & Seeing","Color Pencils","Color Theory"],"Follow the edges of a worn vehicle, including dents, windows and gaps. Choose a limited set of colors to separate the body from its surroundings."],
+  [2,17,18,"Principles in small drawings",["Visual Vocabulary","Composition","Movement & Pattern","Emphasis & Contrast"],"Make a small image for each design principle. Compare repetition that forms a pattern with repetition that makes the eye travel."],
+  [2,19,19,"Building a portrait in graphite",["Pencil","Proportion & Scale","Observation & Seeing","Light & Shadow"],"Use the face in progress to locate the major features. Build the shadows in stages and compare the result with the finished reference."],
+  [2,20,20,"Three pen studies",["Ink","Line","Texture","Color & Value"],"Study the apple, branch and eye. Change the spacing and direction of crossing strokes to describe a smooth surface, rough bark and fine details."],
+  [2,21,22,"Reporting on the arts",["Art History & Context","Visual Vocabulary"],"Select an arts news story. Identify what happened, where and who was involved. Write a short response that separates the reported facts from your opinion."],
+  [2,23,23,"Shattered values and Cubism",["Pencil","Art History & Context","Shape & Form","Color & Value","Emphasis & Contrast"],"Draw a familiar object and divide it into overlapping planes. Reverse the direction of the value gradient in adjacent sections. Which edges of the object still read clearly?"],
+  [2,24,26,"One-point street and bench studies",["Pencil","Space & Perspective","Line","Observation & Seeing"],"Locate a vanishing point and aim the receding edges toward it. Build a street scene or use the park bench study to practice on a smaller scale."],
+  [2,27,27,"Reflecting on a finished piece",["RAMHAUS","Visual Vocabulary","Composition"],"Describe one decision you made, what changed as you worked and how the finished image communicates your idea. Identify one revision you would try."],
+  [2,28,30,"A license plate in colored pencil",["Color Pencils","Composition","Emphasis & Contrast","Color & Value"],"Practice a smooth color transition, then design a plate with a short message and an image. Check that the lettering can be read over the background."],
+  [2,31,31,"From a text to an image",["RAMHAUS","Composition","Shape & Form"],"Choose a passage, character or scene from language arts. Develop an illustration, a backdrop or a sculptural response. Decide what the viewer needs to recognize."],
+  [2,32,33,"Elements and principles picture quiz",["Visual Vocabulary","Emphasis & Contrast","Movement & Pattern","Composition"],"Review the visual guide, then match each image to its strongest design idea. Point out the evidence for any example that could fit two terms."],
+  [3,34,35,"Color schemes in pattern bands",["Color Theory","Color Pencils","Movement & Pattern","Visual Vocabulary"],"Identify each scheme on the small wheel and use it in the matching patterned strip. Compare what changes when the range of hues narrows."],
+  [3,36,36,"One hue in watercolor",["Watercolor","Color Theory","Color & Value","Light & Shadow"],"Choose a single hue and vary the strength of the wash. Reserve the paper for the lightest parts and reflect on where it was hardest to separate values."],
+  [3,37,39,"A checkerboard in depth",["Space & Perspective","Line","Movement & Pattern"],"Draw a checkerboard that recedes toward one point. Check that the rows become shallower with distance before alternating the dark and light squares."],
+  [3,40,43,"Cross-contour from peppers to objects",["Line","Shape & Form","Observation & Seeing","Space & Perspective"],"Wrap lines around the pepper studies. Transfer the idea to another object, changing the direction of the lines where the surface turns away."],
+  [3,44,44,"A pastel flower after Georgia O’Keeffe",["Pastels","Art History & Context","Composition","Proportion & Scale"],"Explore a flower in pastel with Georgia O’Keeffe as a starting point. This packet contains a short project prompt. Consider how a close crop changes the scale of the petals."],
+  [3,45,46,"Koi in mixed media",["Art History & Context","RAMHAUS","Composition","Movement & Pattern"],"Research the meaning of koi in a particular cultural context. Combine media to show the fish in motion, then explain how the composition relates to that meaning."],
+  [3,47,49,"Illusion cubes with tints and shades",["Color Theory","Color & Value","Shape & Form","Tempera","Acrylic","Watercolor","Movement & Pattern"],"Use three values of one hue for the faces of a cube. Repeat the shape and keep the light on the same side. Check whether the painted surface appears to rise or sink."],
+  [3,50,52,"An artist and one work",["Art History & Context","Observation & Seeing","Visual Vocabulary"],"Investigate an artist’s background and influences. Sketch one work and describe a specific decision about subject, medium or composition."],
+  [3,53,53,"Reimagining American Gothic",["Art History & Context","RAMHAUS","Composition"],"Retain enough of the pose and setting for someone to recognize the source. Change the figures and details to make a contemporary parody."],
+  [4,54,55,"A torn-paper value portrait",["Color & Value","Shape & Form","Emphasis & Contrast","Texture","Observation & Seeing"],"Group a grayscale portrait into light, middle and dark shapes. Tear paper to fit the shapes and step back to check the likeness before gluing."],
+  [4,56,58,"Pattern inside a silhouette",["Line","Movement & Pattern","Emphasis & Contrast","Shape & Form"],"Divide an outline into spaces and invent a family of repeated marks. Vary the density so your silhouette stays readable. A historic rubric follows the activity."],
+  [4,59,62,"Lettering a positive message",["Line","Composition","Emphasis & Contrast","Visual Vocabulary"],"Sketch different arrangements of a short quotation. Vary letter size and shape to emphasize the most important words. Compare the strongest thumbnail with the final layout."],
+  [4,63,65,"Surrealist painting and artist statement",["Art History & Context","RAMHAUS","Composition","Color Theory","Movement & Pattern"],"Combine a figure and unexpected objects in a dreamlike setting. Try different overlaps in thumbnails, then explain how color and symbols guide the viewer."],
+  [4,66,66,"A virtual museum scavenger hunt",["Art History & Context","Observation & Seeing","Visual Vocabulary"],"Explore a museum collection, choose a favorite work and look for two more using the scavenger prompts. Record the titles and explain each choice. Use a current collection page if the older link has moved."],
+].map(([course,page,last,title,topics,text])=>({course,page,last,title,topics,text}));
+// The printed index and links depend on the exact edition. Validate locally on demand.
+// No file data, name, path or handle enters the book, export or sync state.
+const ramhausVolume=(()=>{
+  const digest='bb845598f3a506c1c9218c50a8e00661b9d763b457b164477537c2162695ab44';
+  let url=null,version=0;
+  function release(){
+    version++;
+    if(url)URL.revokeObjectURL(url);
+    url=null;
+  }
+  async function connect(sources){
+    const request=++version;
+    for(const source of sources){
+      const file=source.kind==='file'?await source.getFile():source;
+      if(file.size!==7944464)continue;
+      const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()));
+      if(request!==version)return false;
+      if(Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('')===digest){
+        release();
+        url=URL.createObjectURL(file.slice(0,file.size,'application/pdf'));
+        return true;
+      }
+    }
+    return false;
+  }
+  return {connect,release,link:page=>url?url+'#page='+page:null};
+})();
+
+function ramhausArchiveSection(entries,browse){
+  const section=el('section','rh-archive');
+  const head=rhText('div','dj-label','Lesson archive · '+entries.length+' · 2019–20');
+  const tools=el('div','rh-archive-tools'),message=el('div','rh-archive-help');
+  message.setAttribute('role','status');
+  const picker=el('input');
+  picker.type='file';picker.accept='application/pdf,.pdf';picker.hidden=true;
+  const list=el('div','rh-archive-list');
+  const search=el('input');
+  search.type='search';search.placeholder='Search lessons or topics';
+  search.setAttribute('aria-label',search.placeholder);
+  const badge=el('span','rh-archive-help');
+  const topicName=k=>RAMHAUS_MEDIA.find(m=>m.label===k)?.display||k;
+  const filter=el('select');
+  filter.setAttribute('aria-label','Filter by wheel topic');
+  filter.add(new Option('All wheel topics',''));
+  for(const label of [...new Set(entries.flatMap(r=>r.topics))].sort((a,b)=>topicName(a).localeCompare(topicName(b)))){
+    filter.add(new Option(topicName(label),label));
+  }
+  function pdfLink(page,title){
+    const a=rhText('a','',title+' ↗');
+    a.href=ramhausVolume.link(page);
+    a.target='_blank';a.rel='noopener noreferrer';
+    return a;
+  }
+  function renderList(){
+    const query=search.value.trim().toLowerCase();
+    const shown=entries.filter(r=>(!filter.value||r.topics.includes(filter.value))&&
+      [r.title,r.text,...r.topics.map(topicName)].join(' ').toLowerCase().includes(query));
+    list.replaceChildren();
+    badge.textContent=shown.length+' of '+entries.length;
+    if(!shown.length)list.appendChild(rhText('p','','No matches. Try a shorter search or another topic.'));
+    for(const r of shown){
+      const row=el('details'),summary=el('summary');
+      const pages=(r.page===r.last?'p. '+r.page:'pp. '+r.page+'–'+r.last);
+      summary.append(rhText('span','',r.title),rhText('small','','D+P '+r.course+' · '+pages));
+      row.append(summary,rhText('p','',r.text),rhText('div','rh-archive-tags',r.topics.map(topicName).join(' · ')));
+      if(ramhausVolume.link(r.page))row.appendChild(pdfLink(r.page,'Open '+pages));
+      else row.appendChild(rhText('div','rh-archive-help','Volume 01 · '+pages));
+      list.appendChild(row);
+    }
+  }
+  function controls(){
+    const expanded=[...list.querySelectorAll('details')].map(row=>row.open);
+    tools.replaceChildren();
+    function button(text,fn){
+      const b=rhText('button','',text);b.type='button';b.onclick=fn;tools.appendChild(b);
+    }
+    if(ramhausVolume.link(1)){
+      tools.appendChild(pdfLink(1,'Volume 01 index'));
+      button('Disconnect PDF',()=>{ramhausVolume.release();controls()});
+      message.textContent='Connected for this tab. Older rubrics and points belong to the original course.';
+    }else{
+      const files=unitResources.archiveFiles();
+      if(files.length)button('Use Resources folder',()=>connect(files.map(f=>f.source)));
+      button('Choose volume 01 PDF',()=>picker.click());
+      message.textContent='Read the summaries here. For original pages, choose the indexed PDF from 00 Shared / Ramhaus Library in OneDrive. It stays on this device.';
+    }
+    renderList();
+    list.querySelectorAll('details').forEach((row,i)=>row.open=!!expanded[i]);
+  }
+  async function connect(sources){
+    message.textContent='Checking the local edition…';
+    try{
+      if(await ramhausVolume.connect(sources))controls();
+      else message.textContent='No matching volume. Choose the original indexed 66-page PDF for volume 01.';
+    }catch(e){message.textContent='Could not read the PDF. Make it available locally in OneDrive and try again.'}
+  }
+  picker.onchange=()=>{if(picker.files.length)connect([...picker.files]);picker.value=''};
+  section.append(head,tools,picker,message);
+  if(browse){
+    const fields=el('div','rh-archive-tools');
+    fields.append(search,filter,badge);
+    search.oninput=filter.onchange=renderList;
+    section.appendChild(fields);
+  }
+  section.appendChild(list);
+  controls();
+  return section;
+}
+
+function openRamhausArchive(cv,meta,box,ch){
+  const heading=el('div','rh-heading'),back=rhText('button','','← Back to Wheel');
+  back.type='button';
+  back.onclick=()=>renderRamhaus(cv,meta,box,ch);
+  heading.append(back,rhText('h2','','Lesson archive'));
+  const body=el('div','rh-content');
+  body.append(rhText('div','rh-ring','Draw + Paint 1–4 · Archived activities and references, separate from the yearly plan.'),
+    ramhausArchiveSection(RAMHAUS_ARCHIVE,true));
+  cv.replaceChildren(heading,body);
+  cv.scrollTop=0;
+}
 function ramhausStudy(seg){
   const wrap=el('div','rh-study');
   const [question,explanation,practice]=RAMHAUS_STUDIES[seg.label];
@@ -7526,7 +7711,9 @@ function ramhausStudy(seg){
   function refresh(){
     controls.replaceChildren();
     results.replaceChildren();
-    const resources=RAMHAUS_LIBRARY.filter(r=>selected.every(s=>r.topics.includes(s.label)));
+    const matches=r=>selected.every(s=>r.topics.includes(s.label));
+    const resources=RAMHAUS_LIBRARY.filter(matches);
+    const archived=RAMHAUS_ARCHIVE.filter(matches);
     const filtered=selected.length>1;
     const groups=filtered?base.map(g=>({...g,projects:g.projects.filter(p=>selected.every(s=>index.get(s.label).has(p)))})).filter(g=>g.projects.length):base;
     const select=el('select');
@@ -7534,7 +7721,7 @@ function ramhausStudy(seg){
     select.add(new Option('+ Combine with…',''));
     for(const t of topics){
       if(selected.some(s=>s.label===t.label))continue;
-      if(resources.some(r=>r.topics.includes(t.label))||groups.some(g=>g.projects.some(p=>index.get(t.label).has(p)))){
+      if([...resources,...archived].some(r=>r.topics.includes(t.label))||groups.some(g=>g.projects.some(p=>index.get(t.label).has(p)))){
         select.add(new Option(title(t),t.label));
       }
     }
@@ -7564,6 +7751,7 @@ function ramhausStudy(seg){
       }
       results.append(rhText('div','dj-label','Study library · '+resources.length),list);
     }
+    if(archived.length)results.appendChild(ramhausArchiveSection(archived,false));
     results.appendChild(ramhausLinkSection(seg,groups,filtered));
   }
   refresh();
