@@ -48,6 +48,10 @@ Most Semester 2 units list only a T1 intro worksheet so far.
   introductions. `RAMHAUS_LIBRARY` holds reusable mini lessons, artwork links and resources independently of the yearly plan.
   Each resource can have several topics. Combining topics narrows results to items matching all selected topics.
   `RAMHAUS_PROJECT_TOPICS` supplements keyword matches by stable project ID. A match does not establish teaching history.
+  `RAMHAUS_ARCHIVE` lists reusable summaries by original course and inclusive PDF pages. These are historical
+  activities, independent of this year's units. Use the same topic keys as the wheel. Keep scanned volumes
+  in OneDrive. Only the local PDF picker or the dedicated shared library folder should supply the scans.
+  Verify the indexed edition before enabling page links. A revised edition needs a new page map and digest.
   Keep each original `label` as the saved notes key when changing `display`. The wheel and index read projects
   from active courses. Fall versions and checklist extras have separate links outside the project totals.
   `RAMHAUS_KEYWORDS` matches skills to project names and descriptions. The Markers tool also checks materials.
